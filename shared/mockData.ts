@@ -187,7 +187,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '6',
     name: 'Dr. Elena Kowalski',
-    photo: 'https://via.placeholder.com/300x300/4267B2/ffffff?text=%F0%9F%91%A9%E2%80%8D%F0%9F%94%AC',
+    photo: 'https://via.placeholder.com/300x300/d0d7de/6e7b8a?text=👤',
     bio: 'Astrophysicist and science communicator. Makes complex scientific concepts accessible to general audiences. Regular contributor to science documentaries.',
     topics: ['Astrophysics', 'Space Science', 'Science Communication', 'STEM Education', 'Climate Science'],
     fees_min: 290000,
