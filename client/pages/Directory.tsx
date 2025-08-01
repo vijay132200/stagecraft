@@ -65,7 +65,7 @@ export default function Directory() {
     setSearchQuery('');
     setSelectedField('all');
     setSelectedLocation('all');
-    setFeeRange([0, 20000]);
+    setFeeRange([0, 2000000]);
     setSearchParams(new URLSearchParams());
   };
 
