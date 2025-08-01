@@ -17,7 +17,7 @@ export default function HowItWorks() {
       description: "Browse our curated directory of verified professionals across 50+ fields of expertise.",
       details: [
         "Use our intelligent search to find experts by topic, location, or expertise",
-        "Filter by budget, availability, ratings, and experience level",
+        "Filter by budget, availability, and experience level",
         "View detailed profiles with portfolios, reviews, and specializations"
       ],
       color: "from-blue-500 to-blue-600"
