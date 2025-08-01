@@ -83,7 +83,7 @@ export default function Index() {
               <Button 
                 type="submit"
                 size="lg"
-                className="px-8 rounded-l-none rounded-r-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                className="px-8 rounded-l-none rounded-r-xl bg-white text-black hover:bg-gray-200"
               >
                 Search Experts
                 <ArrowRight className="ml-2 w-5 h-5" />
