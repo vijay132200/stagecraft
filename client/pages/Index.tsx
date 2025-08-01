@@ -242,10 +242,10 @@ export default function Index() {
                         <AvatarFallback>{professional.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                       </Avatar>
                       <div>
-                        <h3 className="font-semibold text-lg text-gray-900 group-hover:text-blue-600 transition-colors">
+                        <h3 className="font-semibold text-lg text-white group-hover:text-blue-400 transition-colors">
                           {professional.name}
                         </h3>
-                        <p className="text-sm text-gray-500">{professional.location}</p>
+                        <p className="text-sm text-gray-400">{professional.location}</p>
 
                       </div>
                     </div>
