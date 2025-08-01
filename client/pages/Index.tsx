@@ -173,10 +173,10 @@ export default function Index() {
 
                     </div>
                     <div className="p-4">
-                      <h3 className="font-semibold text-lg text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
+                      <h3 className="font-semibold text-lg text-white mb-2 group-hover:text-blue-400 transition-colors">
                         {professional.name}
                       </h3>
-                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">
+                      <p className="text-sm text-gray-300 mb-3 line-clamp-2">
                         {professional.bio}
                       </p>
                       <div className="space-y-2">
