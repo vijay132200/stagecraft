@@ -297,8 +297,8 @@ export default function HowItWorks() {
               <div className="opacity-90">Total Bookings Value</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold mb-2">4.9⭐</div>
-              <div className="opacity-90">Average Rating</div>
+              <div className="text-4xl font-bold mb-2">500+</div>
+              <div className="opacity-90">Happy Clients</div>
             </div>
           </div>
 
