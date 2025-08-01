@@ -7,8 +7,8 @@ interface DefaultAvatarProps {
 
 export function DefaultAvatar({ size = 300, className = "" }: DefaultAvatarProps) {
   return (
-    <div 
-      className={`bg-gray-300 flex items-center justify-center rounded-full ${className}`}
+    <div
+      className={`bg-gray-300 flex items-center justify-center rounded-lg ${className}`}
       style={{ width: size, height: size }}
     >
       <User 
