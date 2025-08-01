@@ -133,10 +133,10 @@ export default function Index() {
                     <div className={`w-16 h-16 mx-auto mb-4 rounded-2xl ${field.color} flex items-center justify-center text-2xl`}>
                       {field.icon}
                     </div>
-                    <h3 className="font-semibold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
+                    <h3 className="font-semibold text-white mb-2 group-hover:text-blue-400 transition-colors">
                       {field.name}
                     </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
+                    <p className="text-sm text-gray-300 leading-relaxed">
                       {field.description}
                     </p>
                   </CardContent>
