@@ -113,7 +113,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '3',
     name: 'Prof. James Wilson',
-    photo: 'https://via.placeholder.com/300x300/4267B2/ffffff?text=%F0%9F%91%A8%E2%80%8D%F0%9F%93%9A',
+    photo: 'https://via.placeholder.com/300x300/d0d7de/6e7b8a?text=👤',
     bio: 'Psychology professor at Harvard University specializing in cognitive psychology and mental health. Author of bestselling books on mindfulness and stress management.',
     topics: ['Cognitive Psychology', 'Mental Health', 'Mindfulness', 'Stress Management', 'Behavioral Science'],
     fees_min: 250000,
