@@ -213,8 +213,8 @@ export const mockProfessionals: Professional[] = [
 
 export const getPopularProfessionals = () => {
   return mockProfessionals
-    .filter(p => p.rating && p.rating >= 4.7)
-    .sort((a, b) => (b.reviews_count || 0) - (a.reviews_count || 0))
+    .filter(p => p.experience_years && p.experience_years >= 10)
+    .sort((a, b) => (b.experience_years || 0) - (a.experience_years || 0))
     .slice(0, 4);
 };
 
