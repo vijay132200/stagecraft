@@ -396,13 +396,7 @@ export default function Professional() {
                   <span className="text-gray-600">Experience</span>
                   <span className="font-medium">{professional.experience_years} years</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Rating</span>
-                  <span className="font-medium flex items-center">
-                    <Star className="w-4 h-4 fill-yellow-400 text-yellow-400 mr-1" />
-                    {professional.rating}
-                  </span>
-                </div>
+
                 <div className="flex justify-between">
                   <span className="text-gray-600">Reviews</span>
                   <span className="font-medium">{professional.reviews_count}</span>
