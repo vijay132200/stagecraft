@@ -138,7 +138,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '4',
     name: 'Priya Sharma',
-    photo: 'https://via.placeholder.com/300x300/4267B2/ffffff?text=%F0%9F%91%A9%E2%80%8D%F0%9F%92%BC',
+    photo: 'https://via.placeholder.com/300x300/d0d7de/6e7b8a?text=👤',
     bio: 'Serial entrepreneur and startup advisor. Built and sold 3 tech companies. Now helps organizations with innovation strategy and digital transformation.',
     topics: ['Entrepreneurship', 'Innovation', 'Digital Transformation', 'Startup Strategy', 'Leadership'],
     fees_min: 320000,
