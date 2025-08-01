@@ -33,13 +33,13 @@ export default function Index() {
             </span>
           </Link>
           <nav className="hidden md:flex items-center space-x-8">
-            <Link to="/directory" className="text-gray-600 hover:text-gray-900 transition-colors">
+            <Link to="/directory" className="text-gray-300 hover:text-white transition-colors">
               Find Experts
             </Link>
-            <Link to="/submit" className="text-gray-600 hover:text-gray-900 transition-colors">
+            <Link to="/submit" className="text-gray-300 hover:text-white transition-colors">
               Join as Expert
             </Link>
-            <Link to="/how-it-works" className="text-gray-600 hover:text-gray-900 transition-colors">
+            <Link to="/how-it-works" className="text-gray-300 hover:text-white transition-colors">
               How it Works
             </Link>
             <Button variant="outline" size="sm">Sign In</Button>
