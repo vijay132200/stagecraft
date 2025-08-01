@@ -13,8 +13,8 @@ import Submit from "./pages/Submit";
 import Admin from "./pages/Admin";
 import DownloadManual from "./pages/DownloadManual";
 import HowItWorks from "./pages/HowItWorks";
+import Contact from "./pages/Contact";
 import {
-  ContactPage,
   HelpPage,
   PricingPage,
   PrivacyPage,
