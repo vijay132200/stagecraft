@@ -58,7 +58,7 @@ export default function Index() {
               <Users className="w-4 h-4 mr-2" />
               Trusted by 500+ Organizations
             </Badge>
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-blue-800 to-purple-800 bg-clip-text text-transparent leading-tight">
+            <h1 className="text-5xl md:text-6xl font-bold mb-6 text-white leading-tight">
               Find the Perfect Expert for Your Event
             </h1>
             <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
