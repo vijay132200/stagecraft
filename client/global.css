@@ -106,3 +106,13 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer components {
+  .stagecraft-brand {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #F5F5DC; /* Cream color */
+  }
+}
