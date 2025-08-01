@@ -63,7 +63,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '1',
     name: 'Dr. Sarah Chen',
-    photo: 'https://via.placeholder.com/300x300/e5e7eb/6b7280?text=SC',
+    photo: 'https://via.placeholder.com/300x300/4267B2/ffffff?text=%F0%9F%91%A9%E2%80%8D%F0%9F%94%AC',
     bio: 'Leading AI researcher with 15+ years in machine learning and neural networks. Former Google AI researcher, now consulting for Fortune 500 companies on AI transformation.',
     topics: ['Artificial Intelligence', 'Machine Learning', 'Neural Networks', 'AI Ethics', 'Data Science'],
     fees_min: 400000,
@@ -88,7 +88,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '2',
     name: 'Maria Rodriguez',
-    photo: 'https://via.placeholder.com/300x300/e5e7eb/6b7280?text=SC',
+    photo: 'https://via.placeholder.com/300x300/4267B2/ffffff?text=%F0%9F%92%83',
     bio: 'Professional contemporary dancer and choreographer. Performed with major dance companies worldwide and now teaches movement therapy and creative expression.',
     topics: ['Contemporary Dance', 'Choreography', 'Movement Therapy', 'Creative Expression', 'Performance Art'],
     fees_min: 120000,
@@ -113,7 +113,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '3',
     name: 'Prof. James Wilson',
-    photo: 'https://via.placeholder.com/300x300/e5e7eb/6b7280?text=SC',
+    photo: 'https://via.placeholder.com/300x300/4267B2/ffffff?text=%F0%9F%91%A8%E2%80%8D%F0%9F%93%9A',
     bio: 'Psychology professor at Harvard University specializing in cognitive psychology and mental health. Author of bestselling books on mindfulness and stress management.',
     topics: ['Cognitive Psychology', 'Mental Health', 'Mindfulness', 'Stress Management', 'Behavioral Science'],
     fees_min: 250000,
@@ -138,7 +138,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '4',
     name: 'Priya Sharma',
-    photo: 'https://via.placeholder.com/300x300/e5e7eb/6b7280?text=SC',
+    photo: 'https://via.placeholder.com/300x300/4267B2/ffffff?text=%F0%9F%91%A9%E2%80%8D%F0%9F%92%BC',
     bio: 'Serial entrepreneur and startup advisor. Built and sold 3 tech companies. Now helps organizations with innovation strategy and digital transformation.',
     topics: ['Entrepreneurship', 'Innovation', 'Digital Transformation', 'Startup Strategy', 'Leadership'],
     fees_min: 320000,
@@ -163,7 +163,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '5',
     name: 'Dr. Michael Thompson',
-    photo: 'https://via.placeholder.com/300x300/e5e7eb/6b7280?text=SC',
+    photo: 'https://via.placeholder.com/300x300/4267B2/ffffff?text=%F0%9F%91%A8%E2%80%8D%E2%9A%95%EF%B8%8F',
     bio: 'Emergency medicine physician and wellness advocate. Speaks on burnout prevention, work-life balance, and healthcare innovation.',
     topics: ['Healthcare Innovation', 'Burnout Prevention', 'Work-Life Balance', 'Emergency Medicine', 'Wellness'],
     fees_min: 200000,
@@ -187,7 +187,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '6',
     name: 'Dr. Elena Kowalski',
-    photo: 'https://via.placeholder.com/300x300/e5e7eb/6b7280?text=SC',
+    photo: 'https://via.placeholder.com/300x300/4267B2/ffffff?text=%F0%9F%91%A9%E2%80%8D%F0%9F%94%AC',
     bio: 'Astrophysicist and science communicator. Makes complex scientific concepts accessible to general audiences. Regular contributor to science documentaries.',
     topics: ['Astrophysics', 'Space Science', 'Science Communication', 'STEM Education', 'Climate Science'],
     fees_min: 290000,
