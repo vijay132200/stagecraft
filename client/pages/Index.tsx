@@ -278,13 +278,13 @@ export default function Index() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/directory">
-              <Button size="lg" variant="secondary" className="bg-white text-blue-600 hover:bg-gray-100">
+              <Button size="lg" className="bg-white text-black hover:bg-gray-200">
                 Browse Experts
                 <Search className="ml-2 w-5 h-5" />
               </Button>
             </Link>
             <Link to="/submit">
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600">
+              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-black">
                 Become an Expert
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
