@@ -163,7 +163,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '5',
     name: 'Dr. Michael Thompson',
-    photo: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300&h=300&fit=crop&crop=face',
+    photo: 'https://via.placeholder.com/300x300/e5e7eb/6b7280?text=SC',
     bio: 'Emergency medicine physician and wellness advocate. Speaks on burnout prevention, work-life balance, and healthcare innovation.',
     topics: ['Healthcare Innovation', 'Burnout Prevention', 'Work-Life Balance', 'Emergency Medicine', 'Wellness'],
     fees_min: 200000,
