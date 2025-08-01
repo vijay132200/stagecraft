@@ -4,8 +4,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { 
-  Sparkles, Upload, Plus, X, CheckCircle, 
-  User, Mail, Phone, MapPin, DollarSign,
+  Sparkles, Upload, Plus, X, CheckCircle,
+  User, Mail, Phone, MapPin, IndianRupee,
   Calendar, Globe, FileText, Award
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
