@@ -113,7 +113,7 @@ export default function HowItWorks() {
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              ExpertConnect
+              StageCraft
             </span>
           </Link>
           <nav className="hidden md:flex items-center space-x-8">
@@ -142,10 +142,10 @@ export default function HowItWorks() {
             Trusted by 500+ Organizations
           </Badge>
           <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-blue-800 to-purple-800 bg-clip-text text-transparent leading-tight">
-            How ExpertConnect Works
+            How StageCraft Works
           </h1>
           <p className="text-xl text-gray-600 mb-12 max-w-3xl mx-auto">
-            Discover how thousands of organizations use ExpertConnect to find and book world-class experts 
+            Discover how thousands of organizations use StageCraft to find and book world-class experts 
             for their events, workshops, and educational programs in just a few simple steps.
           </p>
           
@@ -224,7 +224,7 @@ export default function HowItWorks() {
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Why Choose ExpertConnect?
+              Why Choose StageCraft?
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
               We're not just a marketplace - we're your partner in creating exceptional experiences
@@ -284,7 +284,7 @@ export default function HowItWorks() {
             Trusted by Leading Organizations
           </h2>
           <p className="text-xl mb-12 opacity-90">
-            Join thousands of successful events powered by ExpertConnect
+            Join thousands of successful events powered by StageCraft
           </p>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
@@ -309,7 +309,7 @@ export default function HowItWorks() {
               ))}
             </div>
             <blockquote className="text-lg italic mb-4">
-              "ExpertConnect transformed how we book speakers for our conferences. The quality of experts 
+              "StageCraft transformed how we book speakers for our conferences. The quality of experts 
               and the ease of booking has made our events consistently outstanding."
             </blockquote>
             <div className="font-semibold">Dr. Priya Sharma</div>
@@ -325,7 +325,7 @@ export default function HowItWorks() {
             Ready to Get Started?
           </h2>
           <p className="text-xl text-gray-600 mb-8">
-            Join thousands of organizations who trust ExpertConnect to find exceptional talent for their events
+            Join thousands of organizations who trust StageCraft to find exceptional talent for their events
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/directory">
@@ -368,7 +368,7 @@ export default function HowItWorks() {
                 <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
                   <Sparkles className="w-5 h-5 text-white" />
                 </div>
-                <span className="text-xl font-bold">ExpertConnect</span>
+                <span className="text-xl font-bold">StageCraft</span>
               </div>
               <p className="text-gray-400 mb-4">
                 Connecting organizations with world-class professionals for exceptional events and experiences.
@@ -400,7 +400,7 @@ export default function HowItWorks() {
             </div>
           </div>
           <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; 2024 ExpertConnect. All rights reserved.</p>
+            <p>&copy; 2024 StageCraft. All rights reserved.</p>
           </div>
         </div>
       </footer>
