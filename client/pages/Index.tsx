@@ -170,12 +170,7 @@ export default function Index() {
                         alt={professional.name}
                         className="w-full h-48 object-cover"
                       />
-                      <div className="absolute top-3 right-3">
-                        <Badge className="bg-white/90 text-gray-800 hover:bg-white/90">
-                          <Star className="w-3 h-3 mr-1 fill-yellow-400 text-yellow-400" />
-                          {professional.rating}
-                        </Badge>
-                      </div>
+
                     </div>
                     <div className="p-4">
                       <h3 className="font-semibold text-lg text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
