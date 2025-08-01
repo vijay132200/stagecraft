@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { 
-  Star, MapPin, DollarSign, Calendar, Globe, MessageCircle, 
+import {
+  Star, MapPin, IndianRupee, Calendar, Globe, MessageCircle,
   Clock, Award, Languages, Sparkles, ArrowLeft, Heart,
-  Share2, Mail, Phone, Video
+  Share2, Mail, Phone
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
