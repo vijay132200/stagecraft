@@ -274,7 +274,7 @@ export default function Index() {
             Ready to Find Your Perfect Expert?
           </h2>
           <p className="text-xl mb-8 opacity-90">
-            Join thousands of organizations who trust ExpertConnect to find exceptional talent for their events
+            Join thousands of organizations who trust StageCraft to find exceptional talent for their events
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/directory">
