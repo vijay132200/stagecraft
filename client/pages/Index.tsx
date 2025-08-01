@@ -270,10 +270,10 @@ export default function Index() {
       {/* CTA Section */}
       <section className="py-20 px-4 bg-black text-white border-t border-gray-800">
         <div className="container mx-auto text-center max-w-4xl">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
             Ready to Find Your Perfect Expert?
           </h2>
-          <p className="text-xl mb-8 opacity-90">
+          <p className="text-xl mb-8 text-gray-300">
             Join thousands of organizations who trust StageCraft to find exceptional talent for their events
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
