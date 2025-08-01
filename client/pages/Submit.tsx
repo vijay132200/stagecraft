@@ -29,8 +29,8 @@ const registrationSchema = z.object({
   bio: z.string().min(100, 'Bio must be at least 100 characters'),
   field_of_expertise: z.string().min(1, 'Please select your field of expertise'),
   experience_years: z.number().min(1, 'Experience must be at least 1 year').max(50, 'Experience cannot exceed 50 years'),
-  fees_min: z.number().min(100, 'Minimum fee must be at least $100'),
-  fees_max: z.number().min(100, 'Maximum fee must be at least $100'),
+  fees_min: z.number().min(5000, 'Minimum fee must be at least ₹5,000'),
+  fees_max: z.number().min(5000, 'Maximum fee must be at least ₹5,000'),
   availability_start: z.string().min(1, 'Please select availability start date'),
   availability_end: z.string().min(1, 'Please select availability end date'),
 });
