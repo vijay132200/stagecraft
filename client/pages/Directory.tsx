@@ -27,8 +27,8 @@ export default function Directory() {
         professional.bio.toLowerCase().includes(searchQuery.toLowerCase()) ||
         professional.topics.some(topic => topic.toLowerCase().includes(searchQuery.toLowerCase()));
       
-      const matchesField = !selectedField || professional.field_of_expertise === selectedField;
-      const matchesLocation = !selectedLocation || professional.location.toLowerCase().includes(selectedLocation.toLowerCase());
+      const matchesField = !selectedField || selectedField === 'all' || professional.field_of_expertise === selectedField;
+      const matchesLocation = !selectedLocation || selectedLocation === 'all' || professional.location.toLowerCase().includes(selectedLocation.toLowerCase());
       const matchesFees = professional.fees_min >= feeRange[0] && professional.fees_max <= feeRange[1];
       
       return matchesQuery && matchesField && matchesLocation && matchesFees && professional.profile_status === 'approved';
