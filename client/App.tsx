@@ -10,6 +10,7 @@ import Index from "./pages/Index";
 import Directory from "./pages/Directory";
 import Professional from "./pages/Professional";
 import Submit from "./pages/Submit";
+import Admin from "./pages/Admin";
 import {
   HowItWorksPage,
   ContactPage,
