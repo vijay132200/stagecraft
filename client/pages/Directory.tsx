@@ -109,13 +109,13 @@ export default function Directory() {
 
       <div>
         <label className="text-sm font-medium text-gray-700 mb-3 block">
-          Fee Range: ${feeRange[0].toLocaleString()} - ${feeRange[1].toLocaleString()}
+          Fee Range: ₹{feeRange[0].toLocaleString('en-IN')} - ₹{feeRange[1].toLocaleString('en-IN')}
         </label>
         <Slider
           value={feeRange}
           onValueChange={setFeeRange}
-          max={20000}
-          step={500}
+          max={2000000}
+          step={50000}
           className="w-full"
         />
       </div>
