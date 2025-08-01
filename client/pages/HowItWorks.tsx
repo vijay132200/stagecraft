@@ -25,10 +25,10 @@ export default function HowItWorks() {
     {
       icon: UserPlus,
       title: "Connect & Compare",
-      description: "Review expert profiles, ratings, and testimonials to find your perfect match.",
+      description: "Review expert profiles and experience to find your perfect match.",
       details: [
         "Compare multiple experts side-by-side with detailed metrics",
-        "Read authentic reviews from previous clients and organizations",
+        "View professional backgrounds and areas of expertise",
         "Check real-time availability and pricing for your event dates"
       ],
       color: "from-purple-500 to-purple-600"
