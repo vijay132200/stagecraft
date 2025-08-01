@@ -300,7 +300,7 @@ export default function Directory() {
                               {professional.location}
                             </div>
                             <div className="flex items-center text-sm text-gray-500">
-                              <DollarSign className="w-4 h-4 mr-2 flex-shrink-0" />
+                              <IndianRupee className="w-4 h-4 mr-2 flex-shrink-0" />
                               ₹{professional.fees_min.toLocaleString('en-IN')} - ₹{professional.fees_max.toLocaleString('en-IN')}
                             </div>
                             {professional.experience_years && (
