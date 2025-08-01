@@ -75,7 +75,7 @@ export default function Index() {
                 <Input
                   type="text"
                   placeholder="What topic are you looking for? (e.g., AI, Dance, Psychology)"
-                  className="pl-12 pr-4 py-4 text-lg border-2 border-gray-200 rounded-l-xl focus:border-blue-500 focus:ring-0"
+                  className="pl-12 pr-4 py-4 text-lg border-2 border-gray-700 bg-gray-800 text-white rounded-l-xl focus:border-blue-500 focus:ring-0"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
