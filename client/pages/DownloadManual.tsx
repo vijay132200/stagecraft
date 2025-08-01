@@ -89,7 +89,7 @@ const USER_MANUAL_CONTENT = `# 📖 StageCraft Platform - Complete User Manual
 #### **Booking Options:**
 1. **Book Now** - Opens booking request form
 2. **Message First** - Send initial inquiry
-3. **Email/Video Call** - Direct contact options
+3. **Email/Phone Call** - Direct contact options
 
 #### **Booking Form Includes:**
 - Your contact information
