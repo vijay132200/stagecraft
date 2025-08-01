@@ -361,14 +361,10 @@ export default function Professional() {
                     Message First
                   </Button>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 gap-2">
                     <Button variant="outline" size="sm">
                       <Mail className="w-4 h-4 mr-1" />
                       Email
-                    </Button>
-                    <Button variant="outline" size="sm">
-                      <Video className="w-4 h-4 mr-1" />
-                      Video Call
                     </Button>
                   </div>
                 </div>
