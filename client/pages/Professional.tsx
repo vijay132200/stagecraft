@@ -75,7 +75,7 @@ export default function Professional() {
       </div>
       <div>
         <Label htmlFor="budget">Budget Range</Label>
-        <Input id="budget" placeholder={`$${professional.fees_min.toLocaleString()} - $${professional.fees_max.toLocaleString()}`} />
+        <Input id="budget" placeholder={`₹${professional.fees_min.toLocaleString('en-IN')} - ₹${professional.fees_max.toLocaleString('en-IN')}`} />
       </div>
       <div>
         <Label htmlFor="message">Message</Label>
