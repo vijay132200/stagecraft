@@ -25,6 +25,9 @@ export interface Professional {
   reviews_count?: number;
   languages?: string[];
   experience_years?: number;
+  currently_available?: boolean;
+  next_available_date?: string;
+  available_until?: string;
 }
 
 export interface SearchFilters {
