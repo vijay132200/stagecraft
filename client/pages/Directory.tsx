@@ -17,7 +17,7 @@ export default function Directory() {
   const [selectedField, setSelectedField] = useState(searchParams.get('field') || 'all');
   const [selectedLocation, setSelectedLocation] = useState('all');
   const [feeRange, setFeeRange] = useState([0, 2000000]);
-  const [sortBy, setSortBy] = useState('rating');
+  const [sortBy, setSortBy] = useState('experience');
 
   // Filter professionals based on current filters
   const filteredProfessionals = useMemo(() => {
