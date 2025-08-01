@@ -489,15 +489,15 @@ export default function Submit() {
                       name="fees_min"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Minimum Fee ($)</FormLabel>
+                          <FormLabel>Minimum Fee (₹)</FormLabel>
                           <FormControl>
                             <Input
                               type="number"
-                              min="100"
-                              step="100"
-                              placeholder="1000"
+                              min="5000"
+                              step="5000"
+                              placeholder="80000"
                               {...field}
-                              onChange={(e) => field.onChange(parseInt(e.target.value) || 100)}
+                              onChange={(e) => field.onChange(parseInt(e.target.value) || 5000)}
                             />
                           </FormControl>
                           <FormDescription>
