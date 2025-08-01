@@ -1,0 +1,430 @@
+import { useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { 
+  Star, MapPin, DollarSign, Calendar, Globe, MessageCircle, 
+  Clock, Award, Languages, Sparkles, ArrowLeft, Heart,
+  Share2, Mail, Phone, Video
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Separator } from '@/components/ui/separator';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { mockProfessionals, fieldsOfExpertise } from '@shared/mockData';
+
+export default function Professional() {
+  const { id } = useParams();
+  const [isBookmarkFavorite, setIsBookmarkFavorite] = useState(false);
+  const [selectedDate, setSelectedDate] = useState('');
+  const [bookingMessage, setBookingMessage] = useState('');
+
+  const professional = mockProfessionals.find(p => p.id === id);
+
+  if (!professional) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-gray-900 mb-4">Professional not found</h1>
+          <Link to="/directory">
+            <Button>Back to Directory</Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const fieldInfo = fieldsOfExpertise.find(f => f.id === professional.field_of_expertise);
+
+  const BookingForm = () => (
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-4">
+        <div>
+          <Label htmlFor="name">Your Name</Label>
+          <Input id="name" placeholder="Enter your name" />
+        </div>
+        <div>
+          <Label htmlFor="email">Email</Label>
+          <Input id="email" type="email" placeholder="Enter your email" />
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-4">
+        <div>
+          <Label htmlFor="phone">Phone</Label>
+          <Input id="phone" placeholder="Your phone number" />
+        </div>
+        <div>
+          <Label htmlFor="date">Preferred Date</Label>
+          <Input id="date" type="date" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)} />
+        </div>
+      </div>
+      <div>
+        <Label htmlFor="organization">Organization</Label>
+        <Input id="organization" placeholder="Your organization name" />
+      </div>
+      <div>
+        <Label htmlFor="event-type">Event Type</Label>
+        <Input id="event-type" placeholder="e.g., Workshop, Keynote, Consultation" />
+      </div>
+      <div>
+        <Label htmlFor="audience">Expected Audience Size</Label>
+        <Input id="audience" type="number" placeholder="Number of attendees" />
+      </div>
+      <div>
+        <Label htmlFor="budget">Budget Range</Label>
+        <Input id="budget" placeholder={`$${professional.fees_min.toLocaleString()} - $${professional.fees_max.toLocaleString()}`} />
+      </div>
+      <div>
+        <Label htmlFor="message">Message</Label>
+        <Textarea 
+          id="message" 
+          placeholder="Tell us about your event and requirements..."
+          value={bookingMessage}
+          onChange={(e) => setBookingMessage(e.target.value)}
+          rows={4}
+        />
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <header className="border-b bg-white sticky top-0 z-50">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <Link to="/" className="flex items-center space-x-2">
+            <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+              <Sparkles className="w-5 h-5 text-white" />
+            </div>
+            <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              ExpertConnect
+            </span>
+          </Link>
+          <nav className="hidden md:flex items-center space-x-8">
+            <Link to="/directory" className="text-gray-600 hover:text-gray-900 transition-colors">
+              Find Experts
+            </Link>
+            <Link to="/submit" className="text-gray-600 hover:text-gray-900 transition-colors">
+              Join as Expert
+            </Link>
+            <Button variant="outline" size="sm">Sign In</Button>
+            <Button size="sm" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+              Get Started
+            </Button>
+          </nav>
+        </div>
+      </header>
+
+      <div className="container mx-auto px-4 py-8">
+        {/* Breadcrumb */}
+        <div className="flex items-center space-x-2 text-sm text-gray-600 mb-6">
+          <Link to="/directory" className="hover:text-blue-600 flex items-center">
+            <ArrowLeft className="w-4 h-4 mr-1" />
+            Back to Directory
+          </Link>
+          <span>/</span>
+          <span className="text-gray-900">{professional.name}</span>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Main Content */}
+          <div className="lg:col-span-2 space-y-8">
+            {/* Profile Header */}
+            <Card>
+              <CardContent className="p-8">
+                <div className="flex flex-col md:flex-row gap-6">
+                  <div className="flex-shrink-0">
+                    <Avatar className="w-32 h-32">
+                      <AvatarImage src={professional.photo} alt={professional.name} />
+                      <AvatarFallback className="text-2xl">
+                        {professional.name.split(' ').map(n => n[0]).join('')}
+                      </AvatarFallback>
+                    </Avatar>
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
+                      <div>
+                        <h1 className="text-3xl font-bold text-gray-900 mb-2">{professional.name}</h1>
+                        <div className="flex items-center gap-4 mb-4">
+                          {fieldInfo && (
+                            <Badge className={`${fieldInfo.color} text-white hover:${fieldInfo.color}`}>
+                              {fieldInfo.icon} {fieldInfo.name}
+                            </Badge>
+                          )}
+                          {professional.rating && (
+                            <div className="flex items-center">
+                              <Star className="w-5 h-5 fill-yellow-400 text-yellow-400 mr-1" />
+                              <span className="font-semibold">{professional.rating}</span>
+                              <span className="text-gray-600 ml-1">({professional.reviews_count} reviews)</span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setIsBookmarkFavorite(!isBookmarkFavorite)}
+                        >
+                          <Heart className={`w-4 h-4 ${isBookmarkFavorite ? 'fill-red-500 text-red-500' : ''}`} />
+                        </Button>
+                        <Button variant="outline" size="sm">
+                          <Share2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                      <div className="flex items-center text-gray-600">
+                        <MapPin className="w-4 h-4 mr-2" />
+                        {professional.location}
+                      </div>
+                      <div className="flex items-center text-gray-600">
+                        <Clock className="w-4 h-4 mr-2" />
+                        {professional.experience_years} years exp.
+                      </div>
+                      <div className="flex items-center text-gray-600">
+                        <Languages className="w-4 h-4 mr-2" />
+                        {professional.languages?.join(', ')}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* About */}
+            <Card>
+              <CardHeader>
+                <CardTitle>About</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-700 leading-relaxed">{professional.bio}</p>
+              </CardContent>
+            </Card>
+
+            {/* Expertise & Topics */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Areas of Expertise</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex flex-wrap gap-2">
+                  {professional.topics.map((topic) => (
+                    <Badge key={topic} variant="secondary" className="text-sm py-1 px-3">
+                      {topic}
+                    </Badge>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Social Links */}
+            {professional.social_links.length > 0 && (
+              <Card>
+                <CardHeader>
+                  <CardTitle>Connect</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-wrap gap-3">
+                    {professional.social_links.map((link) => (
+                      <Button key={link.platform} variant="outline" size="sm" asChild>
+                        <a href={link.url} target="_blank" rel="noopener noreferrer">
+                          <Globe className="w-4 h-4 mr-2" />
+                          {link.platform}
+                        </a>
+                      </Button>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Reviews Section (Placeholder) */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Reviews & Testimonials</CardTitle>
+                <CardDescription>
+                  What organizations say about working with {professional.name}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-6">
+                  {/* Mock reviews */}
+                  <div className="border-l-4 border-blue-500 pl-4">
+                    <div className="flex items-center mb-2">
+                      <div className="flex items-center">
+                        {[...Array(5)].map((_, i) => (
+                          <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                        ))}
+                      </div>
+                      <span className="ml-2 text-sm text-gray-600">Harvard Business School</span>
+                    </div>
+                    <p className="text-gray-700 italic">
+                      "Exceptional presentation on {professional.topics[0]}. Engaging, knowledgeable, and perfectly tailored to our audience."
+                    </p>
+                  </div>
+                  <Separator />
+                  <div className="border-l-4 border-green-500 pl-4">
+                    <div className="flex items-center mb-2">
+                      <div className="flex items-center">
+                        {[...Array(5)].map((_, i) => (
+                          <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                        ))}
+                      </div>
+                      <span className="ml-2 text-sm text-gray-600">TechCorp Summit</span>
+                    </div>
+                    <p className="text-gray-700 italic">
+                      "Outstanding workshop delivery. Clear, practical insights that our team immediately implemented."
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Sidebar */}
+          <div className="space-y-6">
+            {/* Booking Card */}
+            <Card className="sticky top-24">
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <Calendar className="w-5 h-5 mr-2" />
+                  Book This Expert
+                </CardTitle>
+                <CardDescription>
+                  Available {professional.availability_start} - {professional.availability_end}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                  <div className="flex items-center">
+                    <DollarSign className="w-5 h-5 text-gray-600 mr-2" />
+                    <span className="text-sm text-gray-600">Fee Range</span>
+                  </div>
+                  <span className="font-semibold">
+                    ${professional.fees_min.toLocaleString()} - ${professional.fees_max.toLocaleString()}
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <Button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+                        <Calendar className="w-4 h-4 mr-2" />
+                        Book Now
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+                      <DialogHeader>
+                        <DialogTitle>Book {professional.name}</DialogTitle>
+                        <DialogDescription>
+                          Fill out the form below and we'll connect you with {professional.name} to discuss your event.
+                        </DialogDescription>
+                      </DialogHeader>
+                      <BookingForm />
+                      <div className="flex gap-2 mt-6">
+                        <Button className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+                          Send Booking Request
+                        </Button>
+                      </div>
+                    </DialogContent>
+                  </Dialog>
+
+                  <Button variant="outline" className="w-full">
+                    <MessageCircle className="w-4 h-4 mr-2" />
+                    Message First
+                  </Button>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <Button variant="outline" size="sm">
+                      <Mail className="w-4 h-4 mr-1" />
+                      Email
+                    </Button>
+                    <Button variant="outline" size="sm">
+                      <Video className="w-4 h-4 mr-1" />
+                      Video Call
+                    </Button>
+                  </div>
+                </div>
+
+                <Separator />
+
+                <div className="text-center text-sm text-gray-600">
+                  <div className="flex items-center justify-center mb-2">
+                    <Award className="w-4 h-4 mr-1" />
+                    Verified Professional
+                  </div>
+                  <p>Response time: Usually within 24 hours</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Quick Stats */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">At a Glance</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Experience</span>
+                  <span className="font-medium">{professional.experience_years} years</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Rating</span>
+                  <span className="font-medium flex items-center">
+                    <Star className="w-4 h-4 fill-yellow-400 text-yellow-400 mr-1" />
+                    {professional.rating}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Reviews</span>
+                  <span className="font-medium">{professional.reviews_count}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Languages</span>
+                  <span className="font-medium">{professional.languages?.length}</span>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Similar Experts */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Similar Experts</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {mockProfessionals
+                    .filter(p => p.id !== professional.id && p.field_of_expertise === professional.field_of_expertise)
+                    .slice(0, 2)
+                    .map((expert) => (
+                      <Link key={expert.id} to={`/professional/${expert.id}`} className="block">
+                        <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                          <Avatar className="w-12 h-12">
+                            <AvatarImage src={expert.photo} alt={expert.name} />
+                            <AvatarFallback>{expert.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                          </Avatar>
+                          <div className="flex-1 min-w-0">
+                            <p className="font-medium text-sm text-gray-900 truncate">{expert.name}</p>
+                            <p className="text-xs text-gray-600 truncate">{expert.topics[0]}</p>
+                            <div className="flex items-center mt-1">
+                              <Star className="w-3 h-3 fill-yellow-400 text-yellow-400 mr-1" />
+                              <span className="text-xs text-gray-600">{expert.rating}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </Link>
+                    ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
