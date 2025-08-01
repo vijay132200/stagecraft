@@ -104,7 +104,7 @@ export default function Admin() {
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
               <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                ExpertConnect
+                StageCraft
               </span>
             </Link>
             <Badge className="bg-red-100 text-red-800">
@@ -128,7 +128,7 @@ export default function Admin() {
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Admin Dashboard</h1>
-          <p className="text-gray-600">Manage your ExpertConnect platform</p>
+          <p className="text-gray-600">Manage your StageCraft platform</p>
         </div>
 
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="space-y-6">
@@ -424,7 +424,7 @@ export default function Admin() {
                 <CardContent className="space-y-4">
                   <div>
                     <label className="text-sm font-medium">Platform Name</label>
-                    <Input defaultValue="ExpertConnect" />
+                    <Input defaultValue="StageCraft" />
                   </div>
                   <div>
                     <label className="text-sm font-medium">Contact Email</label>
