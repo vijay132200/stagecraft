@@ -7,6 +7,18 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import Directory from "./pages/Directory";
+import Professional from "./pages/Professional";
+import Submit from "./pages/Submit";
+import {
+  HowItWorksPage,
+  ContactPage,
+  HelpPage,
+  PricingPage,
+  PrivacyPage,
+  ExpertResourcesPage,
+  SuccessStoriesPage
+} from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -19,6 +31,16 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/directory" element={<Directory />} />
+          <Route path="/professional/:id" element={<Professional />} />
+          <Route path="/submit" element={<Submit />} />
+          <Route path="/how-it-works" element={<HowItWorksPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/help" element={<HelpPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/expert-resources" element={<ExpertResourcesPage />} />
+          <Route path="/success-stories" element={<SuccessStoriesPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
