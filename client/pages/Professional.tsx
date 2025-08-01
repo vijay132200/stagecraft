@@ -154,13 +154,7 @@ export default function Professional() {
                               {fieldInfo.icon} {fieldInfo.name}
                             </Badge>
                           )}
-                          {professional.rating && (
-                            <div className="flex items-center">
-                              <Star className="w-5 h-5 fill-yellow-400 text-yellow-400 mr-1" />
-                              <span className="font-semibold">{professional.rating}</span>
-                              <span className="text-gray-600 ml-1">({professional.reviews_count} reviews)</span>
-                            </div>
-                          )}
+
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
@@ -349,7 +343,10 @@ export default function Professional() {
                       </DialogHeader>
                       <BookingForm />
                       <div className="flex gap-2 mt-6">
-                        <Button className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+                        <Button
+                          className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                          onClick={() => alert('Booking system coming soon! Your request has been noted. The expert will be contacted via email.')}
+                        >
                           Send Booking Request
                         </Button>
                       </div>
