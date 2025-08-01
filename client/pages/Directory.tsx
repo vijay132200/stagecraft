@@ -16,7 +16,7 @@ export default function Directory() {
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
   const [selectedField, setSelectedField] = useState(searchParams.get('field') || 'all');
   const [selectedLocation, setSelectedLocation] = useState('all');
-  const [feeRange, setFeeRange] = useState([0, 20000]);
+  const [feeRange, setFeeRange] = useState([0, 2000000]);
   const [sortBy, setSortBy] = useState('rating');
 
   // Filter professionals based on current filters
