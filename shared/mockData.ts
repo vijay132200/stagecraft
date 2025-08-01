@@ -66,8 +66,8 @@ export const mockProfessionals: Professional[] = [
     photo: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face',
     bio: 'Leading AI researcher with 15+ years in machine learning and neural networks. Former Google AI researcher, now consulting for Fortune 500 companies on AI transformation.',
     topics: ['Artificial Intelligence', 'Machine Learning', 'Neural Networks', 'AI Ethics', 'Data Science'],
-    fees_min: 5000,
-    fees_max: 15000,
+    fees_min: 400000,
+    fees_max: 1200000,
     availability_start: '2024-02-01',
     availability_end: '2024-12-31',
     location: 'San Francisco, CA',
@@ -80,7 +80,10 @@ export const mockProfessionals: Professional[] = [
     rating: 4.9,
     reviews_count: 127,
     languages: ['English', 'Mandarin'],
-    experience_years: 15
+    experience_years: 15,
+    currently_available: true,
+    next_available_date: '2024-02-15',
+    available_until: '2024-03-30'
   },
   {
     id: '2',
