@@ -309,6 +309,12 @@ export default function Directory() {
                                 {professional.experience_years} years experience
                               </div>
                             )}
+                            <div className="flex items-center text-sm">
+                              <div className={`w-2 h-2 rounded-full mr-2 ${professional.currently_available ? 'bg-green-500' : 'bg-orange-500'}`}></div>
+                              <span className={`font-medium ${professional.currently_available ? 'text-green-700' : 'text-orange-700'}`}>
+                                {professional.currently_available ? 'Available Now' : `Next: ${professional.next_available_date ? new Date(professional.next_available_date).toLocaleDateString('en-IN') : 'TBD'}`}
+                              </span>
+                            </div>
                           </div>
 
                           <div className="flex flex-wrap gap-1 mb-4">
