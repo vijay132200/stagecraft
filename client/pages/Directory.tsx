@@ -324,11 +324,7 @@ export default function Directory() {
                           </div>
 
                           <div className="flex items-center justify-between">
-                            {professional.reviews_count && (
-                              <span className="text-sm text-gray-500">
-                                {professional.reviews_count} reviews
-                              </span>
-                            )}
+
                             <div className="flex gap-1">
                               {professional.languages?.slice(0, 2).map((lang) => (
                                 <Badge key={lang} variant="outline" className="text-xs">
