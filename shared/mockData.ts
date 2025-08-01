@@ -63,7 +63,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '1',
     name: 'Dr. Sarah Chen',
-    photo: 'https://via.placeholder.com/300x300/d0d7de/6e7b8a?text=👤',
+    photo: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIxNTAiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCwgNjApIj48c3ZnIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZiNzI4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiPjxwYXRoIGQ9Ik0yMCAyMXYtMmE0IDQgMCAwIDAtNC00SDhhNCA0IDAgMCAwLTQgNHYyIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSI3IiByPSI0Ii8+PC9zdmc+PC9nPjwvc3ZnPg==',
     bio: 'Leading AI researcher with 15+ years in machine learning and neural networks. Former Google AI researcher, now consulting for Fortune 500 companies on AI transformation.',
     topics: ['Artificial Intelligence', 'Machine Learning', 'Neural Networks', 'AI Ethics', 'Data Science'],
     fees_min: 400000,
@@ -88,7 +88,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '2',
     name: 'Maria Rodriguez',
-    photo: 'https://via.placeholder.com/300x300/d0d7de/6e7b8a?text=👤',
+    photo: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIxNTAiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCwgNjApIj48c3ZnIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZiNzI4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiPjxwYXRoIGQ9Ik0yMCAyMXYtMmE0IDQgMCAwIDAtNC00SDhhNCA0IDAgMCAwLTQgNHYyIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSI3IiByPSI0Ii8+PC9zdmc+PC9nPjwvc3ZnPg==',
     bio: 'Professional contemporary dancer and choreographer. Performed with major dance companies worldwide and now teaches movement therapy and creative expression.',
     topics: ['Contemporary Dance', 'Choreography', 'Movement Therapy', 'Creative Expression', 'Performance Art'],
     fees_min: 120000,
@@ -113,7 +113,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '3',
     name: 'Prof. James Wilson',
-    photo: 'https://via.placeholder.com/300x300/d0d7de/6e7b8a?text=👤',
+    photo: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIxNTAiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCwgNjApIj48c3ZnIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZiNzI4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiPjxwYXRoIGQ9Ik0yMCAyMXYtMmE0IDQgMCAwIDAtNC00SDhhNCA0IDAgMCAwLTQgNHYyIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSI3IiByPSI0Ii8+PC9zdmc+PC9nPjwvc3ZnPg==',
     bio: 'Psychology professor at Harvard University specializing in cognitive psychology and mental health. Author of bestselling books on mindfulness and stress management.',
     topics: ['Cognitive Psychology', 'Mental Health', 'Mindfulness', 'Stress Management', 'Behavioral Science'],
     fees_min: 250000,
@@ -138,7 +138,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '4',
     name: 'Priya Sharma',
-    photo: 'https://via.placeholder.com/300x300/d0d7de/6e7b8a?text=👤',
+    photo: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIxNTAiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCwgNjApIj48c3ZnIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZiNzI4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiPjxwYXRoIGQ9Ik0yMCAyMXYtMmE0IDQgMCAwIDAtNC00SDhhNCA0IDAgMCAwLTQgNHYyIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSI3IiByPSI0Ii8+PC9zdmc+PC9nPjwvc3ZnPg==',
     bio: 'Serial entrepreneur and startup advisor. Built and sold 3 tech companies. Now helps organizations with innovation strategy and digital transformation.',
     topics: ['Entrepreneurship', 'Innovation', 'Digital Transformation', 'Startup Strategy', 'Leadership'],
     fees_min: 320000,
@@ -163,7 +163,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '5',
     name: 'Dr. Michael Thompson',
-    photo: 'https://via.placeholder.com/300x300/d0d7de/6e7b8a?text=👤',
+    photo: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIxNTAiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCwgNjApIj48c3ZnIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZiNzI4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiPjxwYXRoIGQ9Ik0yMCAyMXYtMmE0IDQgMCAwIDAtNC00SDhhNCA0IDAgMCAwLTQgNHYyIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSI3IiByPSI0Ii8+PC9zdmc+PC9nPjwvc3ZnPg==',
     bio: 'Emergency medicine physician and wellness advocate. Speaks on burnout prevention, work-life balance, and healthcare innovation.',
     topics: ['Healthcare Innovation', 'Burnout Prevention', 'Work-Life Balance', 'Emergency Medicine', 'Wellness'],
     fees_min: 200000,
@@ -187,7 +187,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '6',
     name: 'Dr. Elena Kowalski',
-    photo: 'https://via.placeholder.com/300x300/d0d7de/6e7b8a?text=👤',
+    photo: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIxNTAiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCwgNjApIj48c3ZnIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZiNzI4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiPjxwYXRoIGQ9Ik0yMCAyMXYtMmE0IDQgMCAwIDAtNC00SDhhNCA0IDAgMCAwLTQgNHYyIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSI3IiByPSI0Ii8+PC9zdmc+PC9nPjwvc3ZnPg==',
     bio: 'Astrophysicist and science communicator. Makes complex scientific concepts accessible to general audiences. Regular contributor to science documentaries.',
     topics: ['Astrophysics', 'Space Science', 'Science Communication', 'STEM Education', 'Climate Science'],
     fees_min: 290000,
