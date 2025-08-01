@@ -428,7 +428,7 @@ export default function Admin() {
                   </div>
                   <div>
                     <label className="text-sm font-medium">Contact Email</label>
-                    <Input defaultValue="admin@expertconnect.com" />
+                    <Input defaultValue="admin@stagecraft.com" />
                   </div>
                   <div>
                     <label className="text-sm font-medium">Platform Fee (%)</label>
