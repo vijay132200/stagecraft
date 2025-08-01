@@ -14,8 +14,8 @@ import { Professional } from '@shared/types';
 export default function Directory() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
-  const [selectedField, setSelectedField] = useState(searchParams.get('field') || '');
-  const [selectedLocation, setSelectedLocation] = useState('');
+  const [selectedField, setSelectedField] = useState(searchParams.get('field') || 'all');
+  const [selectedLocation, setSelectedLocation] = useState('all');
   const [feeRange, setFeeRange] = useState([0, 20000]);
   const [sortBy, setSortBy] = useState('rating');
 
