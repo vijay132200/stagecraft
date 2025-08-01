@@ -475,7 +475,7 @@ export default function Submit() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <DollarSign className="w-5 h-5 mr-2" />
+                    <IndianRupee className="w-5 h-5 mr-2" />
                     Pricing & Availability
                   </CardTitle>
                   <CardDescription>
