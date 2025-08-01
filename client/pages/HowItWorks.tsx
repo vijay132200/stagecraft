@@ -97,7 +97,7 @@ export default function HowItWorks() {
       points: [
         "Reach thousands of potential clients and organizations",
         "Set your own rates and manage your availability",
-        "Build your reputation with our review and rating system",
+        "Build your reputation through successful engagements",
         "Get paid securely with same-day payment processing"
       ]
     }
