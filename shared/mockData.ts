@@ -116,8 +116,8 @@ export const mockProfessionals: Professional[] = [
     photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face',
     bio: 'Psychology professor at Harvard University specializing in cognitive psychology and mental health. Author of bestselling books on mindfulness and stress management.',
     topics: ['Cognitive Psychology', 'Mental Health', 'Mindfulness', 'Stress Management', 'Behavioral Science'],
-    fees_min: 3000,
-    fees_max: 12000,
+    fees_min: 250000,
+    fees_max: 980000,
     availability_start: '2024-03-01',
     availability_end: '2024-10-31',
     location: 'Boston, MA',
@@ -130,7 +130,10 @@ export const mockProfessionals: Professional[] = [
     rating: 4.7,
     reviews_count: 156,
     languages: ['English'],
-    experience_years: 18
+    experience_years: 18,
+    currently_available: true,
+    next_available_date: '2024-02-20',
+    available_until: '2024-04-15'
   },
   {
     id: '4',
@@ -138,8 +141,8 @@ export const mockProfessionals: Professional[] = [
     photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face',
     bio: 'Serial entrepreneur and startup advisor. Built and sold 3 tech companies. Now helps organizations with innovation strategy and digital transformation.',
     topics: ['Entrepreneurship', 'Innovation', 'Digital Transformation', 'Startup Strategy', 'Leadership'],
-    fees_min: 4000,
-    fees_max: 20000,
+    fees_min: 320000,
+    fees_max: 1650000,
     availability_start: '2024-01-01',
     availability_end: '2024-12-31',
     location: 'Austin, TX',
@@ -152,7 +155,10 @@ export const mockProfessionals: Professional[] = [
     rating: 4.9,
     reviews_count: 203,
     languages: ['English', 'Hindi'],
-    experience_years: 14
+    experience_years: 14,
+    currently_available: true,
+    next_available_date: '2024-02-10',
+    available_until: '2024-05-30'
   },
   {
     id: '5',
@@ -160,8 +166,8 @@ export const mockProfessionals: Professional[] = [
     photo: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300&h=300&fit=crop&crop=face',
     bio: 'Emergency medicine physician and wellness advocate. Speaks on burnout prevention, work-life balance, and healthcare innovation.',
     topics: ['Healthcare Innovation', 'Burnout Prevention', 'Work-Life Balance', 'Emergency Medicine', 'Wellness'],
-    fees_min: 2500,
-    fees_max: 10000,
+    fees_min: 200000,
+    fees_max: 820000,
     availability_start: '2024-02-15',
     availability_end: '2024-11-15',
     location: 'Seattle, WA',
@@ -173,7 +179,10 @@ export const mockProfessionals: Professional[] = [
     rating: 4.6,
     reviews_count: 94,
     languages: ['English'],
-    experience_years: 11
+    experience_years: 11,
+    currently_available: false,
+    next_available_date: '2024-04-01',
+    available_until: '2024-04-25'
   },
   {
     id: '6',
@@ -181,8 +190,8 @@ export const mockProfessionals: Professional[] = [
     photo: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300&h=300&fit=crop&crop=face',
     bio: 'Astrophysicist and science communicator. Makes complex scientific concepts accessible to general audiences. Regular contributor to science documentaries.',
     topics: ['Astrophysics', 'Space Science', 'Science Communication', 'STEM Education', 'Climate Science'],
-    fees_min: 3500,
-    fees_max: 14000,
+    fees_min: 290000,
+    fees_max: 1150000,
     availability_start: '2024-01-20',
     availability_end: '2024-09-30',
     location: 'Chicago, IL',
@@ -195,7 +204,10 @@ export const mockProfessionals: Professional[] = [
     rating: 4.8,
     reviews_count: 112,
     languages: ['English', 'Polish'],
-    experience_years: 13
+    experience_years: 13,
+    currently_available: true,
+    next_available_date: '2024-02-25',
+    available_until: '2024-06-10'
   }
 ];
 
