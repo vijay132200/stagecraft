@@ -271,14 +271,7 @@ export default function Directory() {
                             alt={professional.name}
                             className="w-full h-48 object-cover"
                           />
-                          <div className="absolute top-3 right-3 flex gap-2">
-                            {professional.rating && (
-                              <Badge className="bg-white/90 text-gray-800 hover:bg-white/90">
-                                <Star className="w-3 h-3 mr-1 fill-yellow-400 text-yellow-400" />
-                                {professional.rating}
-                              </Badge>
-                            )}
-                          </div>
+
                           <div className="absolute top-3 left-3">
                             <Badge className="bg-blue-600 hover:bg-blue-600">
                               {fieldsOfExpertise.find(f => f.id === professional.field_of_expertise)?.icon} 
