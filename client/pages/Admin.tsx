@@ -316,7 +316,7 @@ export default function Admin() {
                           <div>
                             <p className="font-medium">{professional.name}</p>
                             <p className="text-sm text-gray-600">
-                              {professional.rating && `⭐ ${professional.rating} (${professional.reviews_count} reviews)`}
+                              {professional.experience_years} years experience
                             </p>
                           </div>
                         </div>
