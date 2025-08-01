@@ -246,12 +246,7 @@ export default function Index() {
                           {professional.name}
                         </h3>
                         <p className="text-sm text-gray-500">{professional.location}</p>
-                        {professional.rating && (
-                          <div className="flex items-center mt-1">
-                            <Star className="w-4 h-4 fill-yellow-400 text-yellow-400 mr-1" />
-                            <span className="text-sm text-gray-600">{professional.rating}</span>
-                          </div>
-                        )}
+
                       </div>
                     </div>
                     <p className="text-sm text-gray-600 mb-4 line-clamp-3">
