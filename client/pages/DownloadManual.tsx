@@ -3,11 +3,11 @@ import { Download, FileText, ArrowLeft, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
-const USER_MANUAL_CONTENT = `# 📖 ExpertConnect Platform - Complete User Manual
+const USER_MANUAL_CONTENT = `# 📖 StageCraft Platform - Complete User Manual
 
 ## 🌟 **Platform Overview**
 
-**ExpertConnect** is your WordPress-style marketplace for discovering and booking professional experts, speakers, and performers for events, workshops, lectures, and cultural activities.
+**StageCraft** is your WordPress-style marketplace for discovering and booking professional experts, speakers, and performers for events, workshops, lectures, and cultural activities.
 
 **Live Platform**: \`https://516efc07c4704fa3b58cfaf3d522aa91-66aef374cf8b492ba95ff1926.fly.dev\`
 
@@ -464,7 +464,7 @@ Visit: \`/admin\` (password protected in production)
 
 ---
 
-**🚀 Your ExpertConnect platform is ready to launch!** 
+**🚀 Your StageCraft platform is ready to launch!** 
 
 The foundation is solid, the design is professional, and all core functionality is implemented. You can start connecting experts with organizations immediately while gradually adding backend features for scale.
 
@@ -476,7 +476,7 @@ export default function DownloadManual() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'ExpertConnect_User_Manual.md';
+    a.download = 'StageCraft_User_Manual.md';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -490,7 +490,7 @@ export default function DownloadManual() {
         <!DOCTYPE html>
         <html>
         <head>
-          <title>ExpertConnect User Manual</title>
+          <title>StageCraft User Manual</title>
           <style>
             body { 
               font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
@@ -555,7 +555,7 @@ export default function DownloadManual() {
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              ExpertConnect
+              StageCraft
             </span>
           </Link>
           <Link to="/">
@@ -573,7 +573,7 @@ export default function DownloadManual() {
             <FileText className="w-12 h-12 text-blue-600" />
           </div>
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            ExpertConnect User Manual
+            StageCraft User Manual
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             Complete guide to using and managing your professional booking platform
