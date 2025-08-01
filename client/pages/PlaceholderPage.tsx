@@ -113,7 +113,7 @@ export const ContactPage = () => (
     title="Contact Us"
     description="Get in touch with our team for support, partnerships, or general inquiries."
     suggestions={[
-      "Email us at support@expertconnect.com",
+      "Email us at support@stagecraft.com",
       "Call our support line during business hours",
       "Check our FAQ section for common questions",
       "Follow us on social media for updates"
