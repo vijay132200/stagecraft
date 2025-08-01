@@ -203,10 +203,10 @@ export default function Directory() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="rating">Rating</SelectItem>
+                    <SelectItem value="experience">Experience</SelectItem>
                     <SelectItem value="price-low">Price: Low to High</SelectItem>
                     <SelectItem value="price-high">Price: High to Low</SelectItem>
-                    <SelectItem value="experience">Experience</SelectItem>
+                    <SelectItem value="name">Name</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
