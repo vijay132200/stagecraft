@@ -39,7 +39,7 @@ export default function HowItWorks() {
       description: "Start a conversation to discuss your requirements and expectations.",
       details: [
         "Send direct messages to clarify your event needs and goals",
-        "Schedule video calls for detailed planning and collaboration",
+        "Schedule calls for detailed planning and collaboration",
         "Get personalized proposals and custom pricing for your event"
       ],
       color: "from-green-500 to-green-600"
