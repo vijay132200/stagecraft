@@ -30,7 +30,7 @@ const mockMessages = [
   },
   {
     id: '2',
-    from: 'support@expertconnect.com',
+    from: 'support@stagecraft.com',
     subject: 'Platform Feedback',
     message: 'Great platform! Easy to find experts. Would love to see more filtering options.',
     timestamp: '2024-01-14T15:45:00Z',
