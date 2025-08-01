@@ -91,8 +91,8 @@ export const mockProfessionals: Professional[] = [
     photo: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=300&h=300&fit=crop&crop=face',
     bio: 'Professional contemporary dancer and choreographer. Performed with major dance companies worldwide and now teaches movement therapy and creative expression.',
     topics: ['Contemporary Dance', 'Choreography', 'Movement Therapy', 'Creative Expression', 'Performance Art'],
-    fees_min: 1500,
-    fees_max: 8000,
+    fees_min: 120000,
+    fees_max: 650000,
     availability_start: '2024-01-15',
     availability_end: '2024-11-30',
     location: 'New York, NY',
@@ -105,7 +105,10 @@ export const mockProfessionals: Professional[] = [
     rating: 4.8,
     reviews_count: 89,
     languages: ['English', 'Spanish'],
-    experience_years: 12
+    experience_years: 12,
+    currently_available: false,
+    next_available_date: '2024-03-01',
+    available_until: '2024-03-20'
   },
   {
     id: '3',
