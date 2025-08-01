@@ -63,7 +63,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '1',
     name: 'Dr. Sarah Chen',
-    photo: 'https://via.placeholder.com/300x300/4267B2/ffffff?text=%F0%9F%91%A9%E2%80%8D%F0%9F%94%AC',
+    photo: 'https://via.placeholder.com/300x300/d0d7de/6e7b8a?text=👤',
     bio: 'Leading AI researcher with 15+ years in machine learning and neural networks. Former Google AI researcher, now consulting for Fortune 500 companies on AI transformation.',
     topics: ['Artificial Intelligence', 'Machine Learning', 'Neural Networks', 'AI Ethics', 'Data Science'],
     fees_min: 400000,
