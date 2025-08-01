@@ -249,7 +249,7 @@ export default function Index() {
 
                       </div>
                     </div>
-                    <p className="text-sm text-gray-600 mb-4 line-clamp-3">
+                    <p className="text-sm text-gray-300 mb-4 line-clamp-3">
                       {professional.bio}
                     </p>
                     <div className="flex flex-wrap gap-1">
