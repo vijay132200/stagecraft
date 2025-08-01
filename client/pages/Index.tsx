@@ -180,11 +180,11 @@ export default function Index() {
                         {professional.bio}
                       </p>
                       <div className="space-y-2">
-                        <div className="flex items-center text-sm text-gray-500">
+                        <div className="flex items-center text-sm text-gray-400">
                           <MapPin className="w-4 h-4 mr-2" />
                           {professional.location}
                         </div>
-                        <div className="flex items-center text-sm text-gray-500">
+                        <div className="flex items-center text-sm text-gray-400">
                           <IndianRupee className="w-4 h-4 mr-2" />
                           ₹{professional.fees_min.toLocaleString('en-IN')} - ₹{professional.fees_max.toLocaleString('en-IN')}
                         </div>
