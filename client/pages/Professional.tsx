@@ -397,10 +397,7 @@ export default function Professional() {
                   <span className="font-medium">{professional.experience_years} years</span>
                 </div>
 
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Reviews</span>
-                  <span className="font-medium">{professional.reviews_count}</span>
-                </div>
+
                 <div className="flex justify-between">
                   <span className="text-gray-600">Languages</span>
                   <span className="font-medium">{professional.languages?.length}</span>
