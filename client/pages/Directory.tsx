@@ -63,8 +63,8 @@ export default function Directory() {
 
   const clearFilters = () => {
     setSearchQuery('');
-    setSelectedField('');
-    setSelectedLocation('');
+    setSelectedField('all');
+    setSelectedLocation('all');
     setFeeRange([0, 20000]);
     setSearchParams(new URLSearchParams());
   };
