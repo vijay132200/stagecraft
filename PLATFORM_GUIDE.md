@@ -1,4 +1,4 @@
-# 🚀 ExpertConnect Platform Management Guide
+# 🚀 StageCraft Platform Management Guide
 
 ## 📱 **How to Access Your Admin Panel**
 
