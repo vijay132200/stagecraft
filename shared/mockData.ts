@@ -88,7 +88,7 @@ export const mockProfessionals: Professional[] = [
   {
     id: '2',
     name: 'Maria Rodriguez',
-    photo: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=300&h=300&fit=crop&crop=face',
+    photo: 'https://via.placeholder.com/300x300/e5e7eb/6b7280?text=SC',
     bio: 'Professional contemporary dancer and choreographer. Performed with major dance companies worldwide and now teaches movement therapy and creative expression.',
     topics: ['Contemporary Dance', 'Choreography', 'Movement Therapy', 'Creative Expression', 'Performance Art'],
     fees_min: 120000,
