@@ -356,13 +356,21 @@ export default function Professional() {
                     </DialogContent>
                   </Dialog>
 
-                  <Button variant="outline" className="w-full">
+                  <Button
+                    variant="outline"
+                    className="w-full"
+                    onClick={() => alert('Messaging feature coming soon! For now, please use the booking form to contact the expert.')}
+                  >
                     <MessageCircle className="w-4 h-4 mr-2" />
                     Message First
                   </Button>
 
                   <div className="grid grid-cols-1 gap-2">
-                    <Button variant="outline" size="sm">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => alert('Email functionality coming soon! Please use the booking form to contact the expert.')}
+                    >
                       <Mail className="w-4 h-4 mr-1" />
                       Email
                     </Button>
