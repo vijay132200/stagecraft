@@ -94,16 +94,16 @@ export default function Index() {
           {/* Quick Stats */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
             <div className="text-center">
-              <div className="text-3xl font-bold text-blue-600 mb-2">1,200+</div>
-              <div className="text-gray-600">Verified Experts</div>
+              <div className="text-3xl font-bold text-white mb-2">1,200+</div>
+              <div className="text-gray-400">Verified Experts</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-purple-600 mb-2">50+</div>
-              <div className="text-gray-600">Fields of Expertise</div>
+              <div className="text-3xl font-bold text-white mb-2">50+</div>
+              <div className="text-gray-400">Fields of Expertise</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-green-600 mb-2">98%</div>
-              <div className="text-gray-600">Satisfaction Rate</div>
+              <div className="text-3xl font-bold text-white mb-2">98%</div>
+              <div className="text-gray-400">Satisfaction Rate</div>
             </div>
           </div>
         </div>
