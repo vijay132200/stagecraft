@@ -191,7 +191,7 @@ export default function Index() {
                         </div>
                         <div className="flex items-center text-sm text-gray-500">
                           <DollarSign className="w-4 h-4 mr-2" />
-                          ${professional.fees_min.toLocaleString()} - ${professional.fees_max.toLocaleString()}
+                          ₹{professional.fees_min.toLocaleString('en-IN')} - ₹{professional.fees_max.toLocaleString('en-IN')}
                         </div>
                       </div>
                       <div className="flex flex-wrap gap-1 mt-3">
