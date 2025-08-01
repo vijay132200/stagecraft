@@ -36,14 +36,14 @@ export default function Directory() {
 
     // Sort results
     switch (sortBy) {
-      case 'rating':
-        return results.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+      case 'experience':
+        return results.sort((a, b) => (b.experience_years || 0) - (a.experience_years || 0));
       case 'price-low':
         return results.sort((a, b) => a.fees_min - b.fees_min);
       case 'price-high':
         return results.sort((a, b) => b.fees_min - a.fees_min);
-      case 'experience':
-        return results.sort((a, b) => (b.experience_years || 0) - (a.experience_years || 0));
+      case 'name':
+        return results.sort((a, b) => a.name.localeCompare(b.name));
       default:
         return results;
     }
