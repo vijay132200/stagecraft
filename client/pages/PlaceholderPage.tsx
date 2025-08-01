@@ -24,7 +24,7 @@ export default function PlaceholderPage({
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              ExpertConnect
+              StageCraft
             </span>
           </Link>
           <nav className="hidden md:flex items-center space-x-8">
@@ -98,7 +98,7 @@ export default function PlaceholderPage({
 export const HowItWorksPage = () => (
   <PlaceholderPage
     title="How It Works"
-    description="Learn how ExpertConnect makes finding and booking professionals simple and secure."
+    description="Learn how StageCraft makes finding and booking professionals simple and secure."
     suggestions={[
       "Browse our directory of verified professionals",
       "Use filters to find experts that match your needs",
@@ -124,7 +124,7 @@ export const ContactPage = () => (
 export const HelpPage = () => (
   <PlaceholderPage
     title="Help Center"
-    description="Find answers to common questions and learn how to make the most of ExpertConnect."
+    description="Find answers to common questions and learn how to make the most of StageCraft."
     suggestions={[
       "Browse our comprehensive FAQ section",
       "Watch tutorial videos on how to use the platform",
@@ -137,7 +137,7 @@ export const HelpPage = () => (
 export const PricingPage = () => (
   <PlaceholderPage
     title="Pricing"
-    description="Transparent pricing for organizations and professionals using ExpertConnect."
+    description="Transparent pricing for organizations and professionals using StageCraft."
     suggestions={[
       "Free to browse and contact experts",
       "Small platform fee on successful bookings",
@@ -150,7 +150,7 @@ export const PricingPage = () => (
 export const PrivacyPage = () => (
   <PlaceholderPage
     title="Privacy Policy"
-    description="Learn how we protect your data and respect your privacy on ExpertConnect."
+    description="Learn how we protect your data and respect your privacy on StageCraft."
     suggestions={[
       "We use industry-standard security measures",
       "Your personal information is never sold to third parties",
@@ -163,7 +163,7 @@ export const PrivacyPage = () => (
 export const ExpertResourcesPage = () => (
   <PlaceholderPage
     title="Expert Resources"
-    description="Tools and resources to help professionals succeed on ExpertConnect."
+    description="Tools and resources to help professionals succeed on StageCraft."
     suggestions={[
       "Tips for creating an attractive profile",
       "Best practices for client communication",
@@ -176,7 +176,7 @@ export const ExpertResourcesPage = () => (
 export const SuccessStoriesPage = () => (
   <PlaceholderPage
     title="Success Stories"
-    description="Inspiring stories from professionals and organizations using ExpertConnect."
+    description="Inspiring stories from professionals and organizations using StageCraft."
     suggestions={[
       "Read case studies from successful collaborations",
       "Learn how experts have grown their businesses",
