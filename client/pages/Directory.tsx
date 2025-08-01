@@ -97,7 +97,7 @@ export default function Directory() {
             <SelectValue placeholder="All locations" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">All locations</SelectItem>
+            <SelectItem value="all">All locations</SelectItem>
             {locations.map(location => (
               <SelectItem key={location} value={location}>
                 {location}
