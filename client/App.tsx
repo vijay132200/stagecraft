@@ -12,8 +12,8 @@ import Professional from "./pages/Professional";
 import Submit from "./pages/Submit";
 import Admin from "./pages/Admin";
 import DownloadManual from "./pages/DownloadManual";
+import HowItWorks from "./pages/HowItWorks";
 import {
-  HowItWorksPage,
   ContactPage,
   HelpPage,
   PricingPage,
