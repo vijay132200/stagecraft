@@ -21,10 +21,10 @@ export function DefaultAvatar({ size = 300, className = "" }: DefaultAvatarProps
 
 // Generate a data URL for the default avatar
 export function getDefaultAvatarUrl(size: number = 300): string {
-  // Create an SVG that looks like Facebook's default avatar
+  // Create an SVG that looks like a rounded square default avatar
   const svg = `
     <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">
-      <rect width="${size}" height="${size}" fill="#d1d5db" rx="${size/2}"/>
+      <rect width="${size}" height="${size}" fill="#d1d5db" rx="24"/>
       <g transform="translate(${size * 0.2}, ${size * 0.2})">
         <svg width="${size * 0.6}" height="${size * 0.6}" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.5">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
@@ -33,6 +33,6 @@ export function getDefaultAvatarUrl(size: number = 300): string {
       </g>
     </svg>
   `;
-  
+
   return `data:image/svg+xml;base64,${btoa(svg)}`;
 }
