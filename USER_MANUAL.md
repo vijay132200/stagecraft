@@ -1,8 +1,8 @@
-# 📖 ExpertConnect Platform - Complete User Manual
+# 📖 StageCraft Platform - Complete User Manual
 
 ## 🌟 **Platform Overview**
 
-**ExpertConnect** is your WordPress-style marketplace for discovering and booking professional experts, speakers, and performers for events, workshops, lectures, and cultural activities.
+**StageCraft** is your WordPress-style marketplace for discovering and booking professional experts, speakers, and performers for events, workshops, lectures, and cultural activities.
 
 **Live Platform**: `https://516efc07c4704fa3b58cfaf3d522aa91-66aef374cf8b492ba95ff1926.fly.dev`
 
@@ -459,7 +459,7 @@ Visit: `/admin` (password protected in production)
 
 ---
 
-**🚀 Your ExpertConnect platform is ready to launch!** 
+**🚀 Your StageCraft platform is ready to launch!** 
 
 The foundation is solid, the design is professional, and all core functionality is implemented. You can start connecting experts with organizations immediately while gradually adding backend features for scale.
 
