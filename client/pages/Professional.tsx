@@ -306,7 +306,7 @@ export default function Professional() {
                     <span className="text-sm text-gray-600">Fee Range</span>
                   </div>
                   <span className="font-semibold">
-                    ${professional.fees_min.toLocaleString()} - ${professional.fees_max.toLocaleString()}
+                    ₹{professional.fees_min.toLocaleString('en-IN')} - ₹{professional.fees_max.toLocaleString('en-IN')}
                   </span>
                 </div>
 
