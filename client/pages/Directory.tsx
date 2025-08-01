@@ -80,7 +80,7 @@ export default function Directory() {
             <SelectValue placeholder="All fields" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">All fields</SelectItem>
+            <SelectItem value="all">All fields</SelectItem>
             {fieldsOfExpertise.map(field => (
               <SelectItem key={field.id} value={field.id}>
                 {field.icon} {field.name}
