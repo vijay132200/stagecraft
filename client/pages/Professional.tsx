@@ -310,6 +310,28 @@ export default function Professional() {
                   </span>
                 </div>
 
+                {/* Availability Status */}
+                <div className={`p-4 rounded-lg border-2 ${professional.currently_available ? 'bg-green-50 border-green-200' : 'bg-orange-50 border-orange-200'}`}>
+                  <div className="flex items-center mb-2">
+                    <div className={`w-3 h-3 rounded-full mr-2 ${professional.currently_available ? 'bg-green-500' : 'bg-orange-500'}`}></div>
+                    <span className={`font-medium ${professional.currently_available ? 'text-green-800' : 'text-orange-800'}`}>
+                      {professional.currently_available ? 'Currently Available' : 'Currently Busy'}
+                    </span>
+                  </div>
+                  <div className="text-sm text-gray-600 space-y-1">
+                    {professional.currently_available ? (
+                      <p>Available until {professional.available_until ? new Date(professional.available_until).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : 'TBD'}</p>
+                    ) : (
+                      <>
+                        <p>Next available: {professional.next_available_date ? new Date(professional.next_available_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : 'TBD'}</p>
+                        {professional.available_until && (
+                          <p>Available until: {new Date(professional.available_until).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                        )}
+                      </>
+                    )}
+                  </div>
+                </div>
+
                 <div className="space-y-3">
                   <Dialog>
                     <DialogTrigger asChild>
