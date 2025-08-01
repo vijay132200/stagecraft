@@ -1,0 +1,475 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { 
+  Users, MessageSquare, Settings, BarChart3, Plus, Eye, Edit, 
+  Trash2, Search, Filter, Download, Sparkles, Shield, Clock,
+  CheckCircle, XCircle, AlertCircle, Mail, Phone, MapPin
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { mockProfessionals, fieldsOfExpertise } from '@shared/mockData';
+
+// Mock admin data
+const mockMessages = [
+  {
+    id: '1',
+    from: 'john@university.edu',
+    subject: 'Booking Inquiry - AI Workshop',
+    message: 'Hi, we would like to book Dr. Sarah Chen for a 2-day AI workshop for our computer science students.',
+    timestamp: '2024-01-15T10:30:00Z',
+    status: 'unread',
+    type: 'booking'
+  },
+  {
+    id: '2',
+    from: 'support@expertconnect.com',
+    subject: 'Platform Feedback',
+    message: 'Great platform! Easy to find experts. Would love to see more filtering options.',
+    timestamp: '2024-01-14T15:45:00Z',
+    status: 'read',
+    type: 'feedback'
+  },
+  {
+    id: '3',
+    from: 'maria.dance@gmail.com',
+    subject: 'Profile Update Request',
+    message: 'I need to update my availability dates and add new workshops to my profile.',
+    timestamp: '2024-01-13T09:15:00Z',
+    status: 'replied',
+    type: 'support'
+  }
+];
+
+const mockStats = {
+  totalExperts: 1200,
+  pendingApprovals: 23,
+  totalBookings: 847,
+  monthlyRevenue: 145600,
+  newSignups: 34,
+  unreadMessages: 12
+};
+
+export default function Admin() {
+  const [selectedTab, setSelectedTab] = useState('dashboard');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+
+  const filteredProfessionals = mockProfessionals.filter(prof => {
+    const matchesSearch = prof.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                         prof.email?.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesStatus = statusFilter === 'all' || prof.profile_status === statusFilter;
+    return matchesSearch && matchesStatus;
+  });
+
+  const filteredMessages = mockMessages.filter(msg => {
+    return msg.from.toLowerCase().includes(searchQuery.toLowerCase()) ||
+           msg.subject.toLowerCase().includes(searchQuery.toLowerCase());
+  });
+
+  const getStatusBadge = (status: string) => {
+    const statusConfig = {
+      approved: { color: 'bg-green-100 text-green-800', label: 'Approved' },
+      pending: { color: 'bg-yellow-100 text-yellow-800', label: 'Pending' },
+      rejected: { color: 'bg-red-100 text-red-800', label: 'Rejected' }
+    };
+    const config = statusConfig[status as keyof typeof statusConfig] || statusConfig.pending;
+    return <Badge className={config.color}>{config.label}</Badge>;
+  };
+
+  const getMessageStatusIcon = (status: string) => {
+    switch (status) {
+      case 'unread': return <AlertCircle className="w-4 h-4 text-orange-500" />;
+      case 'read': return <Eye className="w-4 h-4 text-blue-500" />;
+      case 'replied': return <CheckCircle className="w-4 h-4 text-green-500" />;
+      default: return <AlertCircle className="w-4 h-4 text-gray-500" />;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Admin Header */}
+      <header className="border-b bg-white">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <Link to="/" className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                <Sparkles className="w-5 h-5 text-white" />
+              </div>
+              <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                ExpertConnect
+              </span>
+            </Link>
+            <Badge className="bg-red-100 text-red-800">
+              <Shield className="w-3 h-3 mr-1" />
+              Admin Panel
+            </Badge>
+          </div>
+          <div className="flex items-center space-x-4">
+            <Badge variant="outline" className="text-orange-600 border-orange-200">
+              {mockStats.unreadMessages} unread messages
+            </Badge>
+            <Button variant="outline" size="sm">
+              <Link to="/" className="flex items-center">
+                View Site
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <div className="container mx-auto px-4 py-8">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Admin Dashboard</h1>
+          <p className="text-gray-600">Manage your ExpertConnect platform</p>
+        </div>
+
+        <Tabs value={selectedTab} onValueChange={setSelectedTab} className="space-y-6">
+          <TabsList className="grid w-full grid-cols-5">
+            <TabsTrigger value="dashboard" className="flex items-center gap-2">
+              <BarChart3 className="w-4 h-4" />
+              Dashboard
+            </TabsTrigger>
+            <TabsTrigger value="professionals" className="flex items-center gap-2">
+              <Users className="w-4 h-4" />
+              Professionals
+            </TabsTrigger>
+            <TabsTrigger value="messages" className="flex items-center gap-2">
+              <MessageSquare className="w-4 h-4" />
+              Messages
+            </TabsTrigger>
+            <TabsTrigger value="bookings" className="flex items-center gap-2">
+              <Clock className="w-4 h-4" />
+              Bookings
+            </TabsTrigger>
+            <TabsTrigger value="settings" className="flex items-center gap-2">
+              <Settings className="w-4 h-4" />
+              Settings
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Dashboard Tab */}
+          <TabsContent value="dashboard" className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <Card>
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-gray-600">Total Experts</p>
+                      <p className="text-2xl font-bold text-gray-900">{mockStats.totalExperts.toLocaleString()}</p>
+                    </div>
+                    <Users className="w-8 h-8 text-blue-600" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-gray-600">Pending Approvals</p>
+                      <p className="text-2xl font-bold text-orange-600">{mockStats.pendingApprovals}</p>
+                    </div>
+                    <Clock className="w-8 h-8 text-orange-600" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-gray-600">Total Bookings</p>
+                      <p className="text-2xl font-bold text-green-600">{mockStats.totalBookings.toLocaleString()}</p>
+                    </div>
+                    <CheckCircle className="w-8 h-8 text-green-600" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-gray-600">Monthly Revenue</p>
+                      <p className="text-2xl font-bold text-purple-600">${mockStats.monthlyRevenue.toLocaleString()}</p>
+                    </div>
+                    <BarChart3 className="w-8 h-8 text-purple-600" />
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Recent Activity</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                      <p className="text-sm">New expert registration: Dr. Sarah Chen</p>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                      <p className="text-sm">Booking confirmed: AI Workshop at Stanford</p>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      <p className="text-sm">New message from john@university.edu</p>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                      <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                      <p className="text-sm">Payment received: $5,000</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Top Fields This Month</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    {fieldsOfExpertise.slice(0, 5).map((field, index) => (
+                      <div key={field.id} className="flex items-center justify-between">
+                        <div className="flex items-center space-x-2">
+                          <span className="text-lg">{field.icon}</span>
+                          <span className="text-sm font-medium">{field.name}</span>
+                        </div>
+                        <Badge variant="secondary">{Math.floor(Math.random() * 50) + 10} bookings</Badge>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+
+          {/* Professionals Tab */}
+          <TabsContent value="professionals" className="space-y-6">
+            <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
+              <div className="flex gap-4 w-full sm:w-auto">
+                <div className="relative flex-1 sm:w-64">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                  <Input
+                    placeholder="Search professionals..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="pl-10"
+                  />
+                </div>
+                <Select value={statusFilter} onValueChange={setStatusFilter}>
+                  <SelectTrigger className="w-32">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Status</SelectItem>
+                    <SelectItem value="approved">Approved</SelectItem>
+                    <SelectItem value="pending">Pending</SelectItem>
+                    <SelectItem value="rejected">Rejected</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm">
+                  <Download className="w-4 h-4 mr-2" />
+                  Export
+                </Button>
+                <Button size="sm">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Add Expert
+                </Button>
+              </div>
+            </div>
+
+            <Card>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Professional</TableHead>
+                    <TableHead>Field</TableHead>
+                    <TableHead>Location</TableHead>
+                    <TableHead>Fee Range</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {filteredProfessionals.slice(0, 10).map((professional) => (
+                    <TableRow key={professional.id}>
+                      <TableCell>
+                        <div className="flex items-center space-x-3">
+                          <Avatar className="w-10 h-10">
+                            <AvatarImage src={professional.photo} alt={professional.name} />
+                            <AvatarFallback>{professional.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                          </Avatar>
+                          <div>
+                            <p className="font-medium">{professional.name}</p>
+                            <p className="text-sm text-gray-600">
+                              {professional.rating && `⭐ ${professional.rating} (${professional.reviews_count} reviews)`}
+                            </p>
+                          </div>
+                        </div>
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant="outline">
+                          {fieldsOfExpertise.find(f => f.id === professional.field_of_expertise)?.name}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-sm text-gray-600">{professional.location}</TableCell>
+                      <TableCell className="text-sm">
+                        ${professional.fees_min.toLocaleString()} - ${professional.fees_max.toLocaleString()}
+                      </TableCell>
+                      <TableCell>{getStatusBadge(professional.profile_status)}</TableCell>
+                      <TableCell>
+                        <div className="flex items-center space-x-2">
+                          <Button variant="outline" size="sm">
+                            <Eye className="w-4 h-4" />
+                          </Button>
+                          <Button variant="outline" size="sm">
+                            <Edit className="w-4 h-4" />
+                          </Button>
+                          <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700">
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </Card>
+          </TabsContent>
+
+          {/* Messages Tab */}
+          <TabsContent value="messages" className="space-y-6">
+            <div className="flex justify-between items-center">
+              <div className="relative w-64">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Input
+                  placeholder="Search messages..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-10"
+                />
+              </div>
+              <Button size="sm">
+                <Plus className="w-4 h-4 mr-2" />
+                Send Message
+              </Button>
+            </div>
+
+            <Card>
+              <CardContent className="p-0">
+                <div className="divide-y">
+                  {filteredMessages.map((message) => (
+                    <div key={message.id} className="p-4 hover:bg-gray-50 cursor-pointer">
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <div className="flex items-center space-x-2 mb-1">
+                            {getMessageStatusIcon(message.status)}
+                            <span className="font-medium text-sm">{message.from}</span>
+                            <Badge variant="outline" className="text-xs">
+                              {message.type}
+                            </Badge>
+                          </div>
+                          <h4 className="font-medium text-gray-900 mb-1">{message.subject}</h4>
+                          <p className="text-sm text-gray-600 line-clamp-2">{message.message}</p>
+                        </div>
+                        <div className="text-xs text-gray-500 ml-4">
+                          {new Date(message.timestamp).toLocaleDateString()}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Bookings Tab */}
+          <TabsContent value="bookings" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Recent Bookings</CardTitle>
+                <CardDescription>Manage and track all booking requests</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="text-center py-8 text-gray-500">
+                  <Clock className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                  <p>Booking management system would be implemented here.</p>
+                  <p className="text-sm mt-2">This requires backend integration with a real database.</p>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Settings Tab */}
+          <TabsContent value="settings" className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Platform Settings</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div>
+                    <label className="text-sm font-medium">Platform Name</label>
+                    <Input defaultValue="ExpertConnect" />
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium">Contact Email</label>
+                    <Input defaultValue="admin@expertconnect.com" />
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium">Platform Fee (%)</label>
+                    <Input defaultValue="10" type="number" />
+                  </div>
+                  <Button>Save Settings</Button>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Data Management</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-sm text-gray-600 mb-4">
+                    Currently using mock data. To make this production-ready:
+                  </p>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      <span>Set up a database (PostgreSQL, MongoDB, etc.)</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      <span>Create API endpoints for data management</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      <span>Implement user authentication</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      <span>Add payment processing</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </div>
+  );
+}
