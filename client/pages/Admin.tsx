@@ -213,7 +213,8 @@ export default function Admin() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-medium text-gray-600">Total Bookings</p>
-                      <p className="text-2xl font-bold text-green-600">{mockStats.totalBookings.toLocaleString()}</p>
+                      <p className="text-2xl font-bold text-green-600">{realStats.totalVisitors.toLocaleString()}</p>
+                      <p className="text-xs text-gray-500">Today: {realStats.todayVisitors}</p>
                     </div>
                     <CheckCircle className="w-8 h-8 text-green-600" />
                   </div>
