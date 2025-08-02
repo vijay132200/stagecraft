@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   Star, MapPin, IndianRupee, Calendar, Globe, MessageCircle,
-  Clock, Award, Languages, Sparkles, ArrowLeft, Heart,
+  Clock, Award, Languages, Shield, ArrowLeft, Heart,
   Share2, Mail, Phone
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
