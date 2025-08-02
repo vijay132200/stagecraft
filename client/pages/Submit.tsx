@@ -143,19 +143,27 @@ export default function Submit() {
         })
       });
 
-      // Read response body once and handle based on status
-      let result;
-      try {
-        result = await response.json();
-      } catch (parseError) {
-        throw new Error(`Server responded with ${response.status}: Unable to parse response`);
-      }
-
+      // Handle response based on status
       if (!response.ok) {
-        // Handle HTTP errors using the parsed JSON if available
-        const errorMessage = result?.error || result?.message || `Server error (${response.status})`;
+        // For error responses, try to get error message
+        let errorMessage = `Server error (${response.status})`;
+        try {
+          const errorData = await response.json();
+          errorMessage = errorData?.error || errorData?.message || errorMessage;
+        } catch {
+          // If JSON parsing fails, try to get text
+          try {
+            const errorText = await response.text();
+            errorMessage = errorText || errorMessage;
+          } catch {
+            // If both fail, use default message
+          }
+        }
         throw new Error(errorMessage);
       }
+
+      // For successful responses, parse as JSON
+      const result = await response.json();
 
       if (result.success) {
         setIsSubmitting(false);
