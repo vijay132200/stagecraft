@@ -264,7 +264,7 @@ export default function Admin() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-medium text-gray-300">Monthly Revenue</p>
-                      <p className="text-2xl font-bold text-purple-600">${mockStats.monthlyRevenue.toLocaleString()}</p>
+                      <p className="text-2xl font-bold text-purple-600">₹{realStats.monthlyRevenue.toLocaleString()}</p>
                     </div>
                     <BarChart3 className="w-8 h-8 text-purple-600" />
                   </div>
