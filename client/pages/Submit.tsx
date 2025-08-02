@@ -196,10 +196,10 @@ export default function Submit() {
       let errorMessage = "There was an error submitting your application. Please try again.";
 
       if (error instanceof Error) {
-        if (error.message.includes('401')) {
-          errorMessage = "Please sign in again to submit your application.";
-        } else if (error.message.includes('403')) {
-          errorMessage = "You don't have permission to perform this action.";
+        if (error.message.includes('401') || error.message.includes('403')) {
+          errorMessage = "Authentication failed. Please sign in again to submit your application.";
+          // Clear invalid token
+          localStorage.removeItem('stagecraft_token');
         } else if (error.message.includes('500')) {
           errorMessage = "Server error. Please try again later.";
         } else {
