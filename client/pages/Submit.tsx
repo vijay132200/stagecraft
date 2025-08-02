@@ -174,7 +174,7 @@ export default function Submit() {
 
         if (userResult.success && userResult.user) {
           expertUserId = userResult.user.id;
-          console.log('✅ User account created for expert:', userResult.user.email);
+          console.log('User account created for expert:', userResult.user.email);
         } else {
           console.error('❌ Failed to create user account:', userResult.error);
           expertUserId = 'guest-' + Date.now();
