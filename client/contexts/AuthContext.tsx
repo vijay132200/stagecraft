@@ -116,12 +116,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logout = () => {
-    const token = getTokenFromStorage();
-    if (token) {
-      logoutUser(token);
-      removeTokenFromStorage();
-    }
-    
+    removeTokenFromStorage();
+
     setAuthState({
       user: null,
       isAuthenticated: false,
