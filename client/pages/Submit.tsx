@@ -49,6 +49,7 @@ export default function Submit() {
   const [languages, setLanguages] = useState<string[]>(['English']);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const { user, isAuthenticated } = useAuth();
 
   const form = useForm<RegistrationForm>({
     resolver: zodResolver(registrationSchema),
