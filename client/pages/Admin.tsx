@@ -201,7 +201,7 @@ export default function Admin() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-medium text-gray-600">Pending Approvals</p>
-                      <p className="text-2xl font-bold text-orange-600">{mockStats.pendingApprovals}</p>
+                      <p className="text-2xl font-bold text-orange-600">{realStats.pendingApprovals}</p>
                     </div>
                     <Clock className="w-8 h-8 text-orange-600" />
                   </div>
