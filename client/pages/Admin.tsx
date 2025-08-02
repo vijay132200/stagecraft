@@ -96,10 +96,52 @@ export default function Admin() {
       setRealStats(getRealStats());
       setRegistrations(getRegistrations());
       setRecentVisitors(getRecentVisitors());
+      setPendingExperts(getPendingExperts());
+      setAllUsers(getAllUsers());
+      setAllBookings(getAllBookings());
     }, 30000);
 
     return () => clearInterval(interval);
   }, []);
+
+  // Expert approval functions
+  const handleApproveExpert = (expertId: string) => {
+    const result = updateExpertStatus(expertId, 'approved', user?.id || 'admin');
+    if (result.success) {
+      toast({
+        title: "Expert Approved",
+        description: `${result.expert?.name} has been approved and is now live on the platform!`,
+      });
+      // Refresh data
+      setPendingExperts(getPendingExperts());
+      setRealStats(getRealStats());
+    } else {
+      toast({
+        title: "Error",
+        description: result.error || "Failed to approve expert",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleRejectExpert = (expertId: string) => {
+    const result = updateExpertStatus(expertId, 'rejected', user?.id || 'admin');
+    if (result.success) {
+      toast({
+        title: "Expert Rejected",
+        description: `${result.expert?.name}'s application has been rejected.`,
+      });
+      // Refresh data
+      setPendingExperts(getPendingExperts());
+      setRealStats(getRealStats());
+    } else {
+      toast({
+        title: "Error",
+        description: result.error || "Failed to reject expert",
+        variant: "destructive",
+      });
+    }
+  };
 
   const filteredProfessionals = mockProfessionals.filter(prof => {
     const matchesSearch = prof.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
