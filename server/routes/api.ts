@@ -1,14 +1,14 @@
 import express from 'express';
-import { 
-  loginUser, 
-  registerUser, 
-  verifyToken, 
+import {
+  loginUser,
+  registerUser,
+  verifyToken,
   logoutUser,
   updateUserProfile,
   updateUserStatus,
-  getAllUsers 
+  getAllUsers
 } from '../../shared/auth';
-import { 
+import {
   createExpert,
   getAllExperts,
   getExpertById,
@@ -31,6 +31,7 @@ import {
   exportBookingsData
 } from '../../shared/database';
 import { trackRegistration, getAnalytics } from '../../shared/analytics';
+import { sendWelcomeExpertEmail } from '../../shared/emailService';
 
 const router = express.Router();
 
