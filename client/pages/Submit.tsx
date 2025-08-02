@@ -102,10 +102,11 @@ export default function Submit() {
   };
 
   const onSubmit = async (data: RegistrationForm) => {
-    if (topics.length === 0) {
+    // Validate form data
+    if (!data.name || !data.email || !data.phone || !data.location || !data.bio || !data.field_of_expertise) {
       toast({
         title: "Missing Information",
-        description: "Please add at least one area of expertise",
+        description: "Please fill in all required fields",
         variant: "destructive",
       });
       return;
@@ -575,9 +576,9 @@ export default function Submit() {
                     />
                   </div>
 
-                  <div className="p-4 bg-blue-50 rounded-lg">
-                    <h4 className="font-medium text-blue-900 mb-2">Pricing Guidelines</h4>
-                    <ul className="text-sm text-blue-700 space-y-1">
+                  <div className="p-4 bg-gray-800 border border-gray-700 rounded-lg">
+                    <h4 className="font-medium text-white mb-2">Pricing Guidelines</h4>
+                    <ul className="text-sm text-gray-300 space-y-1">
                       <li>• Consider your experience level and market rates</li>
                       <li>• Factor in preparation time and travel if applicable</li>
                       <li>• You can always adjust your rates later</li>
@@ -626,7 +627,7 @@ export default function Submit() {
 
                   <div>
                     <h4 className="font-medium mb-2">Bio Preview</h4>
-                    <p className="text-sm text-gray-600 p-3 bg-gray-50 rounded">
+                    <p className="text-sm text-gray-300 p-3 bg-gray-800 border border-gray-700 rounded">
                       {form.watch('bio') || 'No bio provided yet...'}
                     </p>
                   </div>
@@ -635,7 +636,7 @@ export default function Submit() {
                     <div>
                       <h4 className="font-medium mb-2">Pricing</h4>
                       <p className="text-sm text-gray-600">
-                        ${form.watch('fees_min')?.toLocaleString()} - ${form.watch('fees_max')?.toLocaleString()}
+                        ₹{form.watch('fees_min')?.toLocaleString()} - ₹{form.watch('fees_max')?.toLocaleString()}
                       </p>
                     </div>
                     <div>
@@ -646,9 +647,9 @@ export default function Submit() {
                     </div>
                   </div>
 
-                  <div className="p-4 bg-green-50 rounded-lg">
-                    <h4 className="font-medium text-green-900 mb-2">What happens next?</h4>
-                    <ul className="text-sm text-green-700 space-y-1">
+                  <div className="p-4 bg-gray-800 border border-gray-700 rounded-lg">
+                    <h4 className="font-medium text-white mb-2">What happens next?</h4>
+                    <ul className="text-sm text-gray-300 space-y-1">
                       <li>• We'll review your application within 2-3 business days</li>
                       <li>• You'll receive an email notification about the status</li>
                       <li>• Once approved, your profile will go live on our platform</li>
@@ -681,8 +682,8 @@ export default function Submit() {
               ) : (
                 <Button
                   type="submit"
-                  disabled={isSubmitting || topics.length === 0}
-                  className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                  disabled={isSubmitting}
+                  className="bg-blue-600 hover:bg-blue-700 text-white"
                 >
                   {isSubmitting ? 'Submitting...' : 'Submit Application'}
                 </Button>
