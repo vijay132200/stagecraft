@@ -159,8 +159,27 @@ export default function Submit() {
     setIsSubmitting(true);
 
     try {
-      // Track registration locally (works without server authentication)
-      const registration = trackRegistration({
+      // Create expert profile in database
+      const expertProfile = createExpertProfile({
+        userId: user?.id || 'guest-' + Date.now(),
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        location: data.location,
+        bio: data.bio,
+        field_of_expertise: data.field_of_expertise,
+        experience_years: data.experience_years,
+        fees_min: data.fees_min,
+        fees_max: data.fees_max,
+        topics,
+        languages,
+        socialLinks: socialLinks.filter(link => link.platform && link.url)
+      });
+
+      console.log('Expert profile created successfully:', expertProfile);
+
+      // Also track in analytics
+      trackRegistration({
         name: data.name,
         email: data.email,
         phone: data.phone,
@@ -171,8 +190,6 @@ export default function Submit() {
         location: data.location
       });
 
-      console.log('Expert registered successfully:', registration);
-
       // Simulate processing time
       await new Promise(resolve => setTimeout(resolve, 1500));
 
@@ -181,7 +198,7 @@ export default function Submit() {
 
       toast({
         title: "Application Submitted!",
-        description: "We'll review your profile and get back to you within 2-3 business days.",
+        description: "Your expert application has been submitted successfully! You can track its status in the admin dashboard. We'll review your profile and get back to you within 2-3 business days.",
       });
 
     } catch (error) {
