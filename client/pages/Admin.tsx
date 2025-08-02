@@ -214,6 +214,25 @@ export default function Admin() {
             <Badge variant="outline" className="text-orange-400 border-orange-600">
               {realStats.todayRegistrations} new registrations today
             </Badge>
+            <Button
+              onClick={() => debugStorageState()}
+              variant="outline"
+              size="sm"
+              className="text-blue-400 border-blue-600"
+            >
+              Debug DB
+            </Button>
+            <Button
+              onClick={() => {
+                clearAllStorageData();
+                window.location.reload();
+              }}
+              variant="outline"
+              size="sm"
+              className="text-red-400 border-red-600"
+            >
+              Clear DB
+            </Button>
           </div>
         </div>
 
