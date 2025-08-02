@@ -39,10 +39,7 @@ export default function Index() {
             <Link to="/how-it-works" className="text-gray-300 hover:text-white transition-colors">
               How it Works
             </Link>
-            <Button variant="outline" size="sm">Sign In</Button>
-            <Button size="sm" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
-              Get Started
-            </Button>
+            <Button variant="outline" size="sm" className="border-gray-600 text-white hover:bg-gray-800">Sign In</Button>
           </nav>
         </div>
       </header>
