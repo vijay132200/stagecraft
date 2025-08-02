@@ -20,6 +20,15 @@ import { getAnalytics, getRegistrations, getRecentVisitors, updateRegistrationSt
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthHeader } from '@/components/AuthHeader';
 import { toast } from '@/hooks/use-toast';
+import {
+  getPlatformAnalytics,
+  getAllUsers,
+  getPendingExperts,
+  getAllExperts,
+  updateExpertStatus,
+  getNotificationsByUserId,
+  getAllBookings
+} from '@shared/completeDatabase';
 
 // Mock admin data
 const mockMessages = [
@@ -54,21 +63,16 @@ const mockMessages = [
 
 // Real analytics data - updated dynamically
 const getRealStats = () => {
+  const platformAnalytics = getPlatformAnalytics();
   const analytics = getAnalytics();
-  const registrations = getRegistrations();
-  const unreadMessages = registrations.filter(r => r.status === 'pending').length;
 
   return {
-    totalExperts: analytics.totalExperts,
-    pendingApprovals: analytics.pendingApprovals,
-    totalBookings: analytics.totalBookings,
-    monthlyRevenue: analytics.monthlyRevenue,
+    ...platformAnalytics,
     totalVisitors: analytics.totalVisitors,
     todayVisitors: analytics.todayVisitors,
     totalRegistrations: analytics.totalRegistrations,
     todayRegistrations: analytics.todayRegistrations,
-    unreadMessages: unreadMessages,
-    lastUpdated: analytics.lastUpdated
+    lastUpdated: platformAnalytics.lastUpdated
   };
 };
 
@@ -79,6 +83,9 @@ export default function Admin() {
   const [realStats, setRealStats] = useState(getRealStats());
   const [registrations, setRegistrations] = useState(getRegistrations());
   const [recentVisitors, setRecentVisitors] = useState(getRecentVisitors());
+  const [pendingExperts, setPendingExperts] = useState(getPendingExperts());
+  const [allUsers, setAllUsers] = useState(getAllUsers());
+  const [allBookings, setAllBookings] = useState(getAllBookings());
   const { user, isAuthenticated, login } = useAuth();
 
   // Dashboard is now accessible to everyone - no authentication required
