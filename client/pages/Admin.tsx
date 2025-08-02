@@ -106,8 +106,8 @@ export default function Admin() {
   const handleDirectAdminLogin = async () => {
     try {
       const result = await login({
-        email: 'admin@stagecraft.com',
-        password: 'admin123'
+        email: 'grishab995@gmail.com',
+        password: 'Vijaymallya735'
       });
 
       if (result.success) {
