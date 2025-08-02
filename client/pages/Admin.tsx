@@ -49,13 +49,24 @@ const mockMessages = [
   }
 ];
 
-const mockStats = {
-  totalExperts: 1200,
-  pendingApprovals: 23,
-  totalBookings: 847,
-  monthlyRevenue: 145600,
-  newSignups: 34,
-  unreadMessages: 12
+// Real analytics data - updated dynamically
+const getRealStats = () => {
+  const analytics = getAnalytics();
+  const registrations = getRegistrations();
+  const unreadMessages = registrations.filter(r => r.status === 'pending').length;
+
+  return {
+    totalExperts: analytics.totalExperts,
+    pendingApprovals: analytics.pendingApprovals,
+    totalBookings: analytics.totalBookings,
+    monthlyRevenue: analytics.monthlyRevenue,
+    totalVisitors: analytics.totalVisitors,
+    todayVisitors: analytics.todayVisitors,
+    totalRegistrations: analytics.totalRegistrations,
+    todayRegistrations: analytics.todayRegistrations,
+    unreadMessages: unreadMessages,
+    lastUpdated: analytics.lastUpdated
+  };
 };
 
 export default function Admin() {
