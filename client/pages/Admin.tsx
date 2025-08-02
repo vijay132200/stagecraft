@@ -189,7 +189,7 @@ export default function Admin() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-medium text-gray-600">Total Experts</p>
-                      <p className="text-2xl font-bold text-gray-900">{mockStats.totalExperts.toLocaleString()}</p>
+                      <p className="text-2xl font-bold text-gray-900">{realStats.totalExperts.toLocaleString()}</p>
                     </div>
                     <Users className="w-8 h-8 text-blue-600" />
                   </div>
