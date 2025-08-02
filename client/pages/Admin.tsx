@@ -219,8 +219,8 @@ export default function Admin() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-600">Total Experts</p>
-                      <p className="text-2xl font-bold text-gray-900">{realStats.totalExperts.toLocaleString()}</p>
+                      <p className="text-sm font-medium text-gray-300">Total Experts</p>
+                      <p className="text-2xl font-bold text-white">{realStats.totalExperts.toLocaleString()}</p>
                     </div>
                     <Users className="w-8 h-8 text-blue-600" />
                   </div>
@@ -231,7 +231,7 @@ export default function Admin() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-600">Pending Approvals</p>
+                      <p className="text-sm font-medium text-gray-300">Pending Approvals</p>
                       <p className="text-2xl font-bold text-orange-600">{realStats.pendingApprovals}</p>
                     </div>
                     <Clock className="w-8 h-8 text-orange-600" />
@@ -243,9 +243,9 @@ export default function Admin() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-600">Total Bookings</p>
+                      <p className="text-sm font-medium text-gray-300">Total Bookings</p>
                       <p className="text-2xl font-bold text-green-600">{realStats.totalVisitors.toLocaleString()}</p>
-                      <p className="text-xs text-gray-500">Today: {realStats.todayVisitors}</p>
+                      <p className="text-xs text-gray-400">Today: {realStats.todayVisitors}</p>
                     </div>
                     <CheckCircle className="w-8 h-8 text-green-600" />
                   </div>
@@ -256,7 +256,7 @@ export default function Admin() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-600">Monthly Revenue</p>
+                      <p className="text-sm font-medium text-gray-300">Monthly Revenue</p>
                       <p className="text-2xl font-bold text-purple-600">${mockStats.monthlyRevenue.toLocaleString()}</p>
                     </div>
                     <BarChart3 className="w-8 h-8 text-purple-600" />
