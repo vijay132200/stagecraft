@@ -22,17 +22,43 @@ export default function Directory() {
 
   // Filter professionals based on current filters
   const filteredProfessionals = useMemo(() => {
-    let results = mockProfessionals.filter(professional => {
-      const matchesQuery = !searchQuery || 
+    // Get approved experts from database
+    const dbExperts = getAllExperts();
+
+    // Convert database experts to Professional format for compatibility
+    const dbProfessionals = dbExperts.map(expert => ({
+      id: expert.id,
+      name: expert.name,
+      bio: expert.bio,
+      field_of_expertise: expert.field_of_expertise,
+      location: expert.location,
+      fees_min: expert.fees_min,
+      fees_max: expert.fees_max,
+      experience_years: expert.experience_years,
+      rating: expert.rating,
+      total_reviews: 0, // We can calculate this from reviews later
+      profile_status: 'approved' as const,
+      availability: expert.availability,
+      topics: expert.topics,
+      languages: expert.languages,
+      social_links: expert.socialLinks,
+      profile_picture: expert.avatar || ''
+    }));
+
+    // Combine with mock data for now
+    const allProfessionals = [...dbProfessionals, ...mockProfessionals.filter(p => p.profile_status === 'approved')];
+
+    let results = allProfessionals.filter(professional => {
+      const matchesQuery = !searchQuery ||
         professional.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         professional.bio.toLowerCase().includes(searchQuery.toLowerCase()) ||
         professional.topics.some(topic => topic.toLowerCase().includes(searchQuery.toLowerCase()));
-      
+
       const matchesField = !selectedField || selectedField === 'all' || professional.field_of_expertise === selectedField;
       const matchesLocation = !selectedLocation || selectedLocation === 'all' || professional.location.toLowerCase().includes(selectedLocation.toLowerCase());
       const matchesFees = professional.fees_min >= feeRange[0] && professional.fees_max <= feeRange[1];
-      
-      return matchesQuery && matchesField && matchesLocation && matchesFees && professional.profile_status === 'approved';
+
+      return matchesQuery && matchesField && matchesLocation && matchesFees;
     });
 
     // Sort results
