@@ -102,6 +102,35 @@ export default function Admin() {
     }
   }, [isAuthenticated, user]);
 
+  // Direct admin login handler
+  const handleDirectAdminLogin = async () => {
+    try {
+      const result = await login({
+        email: 'admin@stagecraft.com',
+        password: 'admin123'
+      });
+
+      if (result.success) {
+        toast({
+          title: "Admin Access Granted",
+          description: "Welcome to the admin dashboard!",
+        });
+      } else {
+        toast({
+          title: "Login Failed",
+          description: result.error || "Failed to authenticate",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Login Error",
+        description: "An error occurred during authentication",
+        variant: "destructive",
+      });
+    }
+  };
+
   // Don't render admin content if not authenticated or not admin
   if (!isAuthenticated || user?.role !== 'admin') {
     return (
@@ -116,9 +145,17 @@ export default function Admin() {
                 ? "Please sign in to access the admin dashboard."
                 : "You don't have permission to access this page."}
             </p>
-            <Button asChild>
-              <Link to="/">Return Home</Link>
-            </Button>
+            <div className="space-y-4">
+              <Button onClick={handleDirectAdminLogin} className="w-full bg-blue-600 hover:bg-blue-700">
+                Quick Admin Login
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/">Return Home</Link>
+              </Button>
+            </div>
+            <p className="text-xs text-gray-500 mt-4">
+              Demo: admin@stagecraft.com / admin123
+            </p>
           </div>
         </div>
       </div>
