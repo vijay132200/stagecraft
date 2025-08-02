@@ -52,11 +52,11 @@ export default function Contact() {
       {/* Hero Section */}
       <section className="py-16 px-4">
         <div className="container mx-auto text-center max-w-4xl">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-blue-800 to-purple-800 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-5xl font-bold mb-6 text-white">
             Get in Touch
           </h1>
-          <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
-            Have questions about StageCraft? Need help finding the perfect expert or want to join our platform? 
+          <p className="text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
+            Have questions about STAGECRAFT? Need help finding the perfect expert or want to join our platform? 
             We're here to help you every step of the way.
           </p>
         </div>
