@@ -29,16 +29,18 @@ export default function Index() {
               STAGECRAFT
             </span>
           </Link>
-          <nav className="hidden md:flex items-center space-x-8">
-            <Link to="/directory" className="text-gray-300 hover:text-white transition-colors">
-              Find Experts
-            </Link>
-            <Link to="/submit" className="text-gray-300 hover:text-white transition-colors">
-              Join as Expert
-            </Link>
-            <Link to="/how-it-works" className="text-gray-300 hover:text-white transition-colors">
-              How it Works
-            </Link>
+          <nav className="flex items-center space-x-4 md:space-x-8">
+            <div className="hidden md:flex items-center space-x-8">
+              <Link to="/directory" className="text-gray-300 hover:text-white transition-colors">
+                Find Experts
+              </Link>
+              <Link to="/submit" className="text-gray-300 hover:text-white transition-colors">
+                Join as Expert
+              </Link>
+              <Link to="/how-it-works" className="text-gray-300 hover:text-white transition-colors">
+                How it Works
+              </Link>
+            </div>
             <Button variant="outline" size="sm" className="border-gray-600 text-white hover:bg-gray-800">Sign In</Button>
           </nav>
         </div>
