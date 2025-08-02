@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { fieldsOfExpertise, getPopularProfessionals, getNewProfessionals } from '@shared/mockData';
+import { AuthHeader } from '@/components/AuthHeader';
 
 export default function Index() {
   const [searchQuery, setSearchQuery] = useState('');
