@@ -17,6 +17,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { mockProfessionals, fieldsOfExpertise } from '@shared/mockData';
 import { getAnalytics, getRegistrations, getRecentVisitors, updateRegistrationStatus } from '@shared/analytics';
+import { useAuth } from '@/contexts/AuthContext';
+import { AuthHeader } from '@/components/AuthHeader';
+import { toast } from '@/hooks/use-toast';
 
 // Mock admin data
 const mockMessages = [
