@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Slider } from '@/components/ui/slider';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { mockProfessionals, fieldsOfExpertise, searchProfessionals } from '@shared/mockData';
+import { getAllExperts, searchExperts } from '@shared/completeDatabase';
 import { Professional } from '@shared/types';
 
 export default function Directory() {
