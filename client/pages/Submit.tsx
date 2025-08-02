@@ -159,9 +159,31 @@ export default function Submit() {
     setIsSubmitting(true);
 
     try {
+      // First create or get user ID
+      let expertUserId = user?.id;
+
+      if (!expertUserId) {
+        // Create a user account for the expert if they're not logged in
+        const userResult = createUser({
+          email: data.email,
+          password: 'temp-' + Date.now(), // Temporary password
+          name: data.name,
+          phone: data.phone,
+          role: 'expert'
+        });
+
+        if (userResult.success && userResult.user) {
+          expertUserId = userResult.user.id;
+          console.log('✅ User account created for expert:', userResult.user.email);
+        } else {
+          console.error('❌ Failed to create user account:', userResult.error);
+          expertUserId = 'guest-' + Date.now();
+        }
+      }
+
       // Create expert profile in database
       const expertProfile = createExpertProfile({
-        userId: user?.id || 'guest-' + Date.now(),
+        userId: expertUserId,
         name: data.name,
         email: data.email,
         phone: data.phone,
@@ -176,7 +198,7 @@ export default function Submit() {
         socialLinks: socialLinks.filter(link => link.platform && link.url)
       });
 
-      console.log('Expert profile created successfully:', expertProfile);
+      console.log('✅ Expert profile created successfully:', expertProfile.name, 'ID:', expertProfile.id);
 
       // Also track in analytics
       trackRegistration({
