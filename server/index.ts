@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { handleDemo } from "./routes/demo";
+import apiRoutes from "./routes/api";
 
 export function createServer() {
   const app = express();
@@ -11,6 +12,9 @@ export function createServer() {
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
 
+  // API routes
+  app.use("/api", apiRoutes);
+
   // Example API routes
   app.get("/api/ping", (_req, res) => {
     const ping = process.env.PING_MESSAGE ?? "ping";
@@ -18,6 +22,15 @@ export function createServer() {
   });
 
   app.get("/api/demo", handleDemo);
+
+  // Health check
+  app.get("/health", (_req, res) => {
+    res.json({
+      status: "healthy",
+      timestamp: new Date().toISOString(),
+      service: "STAGECRAFT API"
+    });
+  });
 
   return app;
 }
