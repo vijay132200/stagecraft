@@ -400,8 +400,8 @@ export default function Admin() {
                             <AvatarFallback>{professional.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                           </Avatar>
                           <div>
-                            <p className="font-medium">{professional.name}</p>
-                            <p className="text-sm text-gray-600">
+                            <p className="font-medium text-white">{professional.name}</p>
+                            <p className="text-sm text-gray-300">
                               {professional.experience_years} years experience
                             </p>
                           </div>
