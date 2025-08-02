@@ -146,19 +146,12 @@ export default function Submit() {
       const result = await response.json();
 
       if (result.success) {
-        // Send welcome email
-        try {
-          await sendWelcomeExpertEmail(data.name, data.email);
-        } catch (emailError) {
-          console.warn('Failed to send welcome email:', emailError);
-        }
-
         setIsSubmitting(false);
         setIsSubmitted(true);
 
         toast({
           title: "Application Submitted!",
-          description: "We'll review your profile and get back to you within 2-3 business days.",
+          description: "We'll review your profile and get back to you within 2-3 business days. Check your email for confirmation.",
         });
       } else {
         throw new Error(result.error || 'Submission failed');
