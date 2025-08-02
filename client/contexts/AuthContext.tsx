@@ -73,10 +73,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = async (credentials: LoginCredentials): Promise<{ success: boolean; error?: string }> => {
     try {
-      const result = loginUser(credentials);
-      
-      if (result.success && result.token && result.user) {
-        saveTokenToStorage(result.token);
+      const result = dbLoginUser(credentials);
+
+      if (result.success && result.user) {
+        // Generate a simple token for session management
+        const token = Date.now().toString(36) + Math.random().toString(36);
+        saveTokenToStorage(token);
+
         setAuthState({
           user: result.user,
           isAuthenticated: true,
@@ -93,9 +96,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const register = async (data: RegisterData): Promise<{ success: boolean; error?: string }> => {
     try {
-      const result = registerUser(data);
-      
-      if (result.success) {
+      const result = createUser({
+        email: data.email,
+        password: data.password,
+        name: data.name,
+        role: data.role
+      });
+
+      if (result.success && result.user) {
         // Auto-login after registration
         const loginResult = await login({ email: data.email, password: data.password });
         return loginResult;
