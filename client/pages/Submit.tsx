@@ -52,6 +52,7 @@ export default function Submit() {
 
   const form = useForm<RegistrationForm>({
     resolver: zodResolver(registrationSchema),
+    mode: 'onChange',
     defaultValues: {
       name: '',
       email: '',
@@ -66,6 +67,50 @@ export default function Submit() {
       availability_end: '',
     },
   });
+
+  // Validation functions for each step
+  const validateStep = (step: number): { isValid: boolean; missingFields: string[] } => {
+    const values = form.getValues();
+    const missingFields: string[] = [];
+
+    switch (step) {
+      case 1:
+        if (!values.name?.trim()) missingFields.push('Full Name');
+        if (!values.email?.trim()) missingFields.push('Email Address');
+        if (!values.phone?.trim()) missingFields.push('Phone Number');
+        if (!values.location?.trim()) missingFields.push('Location');
+        if (!values.bio?.trim() || values.bio.length < 100) missingFields.push('Professional Bio (minimum 100 characters)');
+        if (!values.experience_years || values.experience_years < 1) missingFields.push('Years of Experience');
+        break;
+      case 2:
+        if (!values.field_of_expertise?.trim()) missingFields.push('Primary Field of Expertise');
+        if (topics.length === 0) missingFields.push('At least one Area of Expertise/Topic');
+        break;
+      case 3:
+        if (!values.fees_min || values.fees_min < 5000) missingFields.push('Minimum Fee');
+        if (!values.fees_max || values.fees_max < 5000) missingFields.push('Maximum Fee');
+        if (!values.availability_start?.trim()) missingFields.push('Availability Start Date');
+        if (!values.availability_end?.trim()) missingFields.push('Availability End Date');
+        break;
+    }
+
+    return { isValid: missingFields.length === 0, missingFields };
+  };
+
+  const handleNextStep = () => {
+    const validation = validateStep(currentStep);
+
+    if (!validation.isValid) {
+      toast({
+        title: "Missing Information",
+        description: `Please fill in the following fields: ${validation.missingFields.join(', ')}`,
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setCurrentStep(Math.min(4, currentStep + 1));
+  };
 
   const addTopic = () => {
     if (newTopic.trim() && !topics.includes(newTopic.trim())) {
@@ -758,8 +803,8 @@ export default function Submit() {
               {currentStep < 4 ? (
                 <Button
                   type="button"
-                  onClick={() => setCurrentStep(Math.min(4, currentStep + 1))}
-                  className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                  onClick={handleNextStep}
+                  className="bg-blue-600 hover:bg-blue-700 text-white"
                 >
                   Next
                 </Button>
