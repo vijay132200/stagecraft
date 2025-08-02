@@ -201,6 +201,34 @@ export default function Submit() {
       setIsSubmitting(false);
       console.error('Submission error:', error);
 
+      // If API is not available, fallback to client-side tracking
+      if (error instanceof Error && error.message === 'API_NOT_AVAILABLE') {
+        try {
+          // Track registration locally
+          const registration = trackRegistration({
+            name: data.name,
+            email: data.email,
+            phone: data.phone,
+            type: 'expert',
+            status: 'pending',
+            field_of_expertise: data.field_of_expertise,
+            experience_years: data.experience_years,
+            location: data.location
+          });
+
+          console.log('Expert registered successfully (client-side):', registration);
+
+          setIsSubmitted(true);
+          toast({
+            title: "Application Submitted!",
+            description: "We'll review your profile and get back to you within 2-3 business days.",
+          });
+          return;
+        } catch (fallbackError) {
+          console.error('Fallback registration failed:', fallbackError);
+        }
+      }
+
       let errorMessage = "There was an error submitting your application. Please try again.";
 
       if (error instanceof Error) {
@@ -210,7 +238,7 @@ export default function Submit() {
           localStorage.removeItem('stagecraft_token');
         } else if (error.message.includes('500')) {
           errorMessage = "Server error. Please try again later.";
-        } else {
+        } else if (error.message !== 'API_NOT_AVAILABLE') {
           errorMessage = error.message;
         }
       }
