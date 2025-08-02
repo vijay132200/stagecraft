@@ -34,8 +34,6 @@ const registrationSchema = z.object({
   experience_years: z.number().min(1, 'Experience must be at least 1 year').max(50, 'Experience cannot exceed 50 years'),
   fees_min: z.number().min(5000, 'Minimum fee must be at least ₹5,000'),
   fees_max: z.number().min(5000, 'Maximum fee must be at least ₹5,000'),
-  availability_start: z.string().min(1, 'Please select availability start date'),
-  availability_end: z.string().min(1, 'Please select availability end date'),
 });
 
 type RegistrationForm = z.infer<typeof registrationSchema>;
@@ -63,8 +61,7 @@ export default function Submit() {
       experience_years: 1,
       fees_min: 80000,
       fees_max: 400000,
-      availability_start: '',
-      availability_end: '',
+
     },
   });
 
@@ -89,8 +86,6 @@ export default function Submit() {
       case 3:
         if (!values.fees_min || values.fees_min < 5000) missingFields.push('Minimum Fee');
         if (!values.fees_max || values.fees_max < 5000) missingFields.push('Maximum Fee');
-        if (!values.availability_start?.trim()) missingFields.push('Availability Start Date');
-        if (!values.availability_end?.trim()) missingFields.push('Availability End Date');
         break;
     }
 
