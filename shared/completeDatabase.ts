@@ -367,6 +367,10 @@ export function createExpertProfile(expertData: Omit<Expert, 'id' | 'status' | '
 
   experts.push(expert);
 
+  // Save to persistent storage
+  saveExpertsToStorage(experts);
+  console.log('💾 Expert saved to database:', expert.name, '- Status:', expert.status);
+
   // Create notification for admin
   createNotification(
     'admin-1',
