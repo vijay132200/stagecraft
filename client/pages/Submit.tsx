@@ -671,34 +671,7 @@ export default function Submit() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <FormField
-                      control={form.control}
-                      name="availability_start"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Available From</FormLabel>
-                          <FormControl>
-                            <Input type="date" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="availability_end"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Available Until</FormLabel>
-                          <FormControl>
-                            <Input type="date" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
+
 
                   <div className="p-4 bg-gray-800 border border-gray-700 rounded-lg">
                     <h4 className="font-medium text-white mb-2">Pricing Guidelines</h4>
