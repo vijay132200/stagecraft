@@ -104,12 +104,23 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
       });
       
       if (result.success) {
-        toast({
-          title: "Welcome to STAGECRAFT!",
-          description: "Your account has been created successfully.",
-        });
-        onOpenChange(false);
-        registerForm.reset();
+        if (data.role === 'expert') {
+          toast({
+            title: "Account Created!",
+            description: "Now complete your expert profile to get started.",
+          });
+          onOpenChange(false);
+          registerForm.reset();
+          // Redirect to the 4-step expert registration form
+          navigate('/submit');
+        } else {
+          toast({
+            title: "Welcome to STAGECRAFT!",
+            description: "Your account has been created successfully.",
+          });
+          onOpenChange(false);
+          registerForm.reset();
+        }
       } else {
         toast({
           title: "Registration Failed",
