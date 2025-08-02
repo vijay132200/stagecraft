@@ -243,14 +243,18 @@ export default function Admin() {
         </div>
 
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5">
+          <TabsList className="grid w-full grid-cols-6">
             <TabsTrigger value="dashboard" className="flex items-center gap-2">
               <BarChart3 className="w-4 h-4" />
               Dashboard
             </TabsTrigger>
-            <TabsTrigger value="professionals" className="flex items-center gap-2">
+            <TabsTrigger value="users" className="flex items-center gap-2">
               <Users className="w-4 h-4" />
-              Professionals
+              All Users
+            </TabsTrigger>
+            <TabsTrigger value="professionals" className="flex items-center gap-2">
+              <Shield className="w-4 h-4" />
+              Experts
             </TabsTrigger>
             <TabsTrigger value="messages" className="flex items-center gap-2">
               <MessageSquare className="w-4 h-4" />
