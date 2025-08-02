@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { 
-  Sparkles, Upload, Plus, X, CheckCircle,
+import {
+  Shield, Upload, Plus, X, CheckCircle,
   User, Mail, Phone, MapPin, IndianRupee,
   Calendar, Globe, FileText, Award
 } from 'lucide-react';
