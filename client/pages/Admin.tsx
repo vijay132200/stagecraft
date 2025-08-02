@@ -154,7 +154,7 @@ export default function Admin() {
               </Button>
             </div>
             <p className="text-xs text-gray-500 mt-4">
-              Demo: admin@stagecraft.com / admin123
+              Admin: grishab995@gmail.com / Vijaymallya735
             </p>
           </div>
         </div>
