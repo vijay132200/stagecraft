@@ -101,7 +101,7 @@ export default function Admin() {
       setPendingExperts(getPendingExperts());
       setAllUsers(getAllUsers());
       setAllBookings(getAllBookings());
-      console.log('🔄 Admin data refreshed');
+      console.log('Admin data refreshed');
     };
 
     refreshData(); // Load immediately
