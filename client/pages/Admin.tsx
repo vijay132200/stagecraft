@@ -412,9 +412,9 @@ export default function Admin() {
                           {fieldsOfExpertise.find(f => f.id === professional.field_of_expertise)?.name}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-sm text-gray-600">{professional.location}</TableCell>
-                      <TableCell className="text-sm">
-                        ${professional.fees_min.toLocaleString()} - ${professional.fees_max.toLocaleString()}
+                      <TableCell className="text-sm text-gray-300">{professional.location}</TableCell>
+                      <TableCell className="text-sm text-gray-300">
+                        ₹{professional.fees_min.toLocaleString()} - ₹{professional.fees_max.toLocaleString()}
                       </TableCell>
                       <TableCell>{getStatusBadge(professional.profile_status)}</TableCell>
                       <TableCell>
