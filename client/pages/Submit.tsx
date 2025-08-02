@@ -143,6 +143,12 @@ export default function Submit() {
         })
       });
 
+      if (!response.ok) {
+        // Handle HTTP errors
+        const errorText = await response.text();
+        throw new Error(`HTTP ${response.status}: ${errorText || 'Server error'}`);
+      }
+
       const result = await response.json();
 
       if (result.success) {
@@ -160,9 +166,24 @@ export default function Submit() {
     } catch (error) {
       setIsSubmitting(false);
       console.error('Submission error:', error);
+
+      let errorMessage = "There was an error submitting your application. Please try again.";
+
+      if (error instanceof Error) {
+        if (error.message.includes('401')) {
+          errorMessage = "Please sign in again to submit your application.";
+        } else if (error.message.includes('403')) {
+          errorMessage = "You don't have permission to perform this action.";
+        } else if (error.message.includes('500')) {
+          errorMessage = "Server error. Please try again later.";
+        } else {
+          errorMessage = error.message;
+        }
+      }
+
       toast({
         title: "Submission Error",
-        description: error instanceof Error ? error.message : "There was an error submitting your application. Please try again.",
+        description: errorMessage,
         variant: "destructive",
       });
     }
