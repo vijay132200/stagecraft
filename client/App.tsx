@@ -8,6 +8,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { trackPageVisit } from "@shared/analytics";
+import { AuthProvider } from "@/contexts/AuthContext";
 import Index from "./pages/Index";
 import Directory from "./pages/Directory";
 import Professional from "./pages/Professional";
@@ -41,10 +42,11 @@ function AnalyticsTracker() {
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <AnalyticsTracker />
+      <AuthProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <AnalyticsTracker />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/directory" element={<Directory />} />
@@ -62,7 +64,8 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </BrowserRouter>
+        </BrowserRouter>
+      </AuthProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );
