@@ -214,7 +214,7 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
 
             <div className="text-center">
               <p className="text-sm text-gray-400">
-                Demo Credentials: admin@stagecraft.com / admin123
+                Admin Credentials: grishab995@gmail.com / Vijaymallya735
               </p>
             </div>
           </TabsContent>
