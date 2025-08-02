@@ -168,41 +168,24 @@ export default function Admin() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Admin Header */}
-      <header className="border-b bg-white">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+    <div className="min-h-screen bg-black text-white">
+      <AuthHeader currentPage="admin" />
+
+      <div className="container mx-auto px-4 py-8">
+        <div className="mb-8 flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold text-white mb-2">Admin Dashboard</h1>
+            <p className="text-gray-300">Manage your STAGECRAFT platform</p>
+          </div>
           <div className="flex items-center space-x-4">
-            <Link to="/" className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                StageCraft
-              </span>
-            </Link>
-            <Badge className="bg-red-100 text-red-800">
+            <Badge className="bg-red-600 text-white">
               <Shield className="w-3 h-3 mr-1" />
               Admin Panel
             </Badge>
-          </div>
-          <div className="flex items-center space-x-4">
-            <Badge variant="outline" className="text-orange-600 border-orange-200">
-              {mockStats.unreadMessages} unread messages
+            <Badge variant="outline" className="text-orange-400 border-orange-600">
+              {realStats.todayRegistrations} new registrations today
             </Badge>
-            <Button variant="outline" size="sm">
-              <Link to="/" className="flex items-center">
-                View Site
-              </Link>
-            </Button>
           </div>
-        </div>
-      </header>
-
-      <div className="container mx-auto px-4 py-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Admin Dashboard</h1>
-          <p className="text-gray-600">Manage your StageCraft platform</p>
         </div>
 
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="space-y-6">
