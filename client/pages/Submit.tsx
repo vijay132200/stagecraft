@@ -178,27 +178,7 @@ export default function Submit() {
 
   return (
     <div className="min-h-screen bg-black text-white">
-      {/* Header */}
-      <header className="border-b border-gray-800 bg-black/80 backdrop-blur-sm">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link to="/" className="flex items-center">
-            <span className="stagecraft-brand text-xl">
-              STAGECRAFT
-            </span>
-          </Link>
-          <nav className="flex items-center space-x-4 md:space-x-8">
-            <div className="hidden md:flex items-center space-x-8">
-              <Link to="/directory" className="text-gray-300 hover:text-white transition-colors">
-                Find Experts
-              </Link>
-              <Link to="/submit" className="text-white font-medium">
-                Join as Expert
-              </Link>
-            </div>
-            <Button variant="outline" size="sm" className="border-gray-600 text-white hover:bg-gray-800">Sign In</Button>
-          </nav>
-        </div>
-      </header>
+      <AuthHeader currentPage="submit" />
 
       <div className="container mx-auto px-4 py-8 max-w-4xl">
         {/* Progress Header */}
