@@ -43,6 +43,7 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [activeTab, setActiveTab] = useState('login');
   const { login, register } = useAuth();
+  const navigate = useNavigate();
 
   const loginForm = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
