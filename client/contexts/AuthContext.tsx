@@ -1,17 +1,18 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { 
-  User, 
-  AuthState, 
-  LoginCredentials, 
+import {
+  User,
+  AuthState,
+  LoginCredentials,
   RegisterData,
-  loginUser,
-  registerUser,
-  verifyToken,
-  logoutUser,
   saveTokenToStorage,
   getTokenFromStorage,
   removeTokenFromStorage
 } from '@shared/auth';
+import {
+  createUser,
+  loginUser as dbLoginUser,
+  getUserById
+} from '@shared/completeDatabase';
 
 interface AuthContextValue extends AuthState {
   login: (credentials: LoginCredentials) => Promise<{ success: boolean; error?: string }>;
