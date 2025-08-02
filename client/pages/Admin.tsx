@@ -143,7 +143,28 @@ export default function Admin() {
     }
   };
 
-  const filteredProfessionals = mockProfessionals.filter(prof => {
+  // Get all experts from database (both pending and approved)
+  const allExperts = [...pendingExperts, ...getAllExperts()];
+
+  // Convert database experts to the format expected by the admin table
+  const databaseProfessionals = allExperts.map(expert => ({
+    id: expert.id,
+    name: expert.name,
+    email: expert.email,
+    phone: expert.phone,
+    location: expert.location,
+    field_of_expertise: expert.field_of_expertise,
+    experience_years: expert.experience_years,
+    fees_min: expert.fees_min,
+    fees_max: expert.fees_max,
+    profile_status: expert.status,
+    photo: expert.avatar || '',
+    created_at: expert.createdAt,
+    topics: expert.topics || [],
+    bio: expert.bio || ''
+  }));
+
+  const filteredProfessionals = databaseProfessionals.filter(prof => {
     const matchesSearch = prof.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          prof.email?.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesStatus = statusFilter === 'all' || prof.profile_status === statusFilter;
