@@ -140,7 +140,7 @@ export default function Submit() {
     try {
       console.log('Submitting expert application for user:', user.email);
 
-      // Submit to backend API
+      // First try to submit to backend API
       const response = await fetch('/api/experts', {
         method: 'POST',
         headers: {
@@ -154,6 +154,14 @@ export default function Submit() {
           socialLinks: socialLinks.filter(link => link.platform && link.url)
         })
       });
+
+      // Check if the response is from the API or a 404/routing issue
+      const contentType = response.headers.get('content-type');
+      if (!contentType?.includes('application/json') && !response.ok) {
+        // Likely a routing issue - fallback to client-side storage
+        console.warn('API not available, using client-side storage');
+        throw new Error('API_NOT_AVAILABLE');
+      }
 
       // Handle response based on status
       if (!response.ok) {
