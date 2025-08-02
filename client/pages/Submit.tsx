@@ -21,6 +21,7 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { toast } from '@/hooks/use-toast';
 import { fieldsOfExpertise } from '@shared/mockData';
 import { trackRegistration } from '@shared/analytics';
+import { AuthHeader } from '@/components/AuthHeader';
 
 const registrationSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
