@@ -125,15 +125,27 @@ export default function Submit() {
       return;
     }
 
+    const token = localStorage.getItem('stagecraft_token');
+    if (!token) {
+      toast({
+        title: "Authentication Error",
+        description: "No authentication token found. Please sign in again.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
+      console.log('Submitting expert application for user:', user.email);
+
       // Submit to backend API
       const response = await fetch('/api/experts', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('stagecraft_token')}`
+          'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify({
           ...data,
