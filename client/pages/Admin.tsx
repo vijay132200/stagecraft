@@ -73,6 +73,20 @@ export default function Admin() {
   const [selectedTab, setSelectedTab] = useState('dashboard');
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
+  const [realStats, setRealStats] = useState(getRealStats());
+  const [registrations, setRegistrations] = useState(getRegistrations());
+  const [recentVisitors, setRecentVisitors] = useState(getRecentVisitors());
+
+  // Auto-refresh data every 30 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setRealStats(getRealStats());
+      setRegistrations(getRegistrations());
+      setRecentVisitors(getRecentVisitors());
+    }, 30000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   const filteredProfessionals = mockProfessionals.filter(prof => {
     const matchesSearch = prof.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
