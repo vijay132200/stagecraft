@@ -112,24 +112,38 @@ export default function Submit() {
     }
 
     setIsSubmitting(true);
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    console.log('Form submission:', {
-      ...data,
-      topics,
-      social_links: socialLinks.filter(link => link.platform && link.url),
-      languages,
-    });
 
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    
-    toast({
-      title: "Application Submitted!",
-      description: "We'll review your profile and get back to you within 2-3 business days.",
-    });
+    try {
+      // Track real registration
+      const registration = trackRegistration({
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        type: 'expert',
+        status: 'pending',
+        field_of_expertise: data.field_of_expertise,
+        experience_years: data.experience_years,
+        location: data.location
+      });
+
+      console.log('Expert registered successfully:', registration);
+
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+
+      toast({
+        title: "Application Submitted!",
+        description: "We'll review your profile and get back to you within 2-3 business days.",
+      });
+
+    } catch (error) {
+      setIsSubmitting(false);
+      toast({
+        title: "Submission Error",
+        description: "There was an error submitting your application. Please try again.",
+        variant: "destructive",
+      });
+    }
   };
 
   const progress = ((currentStep - 1) / 3) * 100;
