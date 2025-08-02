@@ -174,8 +174,18 @@ export interface PlatformAnalytics {
   lastUpdated: string;
 }
 
-// In-memory database storage (replace with real database in production)
-let users: User[] = [
+import {
+  getStoredExperts,
+  getStoredUsers,
+  getStoredPasswords,
+  saveExpertsToStorage,
+  saveUsersToStorage,
+  savePasswordsToStorage,
+  debugStorageState
+} from './persistentDatabase';
+
+// Initialize from localStorage or use defaults
+let users: User[] = getStoredUsers().length > 0 ? getStoredUsers() : [
   {
     id: 'admin-1',
     email: 'grishab995@gmail.com',
@@ -188,11 +198,11 @@ let users: User[] = [
   }
 ];
 
-let passwords: { email: string; password: string }[] = [
+let passwords: { email: string; password: string }[] = getStoredPasswords().length > 0 ? getStoredPasswords() : [
   { email: 'grishab995@gmail.com', password: 'Vijaymallya735' }
 ];
 
-let experts: Expert[] = [];
+let experts: Expert[] = getStoredExperts();
 let bookings: Booking[] = [];
 let messages: Message[] = [];
 let reviews: Review[] = [];
