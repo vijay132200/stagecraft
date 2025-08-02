@@ -331,11 +331,11 @@ export default function Submit() {
             <Badge variant="outline">Step {currentStep} of 4</Badge>
           </div>
           <Progress value={progress} className="h-2" />
-          <div className="flex justify-between text-sm text-gray-600 mt-2">
-            <span className={currentStep >= 1 ? 'text-blue-600 font-medium' : ''}>Basic Info</span>
-            <span className={currentStep >= 2 ? 'text-blue-600 font-medium' : ''}>Expertise</span>
-            <span className={currentStep >= 3 ? 'text-blue-600 font-medium' : ''}>Pricing & Availability</span>
-            <span className={currentStep >= 4 ? 'text-blue-600 font-medium' : ''}>Review & Submit</span>
+          <div className="flex justify-between text-sm text-gray-300 mt-2">
+            <span className={currentStep >= 1 ? 'text-blue-400 font-medium' : ''}>Basic Info</span>
+            <span className={currentStep >= 2 ? 'text-blue-400 font-medium' : ''}>Expertise</span>
+            <span className={currentStep >= 3 ? 'text-blue-400 font-medium' : ''}>Pricing</span>
+            <span className={currentStep >= 4 ? 'text-blue-400 font-medium' : ''}>Review & Submit</span>
           </div>
         </div>
 
@@ -729,19 +729,11 @@ export default function Submit() {
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <h4 className="font-medium mb-2">Pricing</h4>
-                      <p className="text-sm text-gray-600">
-                        ₹{form.watch('fees_min')?.toLocaleString()} - ₹{form.watch('fees_max')?.toLocaleString()}
-                      </p>
-                    </div>
-                    <div>
-                      <h4 className="font-medium mb-2">Availability</h4>
-                      <p className="text-sm text-gray-600">
-                        {form.watch('availability_start')} to {form.watch('availability_end')}
-                      </p>
-                    </div>
+                  <div>
+                    <h4 className="font-medium mb-2 text-white">Pricing</h4>
+                    <p className="text-sm text-gray-300">
+                      ₹{form.watch('fees_min')?.toLocaleString()} - ₹{form.watch('fees_max')?.toLocaleString()}
+                    </p>
                   </div>
 
                   <div className="p-4 bg-gray-800 border border-gray-700 rounded-lg">
