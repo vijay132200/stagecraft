@@ -138,15 +138,15 @@ router.get('/auth/me', authenticateToken, (req: any, res) => {
 });
 
 // Expert routes
-router.post('/experts', authenticateToken, (req: any, res) => {
+router.post('/experts', authenticateToken, async (req: any, res) => {
   try {
     const expertData = {
       ...req.body,
       userId: req.user.id
     };
-    
+
     const expert = createExpert(expertData);
-    
+
     // Track the expert registration
     trackRegistration({
       name: expert.name,
@@ -158,12 +158,18 @@ router.post('/experts', authenticateToken, (req: any, res) => {
       experience_years: expert.experience_years,
       location: expert.location
     });
-    
+
+    // Send welcome email (don't block response on email failure)
+    sendWelcomeExpertEmail(expert.name, expert.email).catch(emailError => {
+      console.warn('Failed to send welcome email to', expert.email, ':', emailError);
+    });
+
     res.json({ success: true, expert });
   } catch (error) {
-    res.status(500).json({ 
-      success: false, 
-      error: 'Failed to create expert profile' 
+    console.error('Expert creation error:', error);
+    res.status(500).json({
+      success: false,
+      error: 'Failed to create expert profile'
     });
   }
 });
