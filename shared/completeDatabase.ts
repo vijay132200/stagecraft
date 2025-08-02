@@ -404,12 +404,16 @@ export function updateExpertStatus(expertId: string, status: Expert['status'], a
 
     expert.status = status;
     expert.updatedAt = new Date().toISOString();
-    
+
     if (status === 'approved') {
       expert.approvedAt = new Date().toISOString();
       expert.approvedBy = approvedBy;
       expert.verification.emailVerified = true;
     }
+
+    // Save to persistent storage
+    saveExpertsToStorage(experts);
+    console.log('✅ Expert status updated:', expert.name, '- New Status:', status);
 
     // Update user status too
     const user = users.find(u => u.id === expert.userId);
