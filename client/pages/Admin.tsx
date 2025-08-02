@@ -91,16 +91,22 @@ export default function Admin() {
 
   // Dashboard is now accessible to everyone - no authentication required
 
-  // Auto-refresh data every 30 seconds
+  // Force refresh data when component mounts and every 30 seconds
   useEffect(() => {
-    const interval = setInterval(() => {
+    // Initial load
+    const refreshData = () => {
       setRealStats(getRealStats());
       setRegistrations(getRegistrations());
       setRecentVisitors(getRecentVisitors());
       setPendingExperts(getPendingExperts());
       setAllUsers(getAllUsers());
       setAllBookings(getAllBookings());
-    }, 30000);
+      console.log('🔄 Admin data refreshed');
+    };
+
+    refreshData(); // Load immediately
+
+    const interval = setInterval(refreshData, 30000); // Then every 30 seconds
 
     return () => clearInterval(interval);
   }, []);
