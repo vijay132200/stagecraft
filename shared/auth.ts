@@ -43,8 +43,8 @@ export interface AuthState {
 let users: User[] = [
   {
     id: 'admin-1',
-    email: 'admin@stagecraft.com',
-    name: 'Admin User',
+    email: 'grishab995@gmail.com',
+    name: 'Hardik Pandya',
     role: 'admin',
     status: 'active',
     createdAt: new Date().toISOString(),
@@ -56,7 +56,7 @@ let sessions: { token: string; userId: string; expiresAt: string }[] = [];
 
 // Simple password storage (in production, use proper hashing)
 let passwordStore: { email: string; password: string }[] = [
-  { email: 'admin@stagecraft.com', password: 'admin123' }
+  { email: 'grishab995@gmail.com', password: 'Vijaymallya735' }
 ];
 
 // Generate simple session token
