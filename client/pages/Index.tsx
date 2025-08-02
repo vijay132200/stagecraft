@@ -63,21 +63,21 @@ export default function Index() {
 
           {/* Hero Search */}
           <form onSubmit={handleSearch} className="max-w-2xl mx-auto mb-12">
-            <div className="relative flex">
+            <div className="relative flex rounded-xl overflow-hidden border-2 border-gray-700 bg-gray-800">
               <div className="relative flex-1">
                 <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <Input
                   type="text"
                   placeholder="What topic are you looking for? (e.g., AI, Dance, Psychology)"
-                  className="pl-12 pr-4 py-4 text-lg border-2 border-gray-700 bg-gray-800 text-white rounded-l-xl focus:border-blue-500 focus:ring-0"
+                  className="pl-12 pr-4 py-4 text-lg border-0 bg-transparent text-white rounded-none focus:ring-0 focus:outline-none"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
-              <Button 
+              <Button
                 type="submit"
                 size="lg"
-                className="px-8 rounded-l-none rounded-r-xl bg-white text-black hover:bg-gray-200"
+                className="px-8 rounded-none bg-white text-black hover:bg-gray-200 border-0"
               >
                 Search Experts
                 <ArrowRight className="ml-2 w-5 h-5" />
