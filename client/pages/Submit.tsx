@@ -427,7 +427,7 @@ export default function Submit() {
                         ))}
                       </div>
                     )}
-                    <p className="text-sm text-gray-600 mt-2">
+                    <p className="text-sm text-gray-300 mt-2">
                       Add at least 3 topics that you can speak about or teach
                     </p>
                   </div>
@@ -605,8 +605,8 @@ export default function Submit() {
                 <CardContent className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                      <h4 className="font-medium mb-2">Basic Information</h4>
-                      <div className="text-sm text-gray-600 space-y-1">
+                      <h4 className="font-medium mb-2 text-white">Basic Information</h4>
+                      <div className="text-sm text-gray-300 space-y-1">
                         <p>Name: {form.watch('name')}</p>
                         <p>Email: {form.watch('email')}</p>
                         <p>Phone: {form.watch('phone')}</p>
@@ -615,8 +615,8 @@ export default function Submit() {
                       </div>
                     </div>
                     <div>
-                      <h4 className="font-medium mb-2">Expertise</h4>
-                      <div className="text-sm text-gray-600 space-y-1">
+                      <h4 className="font-medium mb-2 text-white">Expertise</h4>
+                      <div className="text-sm text-gray-300 space-y-1">
                         <p>Field: {fieldsOfExpertise.find(f => f.id === form.watch('field_of_expertise'))?.name}</p>
                         <p>Topics: {topics.length} added</p>
                         <p>Languages: {languages.join(', ')}</p>
@@ -627,7 +627,7 @@ export default function Submit() {
                   <Separator />
 
                   <div>
-                    <h4 className="font-medium mb-2">Bio Preview</h4>
+                    <h4 className="font-medium mb-2 text-white">Bio Preview</h4>
                     <p className="text-sm text-gray-300 p-3 bg-gray-800 border border-gray-700 rounded">
                       {form.watch('bio') || 'No bio provided yet...'}
                     </p>
