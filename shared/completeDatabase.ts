@@ -246,6 +246,10 @@ export function createUser(userData: {
     users.push(newUser);
     passwords.push({ email: userData.email.toLowerCase(), password: userData.password });
 
+    // Save to persistent storage
+    saveUsersToStorage(users);
+    savePasswordsToStorage(passwords);
+
     // Track registration
     trackRegistration({
       name: userData.name,
