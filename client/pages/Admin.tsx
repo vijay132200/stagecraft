@@ -16,6 +16,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { mockProfessionals, fieldsOfExpertise } from '@shared/mockData';
+import { getAnalytics, getRegistrations, getRecentVisitors, updateRegistrationStatus } from '@shared/analytics';
 
 // Mock admin data
 const mockMessages = [
