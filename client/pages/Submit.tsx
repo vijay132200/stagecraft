@@ -198,7 +198,7 @@ export default function Submit() {
         socialLinks: socialLinks.filter(link => link.platform && link.url)
       });
 
-      console.log('✅ Expert profile created successfully:', expertProfile.name, 'ID:', expertProfile.id);
+      console.log('Expert profile created successfully:', expertProfile.name, 'ID:', expertProfile.id);
 
       // Also track in analytics
       trackRegistration({
