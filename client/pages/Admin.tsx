@@ -79,6 +79,51 @@ export default function Admin() {
   const [realStats, setRealStats] = useState(getRealStats());
   const [registrations, setRegistrations] = useState(getRegistrations());
   const [recentVisitors, setRecentVisitors] = useState(getRecentVisitors());
+  const { user, isAuthenticated } = useAuth();
+
+  // Check if user is admin
+  useEffect(() => {
+    if (!isAuthenticated) {
+      toast({
+        title: "Authentication Required",
+        description: "Please sign in to access the admin dashboard.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (user?.role !== 'admin') {
+      toast({
+        title: "Access Denied",
+        description: "You don't have permission to access the admin dashboard.",
+        variant: "destructive",
+      });
+      return;
+    }
+  }, [isAuthenticated, user]);
+
+  // Don't render admin content if not authenticated or not admin
+  if (!isAuthenticated || user?.role !== 'admin') {
+    return (
+      <div className="min-h-screen bg-black text-white">
+        <AuthHeader currentPage="admin" />
+        <div className="container mx-auto px-4 py-8 text-center">
+          <div className="max-w-md mx-auto">
+            <Shield className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+            <h1 className="text-2xl font-bold mb-4">Access Restricted</h1>
+            <p className="text-gray-300 mb-6">
+              {!isAuthenticated
+                ? "Please sign in to access the admin dashboard."
+                : "You don't have permission to access this page."}
+            </p>
+            <Button asChild>
+              <Link to="/">Return Home</Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   // Auto-refresh data every 30 seconds
   useEffect(() => {
