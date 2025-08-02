@@ -143,13 +143,19 @@ export default function Submit() {
         })
       });
 
-      if (!response.ok) {
-        // Handle HTTP errors
-        const errorText = await response.text();
-        throw new Error(`HTTP ${response.status}: ${errorText || 'Server error'}`);
+      // Read response body once and handle based on status
+      let result;
+      try {
+        result = await response.json();
+      } catch (parseError) {
+        throw new Error(`Server responded with ${response.status}: Unable to parse response`);
       }
 
-      const result = await response.json();
+      if (!response.ok) {
+        // Handle HTTP errors using the parsed JSON if available
+        const errorMessage = result?.error || result?.message || `Server error (${response.status})`;
+        throw new Error(errorMessage);
+      }
 
       if (result.success) {
         setIsSubmitting(false);
