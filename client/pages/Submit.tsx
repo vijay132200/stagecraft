@@ -116,36 +116,61 @@ export default function Submit() {
       return;
     }
 
+    // Check if user is authenticated
+    if (!isAuthenticated || !user) {
+      toast({
+        title: "Authentication Required",
+        description: "Please sign in to submit your expert application.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
-      // Track real registration
-      const registration = trackRegistration({
-        name: data.name,
-        email: data.email,
-        phone: data.phone,
-        type: 'expert',
-        status: 'pending',
-        field_of_expertise: data.field_of_expertise,
-        experience_years: data.experience_years,
-        location: data.location
+      // Submit to backend API
+      const response = await fetch('/api/experts', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${localStorage.getItem('stagecraft_token')}`
+        },
+        body: JSON.stringify({
+          ...data,
+          topics,
+          languages,
+          socialLinks: socialLinks.filter(link => link.platform && link.url)
+        })
       });
 
-      console.log('Expert registered successfully:', registration);
+      const result = await response.json();
 
-      setIsSubmitting(false);
-      setIsSubmitted(true);
+      if (result.success) {
+        // Send welcome email
+        try {
+          await sendWelcomeExpertEmail(data.name, data.email);
+        } catch (emailError) {
+          console.warn('Failed to send welcome email:', emailError);
+        }
 
-      toast({
-        title: "Application Submitted!",
-        description: "We'll review your profile and get back to you within 2-3 business days.",
-      });
+        setIsSubmitting(false);
+        setIsSubmitted(true);
+
+        toast({
+          title: "Application Submitted!",
+          description: "We'll review your profile and get back to you within 2-3 business days.",
+        });
+      } else {
+        throw new Error(result.error || 'Submission failed');
+      }
 
     } catch (error) {
       setIsSubmitting(false);
+      console.error('Submission error:', error);
       toast({
         title: "Submission Error",
-        description: "There was an error submitting your application. Please try again.",
+        description: error instanceof Error ? error.message : "There was an error submitting your application. Please try again.",
         variant: "destructive",
       });
     }
