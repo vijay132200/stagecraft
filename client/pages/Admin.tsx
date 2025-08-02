@@ -79,7 +79,7 @@ export default function Admin() {
   const [realStats, setRealStats] = useState(getRealStats());
   const [registrations, setRegistrations] = useState(getRegistrations());
   const [recentVisitors, setRecentVisitors] = useState(getRecentVisitors());
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, login } = useAuth();
 
   // Check if user is admin
   useEffect(() => {
