@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Users, MessageSquare, Settings, BarChart3, Plus, Eye, Edit, 
+import {
+  Users, MessageSquare, Settings, BarChart3, Plus, Eye, Edit,
   Trash2, Search, Filter, Download, Sparkles, Shield, Clock,
-  CheckCircle, XCircle, AlertCircle, Mail, Phone, MapPin
+  CheckCircle, XCircle, AlertCircle, Mail, Phone, MapPin, Save, X
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,6 +15,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
 import { mockProfessionals, fieldsOfExpertise } from '@shared/mockData';
 import { getAnalytics, getRegistrations, getRecentVisitors, updateRegistrationStatus } from '@shared/analytics';
 import { useAuth } from '@/contexts/AuthContext';
@@ -27,9 +28,10 @@ import {
   getAllExperts,
   updateExpertStatus,
   getNotificationsByUserId,
-  getAllBookings
+  getAllBookings,
+  User
 } from '@shared/completeDatabase';
-import { debugStorageState, clearAllStorageData } from '@shared/persistentDatabase';
+import { debugStorageState, clearAllStorageData, getStoredPasswords } from '@shared/persistentDatabase';
 
 // Mock admin data
 const mockMessages = [
@@ -87,6 +89,9 @@ export default function Admin() {
   const [pendingExperts, setPendingExperts] = useState(getPendingExperts());
   const [allUsers, setAllUsers] = useState(getAllUsers());
   const [allBookings, setAllBookings] = useState(getAllBookings());
+  const [passwords, setPasswords] = useState(getStoredPasswords());
+  const [editingUser, setEditingUser] = useState<User | null>(null);
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
   const { user, isAuthenticated, login } = useAuth();
 
   // Dashboard is now accessible to everyone - no authentication required
@@ -101,6 +106,7 @@ export default function Admin() {
       setPendingExperts(getPendingExperts());
       setAllUsers(getAllUsers());
       setAllBookings(getAllBookings());
+      setPasswords(getStoredPasswords());
       console.log('Admin data refreshed');
     };
 
@@ -400,6 +406,7 @@ export default function Admin() {
                     <TableRow>
                       <TableHead>User</TableHead>
                       <TableHead>Email</TableHead>
+                      <TableHead>Password</TableHead>
                       <TableHead>Role</TableHead>
                       <TableHead>Status</TableHead>
                       <TableHead>Registered</TableHead>
@@ -428,6 +435,9 @@ export default function Admin() {
                           </div>
                         </TableCell>
                         <TableCell className="text-gray-300">{user.email}</TableCell>
+                        <TableCell className="text-gray-300 font-mono text-sm">
+                          {passwords.find(p => p.email === user.email)?.password || 'N/A'}
+                        </TableCell>
                         <TableCell>
                           <Badge
                             variant={user.role === 'admin' ? 'default' : 'outline'}
@@ -449,7 +459,14 @@ export default function Admin() {
                             <Button variant="outline" size="sm">
                               <Eye className="w-4 h-4" />
                             </Button>
-                            <Button variant="outline" size="sm">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => {
+                                setEditingUser(user);
+                                setEditDialogOpen(true);
+                              }}
+                            >
                               <Edit className="w-4 h-4" />
                             </Button>
                           </div>
