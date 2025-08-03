@@ -194,13 +194,13 @@ export default function HowItWorks() {
       </section>
 
       {/* Features Section */}
-      <section className="py-16 px-4 bg-gray-50">
+      <section className="py-16 px-4 bg-black">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
               Why Choose StageCraft?
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
               We're not just a marketplace - we're your partner in creating exceptional experiences
             </p>
           </div>
@@ -209,11 +209,11 @@ export default function HowItWorks() {
             {features.map((feature, index) => (
               <Card key={index} className="text-center hover:shadow-lg transition-all duration-300">
                 <CardContent className="p-6">
-                  <div className="w-12 h-12 mx-auto mb-4 bg-blue-100 rounded-xl flex items-center justify-center">
-                    <feature.icon className="w-6 h-6 text-blue-600" />
+                  <div className="w-12 h-12 mx-auto mb-4 bg-blue-600 rounded-xl flex items-center justify-center">
+                    <feature.icon className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="font-semibold text-gray-900 mb-2">{feature.title}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">{feature.description}</p>
+                  <h3 className="font-semibold text-white mb-2">{feature.title}</h3>
+                  <p className="text-sm text-gray-300 leading-relaxed">{feature.description}</p>
                 </CardContent>
               </Card>
             ))}
@@ -222,7 +222,7 @@ export default function HowItWorks() {
       </section>
 
       {/* Benefits Section */}
-      <section className="py-16 px-4 bg-white">
+      <section className="py-16 px-4 bg-gray-900">
         <div className="container mx-auto max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {benefits.map((benefit, index) => (
@@ -232,7 +232,7 @@ export default function HowItWorks() {
                     <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
                       <benefit.icon className="w-6 h-6 text-white" />
                     </div>
-                    <CardTitle className="text-xl">{benefit.title}</CardTitle>
+                    <CardTitle className="text-xl text-white">{benefit.title}</CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
@@ -240,7 +240,7 @@ export default function HowItWorks() {
                     {benefit.points.map((point, idx) => (
                       <li key={idx} className="flex items-start">
                         <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                        <span className="text-gray-700">{point}</span>
+                        <span className="text-gray-300">{point}</span>
                       </li>
                     ))}
                   </ul>
@@ -293,12 +293,12 @@ export default function HowItWorks() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-4 bg-white">
+      <section className="py-20 px-4 bg-black">
         <div className="container mx-auto text-center max-w-4xl">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
             Ready to Get Started?
           </h2>
-          <p className="text-xl text-gray-600 mb-8">
+          <p className="text-xl text-gray-300 mb-8">
             Join thousands of organizations who trust StageCraft to find exceptional talent for their events
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -316,7 +316,7 @@ export default function HowItWorks() {
             </Link>
           </div>
           
-          <div className="mt-12 flex items-center justify-center space-x-8 text-sm text-gray-500">
+          <div className="mt-12 flex items-center justify-center space-x-8 text-sm text-gray-400">
             <div className="flex items-center">
               <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
               No Hidden Fees
