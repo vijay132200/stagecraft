@@ -165,12 +165,12 @@ export default function HowItWorks() {
                     <div className={`w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-r ${step.color} flex items-center justify-center`}>
                       <step.icon className="w-8 h-8 text-white" />
                     </div>
-                    <div className="text-sm font-bold text-gray-500 mb-2">STEP {index + 1}</div>
-                    <CardTitle className="text-lg">{step.title}</CardTitle>
+                    <div className="text-sm font-bold text-gray-400 mb-2">STEP {index + 1}</div>
+                    <CardTitle className="text-lg text-white">{step.title}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-gray-600 mb-4 text-center">{step.description}</p>
-                    <ul className="space-y-2 text-sm text-gray-600">
+                    <p className="text-gray-300 mb-4 text-center">{step.description}</p>
+                    <ul className="space-y-2 text-sm text-gray-300">
                       {step.details.map((detail, idx) => (
                         <li key={idx} className="flex items-start">
                           <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 mr-2 flex-shrink-0" />
