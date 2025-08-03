@@ -115,11 +115,11 @@ export default function HowItWorks() {
             <Globe className="w-4 h-4 mr-2" />
             Trusted by 500+ Organizations
           </Badge>
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-blue-800 to-purple-800 bg-clip-text text-transparent leading-tight">
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-white leading-tight">
             How StageCraft Works
           </h1>
-          <p className="text-xl text-gray-600 mb-12 max-w-3xl mx-auto">
-            Discover how thousands of organizations use StageCraft to find and book world-class experts 
+          <p className="text-xl text-gray-300 mb-12 max-w-3xl mx-auto">
+            Discover how thousands of organizations use StageCraft to find and book world-class experts
             for their events, workshops, and educational programs in just a few simple steps.
           </p>
           
