@@ -405,16 +405,16 @@ export default function Admin() {
                   Complete list of everyone who has registered on the platform
                 </CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="overflow-x-auto">
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>User</TableHead>
-                      <TableHead>Email</TableHead>
-                      <TableHead>Password</TableHead>
-                      <TableHead>Role</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead>Registered</TableHead>
+                      <TableHead className="min-w-[150px]">User</TableHead>
+                      <TableHead className="hidden sm:table-cell">Email</TableHead>
+                      <TableHead className="hidden md:table-cell">Password</TableHead>
+                      <TableHead className="hidden sm:table-cell">Role</TableHead>
+                      <TableHead className="hidden md:table-cell">Status</TableHead>
+                      <TableHead className="hidden lg:table-cell">Registered</TableHead>
                       <TableHead>Actions</TableHead>
                     </TableRow>
                   </TableHeader>
@@ -564,7 +564,7 @@ export default function Admin() {
                       </TableCell>
                       <TableCell className="text-sm text-gray-300">{professional.location}</TableCell>
                       <TableCell className="text-sm text-gray-300">
-                        ₹{professional.fees_min.toLocaleString()} - ₹{professional.fees_max.toLocaleString()}
+                        ₹{professional.fees_min.toLocaleString()} - ��{professional.fees_max.toLocaleString()}
                       </TableCell>
                       <TableCell>{getStatusBadge(professional.profile_status)}</TableCell>
                       <TableCell>
