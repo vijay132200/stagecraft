@@ -143,7 +143,7 @@ export default function HowItWorks() {
             How StageCraft Works
           </h1>
           <p className="text-xl text-gray-300 mb-12 max-w-3xl mx-auto">
-            Discover how thousands of organizations use StageCraft to find and book world-class experts
+            Discover how organizations use StageCraft to find and book world-class experts
             for their events, workshops, and educational programs in just a few simple steps.
           </p>
           
