@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Search, UserPlus, MessageCircle, Calendar, CheckCircle,
@@ -9,6 +10,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { AuthHeader } from '@/components/AuthHeader';
+import { getAllExperts, getAllUsers, getAllBookings } from '@shared/completeDatabase';
+import { fieldsOfExpertise } from '@shared/mockData';
 
 export default function HowItWorks() {
   const steps = [
