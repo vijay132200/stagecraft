@@ -424,26 +424,29 @@ export default function Admin() {
                       user.email.toLowerCase().includes(searchQuery.toLowerCase())
                     ).map((user) => (
                       <TableRow key={user.id}>
-                        <TableCell>
+                        <TableCell className="min-w-[150px]">
                           <div className="flex items-center space-x-3">
-                            <Avatar className="w-10 h-10">
-                              <AvatarFallback className="bg-blue-600 text-white">
+                            <Avatar className="w-8 h-8 sm:w-10 sm:h-10">
+                              <AvatarFallback className="bg-blue-600 text-white text-xs sm:text-sm">
                                 {user.name.split(' ').map(n => n[0]).join('')}
                               </AvatarFallback>
                             </Avatar>
                             <div>
-                              <p className="font-medium text-white">{user.name}</p>
-                              <p className="text-sm text-gray-300">
-                                {user.phone || 'No phone provided'}
+                              <p className="font-medium text-white text-sm sm:text-base">{user.name}</p>
+                              <p className="text-xs sm:text-sm text-gray-300 sm:hidden">
+                                {user.email}
+                              </p>
+                              <p className="text-xs text-gray-300 md:hidden">
+                                {user.role.charAt(0).toUpperCase() + user.role.slice(1)}
                               </p>
                             </div>
                           </div>
                         </TableCell>
-                        <TableCell className="text-gray-300">{user.email}</TableCell>
-                        <TableCell className="text-gray-300 font-mono text-sm">
+                        <TableCell className="text-gray-300 hidden sm:table-cell">{user.email}</TableCell>
+                        <TableCell className="text-gray-300 font-mono text-xs hidden md:table-cell">
                           {passwords.find(p => p.email === user.email)?.password || 'N/A'}
                         </TableCell>
-                        <TableCell>
+                        <TableCell className="hidden sm:table-cell">
                           <Badge
                             variant={user.role === 'admin' ? 'default' : 'outline'}
                             className={
@@ -455,8 +458,8 @@ export default function Admin() {
                             {user.role.charAt(0).toUpperCase() + user.role.slice(1)}
                           </Badge>
                         </TableCell>
-                        <TableCell>{getStatusBadge(user.status)}</TableCell>
-                        <TableCell className="text-sm text-gray-300">
+                        <TableCell className="hidden md:table-cell">{getStatusBadge(user.status)}</TableCell>
+                        <TableCell className="text-xs text-gray-300 hidden lg:table-cell">
                           {new Date(user.createdAt).toLocaleDateString()}
                         </TableCell>
                         <TableCell>
@@ -564,7 +567,7 @@ export default function Admin() {
                       </TableCell>
                       <TableCell className="text-sm text-gray-300">{professional.location}</TableCell>
                       <TableCell className="text-sm text-gray-300">
-                        ₹{professional.fees_min.toLocaleString()} - ��{professional.fees_max.toLocaleString()}
+                        ₹{professional.fees_min.toLocaleString()} - ₹{professional.fees_max.toLocaleString()}
                       </TableCell>
                       <TableCell>{getStatusBadge(professional.profile_status)}</TableCell>
                       <TableCell>
