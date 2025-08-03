@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { 
-  Search, UserPlus, MessageCircle, Calendar, CheckCircle, 
+import {
+  Search, UserPlus, MessageCircle, Calendar, CheckCircle,
   Sparkles, Star, Shield, Clock, Users, ArrowRight,
   Target, Zap, Heart, Award, TrendingUp, Globe
 } from 'lucide-react';
@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import { AuthHeader } from '@/components/AuthHeader';
 
 export default function HowItWorks() {
   const steps = [
