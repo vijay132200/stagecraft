@@ -214,29 +214,29 @@ export default function Directory() {
 
           {/* Results Info & Sort */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <p className="text-gray-600">
+            <p className="text-gray-300">
               Showing {filteredProfessionals.length} experts
               {searchQuery && ` for "${searchQuery}"`}
             </p>
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
-                <label className="text-sm text-gray-600">Sort by:</label>
+                <label className="text-sm text-gray-300">Sort by:</label>
                 <Select value={sortBy} onValueChange={setSortBy}>
-                  <SelectTrigger className="w-32">
+                  <SelectTrigger className="w-32 bg-gray-700 border-gray-600 text-white">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="experience">Experience</SelectItem>
-                    <SelectItem value="price-low">Price: Low to High</SelectItem>
-                    <SelectItem value="price-high">Price: High to Low</SelectItem>
-                    <SelectItem value="name">Name</SelectItem>
+                  <SelectContent className="bg-gray-700 border-gray-600">
+                    <SelectItem value="experience" className="text-white hover:bg-gray-600">Experience</SelectItem>
+                    <SelectItem value="price-low" className="text-white hover:bg-gray-600">Price: Low to High</SelectItem>
+                    <SelectItem value="price-high" className="text-white hover:bg-gray-600">Price: High to Low</SelectItem>
+                    <SelectItem value="name" className="text-white hover:bg-gray-600">Name</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               {/* Mobile Filter Button */}
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="outline" size="sm" className="md:hidden">
+                  <Button variant="outline" size="sm" className="md:hidden border-gray-600 text-gray-300 hover:bg-gray-700">
                     <SlidersHorizontal className="w-4 h-4 mr-2" />
                     Filters
                   </Button>
