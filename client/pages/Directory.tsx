@@ -241,10 +241,10 @@ export default function Directory() {
                     Filters
                   </Button>
                 </SheetTrigger>
-                <SheetContent>
+                <SheetContent className="bg-gray-900 border-gray-700">
                   <SheetHeader>
-                    <SheetTitle>Filter Experts</SheetTitle>
-                    <SheetDescription>
+                    <SheetTitle className="text-white">Filter Experts</SheetTitle>
+                    <SheetDescription className="text-gray-300">
                       Refine your search to find the perfect expert
                     </SheetDescription>
                   </SheetHeader>
