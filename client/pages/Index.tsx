@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, Star, MapPin, IndianRupee, Calendar, ArrowRight, Users, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { fieldsOfExpertise, getPopularProfessionals, getNewProfessionals } from '@shared/mockData';
+import { getAllExperts, getAllUsers, getAllBookings } from '@shared/completeDatabase';
 import { AuthHeader } from '@/components/AuthHeader';
 
 export default function Index() {
