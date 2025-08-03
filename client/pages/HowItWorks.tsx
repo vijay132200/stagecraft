@@ -287,15 +287,15 @@ export default function HowItWorks() {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             <div className="text-center">
-              <div className="text-4xl font-bold mb-2">847</div>
+              <div className="text-4xl font-bold mb-2">{stats.totalBookings}</div>
               <div className="opacity-90">Successful Events</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold mb-2">₹14.5L</div>
+              <div className="text-4xl font-bold mb-2">-</div>
               <div className="opacity-90">Total Bookings Value</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold mb-2">500+</div>
+              <div className="text-4xl font-bold mb-2">{stats.totalUsers}</div>
               <div className="opacity-90">Happy Clients</div>
             </div>
           </div>
