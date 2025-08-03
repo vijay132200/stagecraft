@@ -12,8 +12,29 @@ import { AuthHeader } from '@/components/AuthHeader';
 
 export default function Index() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [stats, setStats] = useState({
+    totalExperts: 0,
+    totalUsers: 0,
+    totalBookings: 0,
+    fieldsCount: fieldsOfExpertise.length
+  });
+
   const popularProfessionals = getPopularProfessionals();
   const newProfessionals = getNewProfessionals();
+
+  useEffect(() => {
+    // Get real data from database
+    const experts = getAllExperts();
+    const users = getAllUsers();
+    const bookings = getAllBookings();
+
+    setStats({
+      totalExperts: experts.length,
+      totalUsers: users.length,
+      totalBookings: bookings.length,
+      fieldsCount: fieldsOfExpertise.length
+    });
+  }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
