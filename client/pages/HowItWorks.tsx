@@ -120,7 +120,7 @@ export default function HowItWorks() {
       icon: Zap,
       title: "For Experts",
       points: [
-        "Reach thousands of potential clients and organizations",
+        "Reach potential clients and organizations",
         "Set your own rates and manage your availability",
         "Build your reputation through successful engagements",
         "Get paid securely with same-day payment processing"
