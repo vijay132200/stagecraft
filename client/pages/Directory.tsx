@@ -192,20 +192,20 @@ export default function Directory() {
 
           {/* Search Bar */}
           <form onSubmit={handleSearch} className="max-w-2xl mb-6">
-            <div className="relative flex">
+            <div className="flex flex-col sm:flex-row">
               <div className="relative flex-1">
                 <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <Input
                   type="text"
                   placeholder="Search by name, topic, or expertise..."
-                  className="pl-12 pr-4 py-3 border-2 border-gray-200 rounded-l-lg focus:border-blue-500 focus:ring-0"
+                  className="pl-12 pr-4 py-3 border-2 border-gray-200 rounded-lg sm:rounded-l-lg sm:rounded-r-none focus:border-blue-500 focus:ring-0"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
-              <Button 
+              <Button
                 type="submit"
-                className="px-6 rounded-l-none rounded-r-lg bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                className="px-6 mt-2 sm:mt-0 rounded-lg sm:rounded-l-none sm:rounded-r-lg bg-blue-600 hover:bg-blue-700 text-white"
               >
                 Search
               </Button>
