@@ -99,18 +99,18 @@ export default function Directory() {
   const locations = [...new Set(mockProfessionals.map(p => p.location.split(',')[1]?.trim() || p.location))];
 
   const FilterPanel = ({ isMobile = false }) => (
-    <div className={`space-y-6 ${isMobile ? 'p-0' : 'p-6 bg-white rounded-lg border'}`}>
+    <div className={`space-y-6 ${isMobile ? 'p-0' : 'p-6 bg-gray-800 rounded-lg border border-gray-700'}`}>
       <div>
-        <label className="text-sm font-medium text-gray-700 mb-2 block">Field of Expertise</label>
+        <label className="text-sm font-medium text-gray-300 mb-2 block">Field of Expertise</label>
         <Select value={selectedField} onValueChange={setSelectedField}>
-          <SelectTrigger>
+          <SelectTrigger className="bg-gray-700 border-gray-600 text-white">
             <SelectValue placeholder="All fields" />
           </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All fields</SelectItem>
+          <SelectContent className="bg-gray-700 border-gray-600">
+            <SelectItem value="all" className="text-white hover:bg-gray-600">All fields</SelectItem>
             {fieldsOfExpertise.map(field => (
-              <SelectItem key={field.id} value={field.id}>
-                {field.icon} {field.name}
+              <SelectItem key={field.id} value={field.id} className="text-white hover:bg-gray-600">
+                {field.name}
               </SelectItem>
             ))}
           </SelectContent>
@@ -118,7 +118,7 @@ export default function Directory() {
       </div>
 
       <div>
-        <label className="text-sm font-medium text-gray-700 mb-2 block">Location</label>
+        <label className="text-sm font-medium text-gray-300 mb-2 block">Location</label>
         <Select value={selectedLocation} onValueChange={setSelectedLocation}>
           <SelectTrigger>
             <SelectValue placeholder="All locations" />
