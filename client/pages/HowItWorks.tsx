@@ -14,6 +14,27 @@ import { getAllExperts, getAllUsers, getAllBookings } from '@shared/completeData
 import { fieldsOfExpertise } from '@shared/mockData';
 
 export default function HowItWorks() {
+  const [stats, setStats] = useState({
+    totalExperts: 0,
+    totalUsers: 0,
+    totalBookings: 0,
+    fieldsCount: fieldsOfExpertise.length
+  });
+
+  useEffect(() => {
+    // Get real data from database
+    const experts = getAllExperts();
+    const users = getAllUsers();
+    const bookings = getAllBookings();
+
+    setStats({
+      totalExperts: experts.length,
+      totalUsers: users.length,
+      totalBookings: bookings.length,
+      fieldsCount: fieldsOfExpertise.length
+    });
+  }, []);
+
   const steps = [
     {
       icon: Search,
