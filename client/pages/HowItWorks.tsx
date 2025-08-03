@@ -110,8 +110,8 @@ export default function HowItWorks() {
       icon: Target,
       title: "For Organizations",
       points: [
-        "Access 1,200+ verified experts across all industries",
-        "Save 70% time compared to traditional booking methods",
+        "Access verified experts across all industries",
+        "Save time compared to traditional booking methods",
         "Get competitive pricing with transparent fee structures",
         "Enjoy secure payments and comprehensive insurance coverage"
       ]
