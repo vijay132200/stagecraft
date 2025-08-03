@@ -39,21 +39,31 @@ export function AuthHeader({ currentPage }: AuthHeaderProps) {
           
           <nav className="flex items-center space-x-4 md:space-x-8">
             <div className="hidden md:flex items-center space-x-8">
-              <Link 
-                to="/directory" 
+              <Link
+                to="/directory"
                 className={`transition-colors ${
-                  currentPage === 'directory' 
-                    ? 'text-white font-medium' 
+                  currentPage === 'directory'
+                    ? 'text-white font-medium'
                     : 'text-gray-300 hover:text-white'
                 }`}
               >
                 Find Experts
               </Link>
-              <Link 
-                to="/submit" 
+              <Link
+                to="/how-it-works"
                 className={`transition-colors ${
-                  currentPage === 'submit' 
-                    ? 'text-white font-medium' 
+                  currentPage === 'how-it-works'
+                    ? 'text-white font-medium'
+                    : 'text-gray-300 hover:text-white'
+                }`}
+              >
+                How It Works
+              </Link>
+              <Link
+                to="/submit"
+                className={`transition-colors ${
+                  currentPage === 'submit'
+                    ? 'text-white font-medium'
                     : 'text-gray-300 hover:text-white'
                 }`}
               >
