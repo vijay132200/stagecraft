@@ -547,30 +547,35 @@ export default function Admin() {
                 <TableBody>
                   {filteredProfessionals.slice(0, 10).map((professional) => (
                     <TableRow key={professional.id}>
-                      <TableCell>
+                      <TableCell className="min-w-[200px]">
                         <div className="flex items-center space-x-3">
-                          <Avatar className="w-10 h-10">
+                          <Avatar className="w-8 h-8 sm:w-10 sm:h-10">
                             <AvatarImage src={professional.photo} alt={professional.name} />
-                            <AvatarFallback>{professional.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                            <AvatarFallback className="text-xs sm:text-sm">{professional.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                           </Avatar>
                           <div>
-                            <p className="font-medium text-white">{professional.name}</p>
-                            <p className="text-sm text-gray-300">
+                            <p className="font-medium text-white text-sm sm:text-base">{professional.name}</p>
+                            <p className="text-xs sm:text-sm text-gray-300">
                               {professional.experience_years} years experience
                             </p>
+                            <div className="sm:hidden mt-1">
+                              <Badge variant="outline" className="text-xs">
+                                {fieldsOfExpertise.find(f => f.id === professional.field_of_expertise)?.name}
+                              </Badge>
+                            </div>
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="hidden sm:table-cell">
                         <Badge variant="outline">
                           {fieldsOfExpertise.find(f => f.id === professional.field_of_expertise)?.name}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-sm text-gray-300">{professional.location}</TableCell>
-                      <TableCell className="text-sm text-gray-300">
+                      <TableCell className="text-xs text-gray-300 hidden md:table-cell">{professional.location}</TableCell>
+                      <TableCell className="text-xs text-gray-300 hidden lg:table-cell">
                         ₹{professional.fees_min.toLocaleString()} - ₹{professional.fees_max.toLocaleString()}
                       </TableCell>
-                      <TableCell>{getStatusBadge(professional.profile_status)}</TableCell>
+                      <TableCell className="hidden sm:table-cell">{getStatusBadge(professional.profile_status)}</TableCell>
                       <TableCell>
                         <div className="flex items-center space-x-2">
                           {professional.profile_status === 'pending' ? (
