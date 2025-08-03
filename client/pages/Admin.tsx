@@ -365,10 +365,9 @@ export default function Admin() {
                     {fieldsOfExpertise.slice(0, 5).map((field, index) => (
                       <div key={field.id} className="flex items-center justify-between">
                         <div className="flex items-center space-x-2">
-                          <span className="text-lg">{field.icon}</span>
-                          <span className="text-sm font-medium">{field.name}</span>
+                          <span className="text-sm font-medium text-white">{field.name}</span>
                         </div>
-                        <Badge variant="secondary">{Math.floor(Math.random() * 50) + 10} bookings</Badge>
+                        <Badge variant="secondary">0 bookings</Badge>
                       </div>
                     ))}
                   </div>
