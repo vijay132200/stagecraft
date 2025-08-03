@@ -120,13 +120,13 @@ export default function Directory() {
       <div>
         <label className="text-sm font-medium text-gray-300 mb-2 block">Location</label>
         <Select value={selectedLocation} onValueChange={setSelectedLocation}>
-          <SelectTrigger>
+          <SelectTrigger className="bg-gray-700 border-gray-600 text-white">
             <SelectValue placeholder="All locations" />
           </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All locations</SelectItem>
+          <SelectContent className="bg-gray-700 border-gray-600">
+            <SelectItem value="all" className="text-white hover:bg-gray-600">All locations</SelectItem>
             {locations.map(location => (
-              <SelectItem key={location} value={location}>
+              <SelectItem key={location} value={location} className="text-white hover:bg-gray-600">
                 {location}
               </SelectItem>
             ))}
@@ -135,7 +135,7 @@ export default function Directory() {
       </div>
 
       <div>
-        <label className="text-sm font-medium text-gray-700 mb-3 block">
+        <label className="text-sm font-medium text-gray-300 mb-3 block">
           Fee Range: ₹{feeRange[0].toLocaleString('en-IN')} - ₹{feeRange[1].toLocaleString('en-IN')}
         </label>
         <Slider
@@ -147,7 +147,7 @@ export default function Directory() {
         />
       </div>
 
-      <Button variant="outline" onClick={clearFilters} className="w-full">
+      <Button variant="outline" onClick={clearFilters} className="w-full border-gray-600 text-gray-300 hover:bg-gray-700 hover:text-white">
         Clear Filters
       </Button>
     </div>
