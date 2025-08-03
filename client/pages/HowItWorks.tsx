@@ -126,20 +126,20 @@ export default function HowItWorks() {
           {/* Quick Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
             <div className="text-center">
-              <div className="text-3xl font-bold text-blue-600 mb-2">1,200+</div>
-              <div className="text-gray-600 text-sm">Verified Experts</div>
+              <div className="text-3xl font-bold text-blue-400 mb-2">1,200+</div>
+              <div className="text-gray-400 text-sm">Verified Experts</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-purple-600 mb-2">98%</div>
-              <div className="text-gray-600 text-sm">Success Rate</div>
+              <div className="text-3xl font-bold text-purple-400 mb-2">98%</div>
+              <div className="text-gray-400 text-sm">Success Rate</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-green-600 mb-2">24h</div>
-              <div className="text-gray-600 text-sm">Avg Response</div>
+              <div className="text-3xl font-bold text-green-400 mb-2">24h</div>
+              <div className="text-gray-400 text-sm">Avg Response</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-orange-600 mb-2">50+</div>
-              <div className="text-gray-600 text-sm">Expertise Fields</div>
+              <div className="text-3xl font-bold text-orange-400 mb-2">50+</div>
+              <div className="text-gray-400 text-sm">Expertise Fields</div>
             </div>
           </div>
         </div>
