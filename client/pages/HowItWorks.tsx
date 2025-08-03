@@ -150,19 +150,19 @@ export default function HowItWorks() {
           {/* Quick Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
             <div className="text-center">
-              <div className="text-3xl font-bold text-blue-400 mb-2">1,200+</div>
+              <div className="text-3xl font-bold text-blue-400 mb-2">{stats.totalExperts}</div>
               <div className="text-gray-400 text-sm">Verified Experts</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-purple-400 mb-2">98%</div>
+              <div className="text-3xl font-bold text-purple-400 mb-2">{stats.totalBookings > 0 ? '100%' : '-'}</div>
               <div className="text-gray-400 text-sm">Success Rate</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-green-400 mb-2">24h</div>
+              <div className="text-3xl font-bold text-green-400 mb-2">-</div>
               <div className="text-gray-400 text-sm">Avg Response</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-orange-400 mb-2">50+</div>
+              <div className="text-3xl font-bold text-orange-400 mb-2">{stats.fieldsCount}</div>
               <div className="text-gray-400 text-sm">Expertise Fields</div>
             </div>
           </div>
