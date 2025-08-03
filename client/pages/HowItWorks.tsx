@@ -137,7 +137,7 @@ export default function HowItWorks() {
         <div className="container mx-auto text-center max-w-4xl">
           <Badge className="mb-4 bg-blue-100 text-blue-800 hover:bg-blue-100">
             <Globe className="w-4 h-4 mr-2" />
-            Trusted by 500+ Organizations
+            Trusted by {stats.totalUsers > 0 ? `${stats.totalUsers}` : '0'} Organizations
           </Badge>
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-white leading-tight">
             How StageCraft Works
