@@ -146,13 +146,13 @@ export default function HowItWorks() {
       </section>
 
       {/* How It Works Steps */}
-      <section className="py-16 px-4 bg-white">
+      <section className="py-16 px-4 bg-gray-900">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
               Simple. Fast. Reliable.
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
               From discovery to booking, our streamlined process makes finding the perfect expert effortless
             </p>
           </div>
