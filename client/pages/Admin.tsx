@@ -532,17 +532,18 @@ export default function Admin() {
             </div>
 
             <Card>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Professional</TableHead>
-                    <TableHead>Field</TableHead>
-                    <TableHead>Location</TableHead>
-                    <TableHead>Fee Range</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Actions</TableHead>
-                  </TableRow>
-                </TableHeader>
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="min-w-[200px]">Professional</TableHead>
+                      <TableHead className="hidden sm:table-cell">Field</TableHead>
+                      <TableHead className="hidden md:table-cell">Location</TableHead>
+                      <TableHead className="hidden lg:table-cell">Fee Range</TableHead>
+                      <TableHead className="hidden sm:table-cell">Status</TableHead>
+                      <TableHead>Actions</TableHead>
+                    </TableRow>
+                  </TableHeader>
                 <TableBody>
                   {filteredProfessionals.slice(0, 10).map((professional) => (
                     <TableRow key={professional.id}>
@@ -605,7 +606,8 @@ export default function Admin() {
                     </TableRow>
                   ))}
                 </TableBody>
-              </Table>
+                </Table>
+              </div>
             </Card>
           </TabsContent>
 
