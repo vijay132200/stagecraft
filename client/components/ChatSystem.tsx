@@ -72,6 +72,56 @@ export default function ChatSystem({
     }
   }, [newMessage]);
 
+  // Listen for chat initiation events
+  useEffect(() => {
+    const handleChatInitiation = (event: CustomEvent) => {
+      const { participantId, participantName, participantType, participantAvatar } = event.detail;
+
+      // Check if chat already exists
+      const existingChat = chats.find(chat => chat.participantId === participantId);
+
+      if (existingChat) {
+        // Open existing chat
+        openChat(existingChat.id);
+      } else {
+        // Create new chat
+        const newChat: Chat = {
+          id: `chat-${Date.now()}`,
+          participantId,
+          participantName,
+          participantAvatar,
+          participantType,
+          unreadCount: 0,
+          isOnline: Math.random() > 0.3, // 70% chance of being online
+        };
+
+        setChats(prev => [newChat, ...prev]);
+        openChat(newChat.id);
+
+        // Send initial welcome message
+        setTimeout(() => {
+          const welcomeMsg: Message = {
+            id: `msg-${Date.now()}`,
+            senderId: currentUserId,
+            senderName: "You",
+            content: `Hi ${participantName}! I'm interested in learning more about your services.`,
+            timestamp: new Date(),
+            type: "text",
+            status: "sent"
+          };
+
+          setMessages(prev => ({
+            ...prev,
+            [newChat.id]: [welcomeMsg]
+          }));
+        }, 500);
+      }
+    };
+
+    window.addEventListener('initiate-chat', handleChatInitiation as EventListener);
+    return () => window.removeEventListener('initiate-chat', handleChatInitiation as EventListener);
+  }, [chats, currentUserId]);
+
   const [chats, setChats] = useState<Chat[]>([
     {
       id: "1",
