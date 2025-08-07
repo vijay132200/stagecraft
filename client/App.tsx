@@ -9,6 +9,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { trackPageVisit } from "@shared/analytics";
 import { AuthProvider } from "@/contexts/AuthContext";
+import ChatSystem from "@/components/ChatSystem";
 import Index from "./pages/Index";
 import Directory from "./pages/Directory";
 import Professional from "./pages/Professional";
