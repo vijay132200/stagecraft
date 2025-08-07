@@ -153,11 +153,11 @@ export default function Contact() {
               <CardContent>
                 {isSubmitted ? (
                   <div className="text-center py-8">
-                    <div className="w-16 h-16 mx-auto mb-4 bg-green-100 rounded-full flex items-center justify-center">
-                      <CheckCircle className="w-8 h-8 text-green-600" />
+                    <div className="w-16 h-16 mx-auto mb-4 bg-green-900/30 rounded-full flex items-center justify-center border border-green-800">
+                      <CheckCircle className="w-8 h-8 text-green-400" />
                     </div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">Message Sent!</h3>
-                    <p className="text-gray-600">
+                    <h3 className="text-lg font-semibold text-white mb-2">Message Sent!</h3>
+                    <p className="text-gray-300">
                       Thank you for reaching out. We'll get back to you within 24 hours.
                     </p>
                   </div>
