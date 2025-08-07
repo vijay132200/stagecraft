@@ -316,9 +316,17 @@ export default function ChatSystem({
               <span className="font-semibold text-white">
                 {activeChat_data ? activeChat_data.participantName : "Messages"}
               </span>
-              {activeChat_data?.isOnline && (
-                <div className="w-2 h-2 bg-green-400 rounded-full"></div>
-              )}
+              <div className="flex items-center space-x-2">
+                {!isConnected && (
+                  <div className="w-2 h-2 bg-red-400 rounded-full" title="Disconnected"></div>
+                )}
+                {activeChat_data?.isOnline && isConnected && (
+                  <div className="w-2 h-2 bg-green-400 rounded-full" title="Online"></div>
+                )}
+                {activeChat && typingUsers[activeChat]?.length > 0 && (
+                  <span className="text-xs text-gray-400 animate-pulse">typing...</span>
+                )}
+              </div>
             </div>
             <div className="flex items-center space-x-1">
               {activeChat_data && !isMinimized && (
