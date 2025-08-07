@@ -423,12 +423,30 @@ export default function ChatSystem({
                           }`}
                         >
                           <p className="text-sm">{message.content}</p>
-                          <p className="text-xs opacity-70 mt-1">
-                            {message.timestamp.toLocaleTimeString("en-IN", {
-                              hour: "2-digit",
-                              minute: "2-digit",
-                            })}
-                          </p>
+                          <div className="flex items-center justify-between mt-1">
+                            <p className="text-xs opacity-70">
+                              {message.timestamp.toLocaleTimeString("en-IN", {
+                                hour: "2-digit",
+                                minute: "2-digit",
+                              })}
+                            </p>
+                            {message.senderId === currentUserId && message.status && (
+                              <div className="text-xs opacity-70 flex items-center space-x-1">
+                                {message.status === "sending" && (
+                                  <Clock className="w-3 h-3" />
+                                )}
+                                {message.status === "sent" && (
+                                  <span>✓</span>
+                                )}
+                                {message.status === "delivered" && (
+                                  <span>✓✓</span>
+                                )}
+                                {message.status === "read" && (
+                                  <span className="text-blue-400">✓✓</span>
+                                )}
+                              </div>
+                            )}
+                          </div>
                         </div>
                       </div>
                     ))}
