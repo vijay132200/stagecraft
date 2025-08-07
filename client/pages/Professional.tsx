@@ -47,7 +47,36 @@ export default function Professional() {
   const [selectedDate, setSelectedDate] = useState("");
   const [bookingMessage, setBookingMessage] = useState("");
 
-  const professional = mockProfessionals.find((p) => p.id === id);
+  // Try to find in database first, then fall back to mock data
+  const dbExperts = getAllExperts();
+  const dbExpert = dbExperts.find(e => e.id === id);
+
+  let professional;
+  if (dbExpert) {
+    // Convert database expert to Professional format
+    professional = {
+      id: dbExpert.id,
+      name: dbExpert.name,
+      photo: dbExpert.avatar || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIyNCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwLCA2MCkiPjxzdmcgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggZD0iTTIwIDIxdi0yYTQgNCAwIDAgMC00LTRIOGE0IDQgMCAwIDAtNCA0djIiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjciIHI9IjQiLz48L3N2Zz48L2c+PC9zdmc+',
+      bio: dbExpert.bio,
+      topics: dbExpert.topics,
+      fees_min: dbExpert.fees_min,
+      fees_max: dbExpert.fees_max,
+      availability_start: '2024-01-01',
+      availability_end: '2024-12-31',
+      location: dbExpert.location,
+      field_of_expertise: dbExpert.field_of_expertise,
+      social_links: dbExpert.socialLinks || [],
+      profile_status: 'approved' as const,
+      languages: dbExpert.languages || ['English'],
+      experience_years: dbExpert.experience_years,
+      currently_available: dbExpert.availability === 'available',
+      next_available_date: dbExpert.availability === 'available' ? undefined : '2024-03-01',
+      available_until: dbExpert.availability === 'available' ? '2024-12-31' : undefined
+    };
+  } else {
+    professional = mockProfessionals.find((p) => p.id === id);
+  }
 
   if (!professional) {
     return (
