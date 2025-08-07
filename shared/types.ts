@@ -21,8 +21,6 @@ export interface Professional {
   field_of_expertise: string;
   social_links: SocialLink[];
   profile_status: 'approved' | 'pending' | 'rejected';
-  rating?: number;
-  reviews_count?: number;
   languages?: string[];
   experience_years?: number;
   currently_available?: boolean;
