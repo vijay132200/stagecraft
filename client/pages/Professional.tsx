@@ -389,14 +389,12 @@ export default function Professional() {
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Experience</span>
-                  <span className="font-medium">{professional.experience_years} years</span>
+                  <span className="text-gray-300">Experience</span>
+                  <span className="font-medium text-white">{professional.experience_years} years</span>
                 </div>
-
-
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Languages</span>
-                  <span className="font-medium">{professional.languages?.length}</span>
+                  <span className="text-gray-300">Languages</span>
+                  <span className="font-medium text-white">{professional.languages?.length}</span>
                 </div>
               </CardContent>
             </Card>
