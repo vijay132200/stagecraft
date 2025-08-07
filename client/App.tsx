@@ -9,6 +9,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { trackPageVisit } from "@shared/analytics";
 import { AuthProvider } from "@/contexts/AuthContext";
+import ChatSystem from "@/components/ChatSystem";
 import Index from "./pages/Index";
 import Directory from "./pages/Directory";
 import Professional from "./pages/Professional";
@@ -17,13 +18,9 @@ import Admin from "./pages/Admin";
 import DownloadManual from "./pages/DownloadManual";
 import HowItWorks from "./pages/HowItWorks";
 import Contact from "./pages/Contact";
-import {
-  HelpPage,
-  PricingPage,
-  PrivacyPage,
-  ExpertResourcesPage,
-  SuccessStoriesPage
-} from "./pages/PlaceholderPage";
+import ExpertProfile from "./pages/ExpertProfile";
+import ClientProfile from "./pages/ClientProfile";
+import { HelpPage, PrivacyPage } from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -47,23 +44,23 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <AnalyticsTracker />
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/directory" element={<Directory />} />
-          <Route path="/professional/:id" element={<Professional />} />
-          <Route path="/submit" element={<Submit />} />
-          <Route path="/admin" element={<Admin />} />
-          <Route path="/download-manual" element={<DownloadManual />} />
-          <Route path="/how-it-works" element={<HowItWorks />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/help" element={<HelpPage />} />
-          <Route path="/pricing" element={<PricingPage />} />
-          <Route path="/privacy" element={<PrivacyPage />} />
-          <Route path="/expert-resources" element={<ExpertResourcesPage />} />
-          <Route path="/success-stories" element={<SuccessStoriesPage />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+          <ChatSystem currentUserId="user-1" currentUserType="client" />
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/directory" element={<Directory />} />
+            <Route path="/professional/:id" element={<Professional />} />
+            <Route path="/submit" element={<Submit />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/download-manual" element={<DownloadManual />} />
+            <Route path="/how-it-works" element={<HowItWorks />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/expert-profile" element={<ExpertProfile />} />
+            <Route path="/client-profile" element={<ClientProfile />} />
+            <Route path="/help" element={<HelpPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
         </BrowserRouter>
       </AuthProvider>
     </TooltipProvider>

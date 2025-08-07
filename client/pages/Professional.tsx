@@ -1,34 +1,94 @@
-import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import {
-  Star, MapPin, IndianRupee, Calendar, Globe, MessageCircle,
-  Clock, Award, Languages, Shield, ArrowLeft, Heart,
-  Share2, Mail, Phone
-} from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Separator } from '@/components/ui/separator';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { mockProfessionals, fieldsOfExpertise } from '@shared/mockData';
+  Star,
+  MapPin,
+  IndianRupee,
+  Calendar,
+  Globe,
+  MessageCircle,
+  Clock,
+  Award,
+  Languages,
+  Shield,
+  ArrowLeft,
+  Heart,
+  Share2,
+  Mail,
+  Phone,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Separator } from "@/components/ui/separator";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { mockProfessionals, fieldsOfExpertise } from "@shared/mockData";
 
 export default function Professional() {
   const { id } = useParams();
   const [isBookmarkFavorite, setIsBookmarkFavorite] = useState(false);
-  const [selectedDate, setSelectedDate] = useState('');
-  const [bookingMessage, setBookingMessage] = useState('');
+  const [selectedDate, setSelectedDate] = useState("");
+  const [bookingMessage, setBookingMessage] = useState("");
 
-  const professional = mockProfessionals.find(p => p.id === id);
+  // Try to find in database first, then fall back to mock data
+  const dbExperts = getAllExperts();
+  const dbExpert = dbExperts.find((e) => e.id === id);
+
+  let professional;
+  if (dbExpert) {
+    // Convert database expert to Professional format
+    professional = {
+      id: dbExpert.id,
+      name: dbExpert.name,
+      photo:
+        dbExpert.avatar ||
+        "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIyNCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwLCA2MCkiPjxzdmcgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggZD0iTTIwIDIxdi0yYTQgNCAwIDAgMC00LTRIOGE0IDQgMCAwIDAtNCA0djIiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjciIHI9IjQiLz48L3N2Zz48L2c+PC9zdmc+",
+      bio: dbExpert.bio,
+      topics: dbExpert.topics,
+      fees_min: dbExpert.fees_min,
+      fees_max: dbExpert.fees_max,
+      availability_start: "2024-01-01",
+      availability_end: "2024-12-31",
+      location: dbExpert.location,
+      field_of_expertise: dbExpert.field_of_expertise,
+      social_links: dbExpert.socialLinks || [],
+      profile_status: "approved" as const,
+      languages: dbExpert.languages || ["English"],
+      experience_years: dbExpert.experience_years,
+      currently_available: dbExpert.availability === "available",
+      next_available_date:
+        dbExpert.availability === "available" ? undefined : "2024-03-01",
+      available_until:
+        dbExpert.availability === "available" ? "2024-12-31" : undefined,
+    };
+  } else {
+    professional = mockProfessionals.find((p) => p.id === id);
+  }
 
   if (!professional) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Professional not found</h1>
+          <h1 className="text-2xl font-bold text-gray-900 mb-4">
+            Professional not found
+          </h1>
           <Link to="/directory">
             <Button>Back to Directory</Button>
           </Link>
@@ -37,7 +97,9 @@ export default function Professional() {
     );
   }
 
-  const fieldInfo = fieldsOfExpertise.find(f => f.id === professional.field_of_expertise);
+  const fieldInfo = fieldsOfExpertise.find(
+    (f) => f.id === professional.field_of_expertise,
+  );
 
   const BookingForm = () => (
     <div className="space-y-4">
@@ -58,7 +120,12 @@ export default function Professional() {
         </div>
         <div>
           <Label htmlFor="date">Preferred Date</Label>
-          <Input id="date" type="date" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)} />
+          <Input
+            id="date"
+            type="date"
+            value={selectedDate}
+            onChange={(e) => setSelectedDate(e.target.value)}
+          />
         </div>
       </div>
       <div>
@@ -67,7 +134,10 @@ export default function Professional() {
       </div>
       <div>
         <Label htmlFor="event-type">Event Type</Label>
-        <Input id="event-type" placeholder="e.g., Workshop, Keynote, Consultation" />
+        <Input
+          id="event-type"
+          placeholder="e.g., Workshop, Keynote, Consultation"
+        />
       </div>
       <div>
         <Label htmlFor="audience">Expected Audience Size</Label>
@@ -75,12 +145,15 @@ export default function Professional() {
       </div>
       <div>
         <Label htmlFor="budget">Budget Range</Label>
-        <Input id="budget" placeholder={`₹${professional.fees_min.toLocaleString('en-IN')} - ₹${professional.fees_max.toLocaleString('en-IN')}`} />
+        <Input
+          id="budget"
+          placeholder={`₹${professional.fees_min.toLocaleString("en-IN")} - ₹${professional.fees_max.toLocaleString("en-IN")}`}
+        />
       </div>
       <div>
         <Label htmlFor="message">Message</Label>
-        <Textarea 
-          id="message" 
+        <Textarea
+          id="message"
           placeholder="Tell us about your event and requirements..."
           value={bookingMessage}
           onChange={(e) => setBookingMessage(e.target.value)}
@@ -96,20 +169,30 @@ export default function Professional() {
       <header className="border-b border-gray-800 bg-black/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center">
-            <span className="stagecraft-brand text-xl">
-              STAGECRAFT
-            </span>
+            <span className="stagecraft-brand text-xl">STAGECRAFT</span>
           </Link>
           <nav className="flex items-center space-x-4 md:space-x-8">
             <div className="hidden md:flex items-center space-x-8">
-              <Link to="/directory" className="text-gray-300 hover:text-white transition-colors">
+              <Link
+                to="/directory"
+                className="text-gray-300 hover:text-white transition-colors"
+              >
                 Find Experts
               </Link>
-              <Link to="/submit" className="text-gray-300 hover:text-white transition-colors">
+              <Link
+                to="/submit"
+                className="text-gray-300 hover:text-white transition-colors"
+              >
                 Join as Expert
               </Link>
             </div>
-            <Button variant="outline" size="sm" className="border-gray-600 text-white hover:bg-gray-800">Sign In</Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="border-gray-600 text-white hover:bg-gray-800"
+            >
+              Sign In
+            </Button>
           </nav>
         </div>
       </header>
@@ -117,7 +200,10 @@ export default function Professional() {
       <div className="container mx-auto px-4 py-8">
         {/* Breadcrumb */}
         <div className="flex items-center space-x-2 text-sm text-gray-600 mb-6">
-          <Link to="/directory" className="hover:text-blue-600 flex items-center">
+          <Link
+            to="/directory"
+            className="hover:text-blue-600 flex items-center"
+          >
             <ArrowLeft className="w-4 h-4 mr-1" />
             Back to Directory
           </Link>
@@ -134,32 +220,45 @@ export default function Professional() {
                 <div className="flex flex-col md:flex-row gap-6">
                   <div className="flex-shrink-0">
                     <Avatar className="w-32 h-32">
-                      <AvatarImage src={professional.photo} alt={professional.name} />
+                      <AvatarImage
+                        src={professional.photo}
+                        alt={professional.name}
+                      />
                       <AvatarFallback className="text-2xl">
-                        {professional.name.split(' ').map(n => n[0]).join('')}
+                        {professional.name
+                          .split(" ")
+                          .map((n) => n[0])
+                          .join("")}
                       </AvatarFallback>
                     </Avatar>
                   </div>
                   <div className="flex-1">
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
                       <div>
-                        <h1 className="text-3xl font-bold text-gray-900 mb-2">{professional.name}</h1>
+                        <h1 className="text-3xl font-bold text-gray-900 mb-2">
+                          {professional.name}
+                        </h1>
                         <div className="flex items-center gap-4 mb-4">
                           {fieldInfo && (
-                            <Badge className={`${fieldInfo.color} text-white hover:${fieldInfo.color}`}>
+                            <Badge
+                              className={`${fieldInfo.color} text-white hover:${fieldInfo.color}`}
+                            >
                               {fieldInfo.icon} {fieldInfo.name}
                             </Badge>
                           )}
-
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
                         <Button
                           variant="outline"
                           size="sm"
-                          onClick={() => setIsBookmarkFavorite(!isBookmarkFavorite)}
+                          onClick={() =>
+                            setIsBookmarkFavorite(!isBookmarkFavorite)
+                          }
                         >
-                          <Heart className={`w-4 h-4 ${isBookmarkFavorite ? 'fill-red-500 text-red-500' : ''}`} />
+                          <Heart
+                            className={`w-4 h-4 ${isBookmarkFavorite ? "fill-red-500 text-red-500" : ""}`}
+                          />
                         </Button>
                         <Button variant="outline" size="sm">
                           <Share2 className="w-4 h-4" />
@@ -178,7 +277,7 @@ export default function Professional() {
                       </div>
                       <div className="flex items-center text-gray-600">
                         <Languages className="w-4 h-4 mr-2" />
-                        {professional.languages?.join(', ')}
+                        {professional.languages?.join(", ")}
                       </div>
                     </div>
                   </div>
@@ -192,7 +291,9 @@ export default function Professional() {
                 <CardTitle>About</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-700 leading-relaxed">{professional.bio}</p>
+                <p className="text-gray-700 leading-relaxed">
+                  {professional.bio}
+                </p>
               </CardContent>
             </Card>
 
@@ -204,7 +305,11 @@ export default function Professional() {
               <CardContent>
                 <div className="flex flex-wrap gap-2">
                   {professional.topics.map((topic) => (
-                    <Badge key={topic} variant="secondary" className="text-sm py-1 px-3">
+                    <Badge
+                      key={topic}
+                      variant="secondary"
+                      className="text-sm py-1 px-3"
+                    >
                       {topic}
                     </Badge>
                   ))}
@@ -221,8 +326,17 @@ export default function Professional() {
                 <CardContent>
                   <div className="flex flex-wrap gap-3">
                     {professional.social_links.map((link) => (
-                      <Button key={link.platform} variant="outline" size="sm" asChild>
-                        <a href={link.url} target="_blank" rel="noopener noreferrer">
+                      <Button
+                        key={link.platform}
+                        variant="outline"
+                        size="sm"
+                        asChild
+                      >
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
                           <Globe className="w-4 h-4 mr-2" />
                           {link.platform}
                         </a>
@@ -248,13 +362,20 @@ export default function Professional() {
                     <div className="flex items-center mb-2">
                       <div className="flex items-center">
                         {[...Array(5)].map((_, i) => (
-                          <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                          <Star
+                            key={i}
+                            className="w-4 h-4 fill-yellow-400 text-yellow-400"
+                          />
                         ))}
                       </div>
-                      <span className="ml-2 text-sm text-gray-600">Harvard Business School</span>
+                      <span className="ml-2 text-sm text-gray-600">
+                        Harvard Business School
+                      </span>
                     </div>
                     <p className="text-gray-700 italic">
-                      "Exceptional presentation on {professional.topics[0]}. Engaging, knowledgeable, and perfectly tailored to our audience."
+                      "Exceptional presentation on {professional.topics[0]}.
+                      Engaging, knowledgeable, and perfectly tailored to our
+                      audience."
                     </p>
                   </div>
                   <Separator />
@@ -262,13 +383,19 @@ export default function Professional() {
                     <div className="flex items-center mb-2">
                       <div className="flex items-center">
                         {[...Array(5)].map((_, i) => (
-                          <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                          <Star
+                            key={i}
+                            className="w-4 h-4 fill-yellow-400 text-yellow-400"
+                          />
                         ))}
                       </div>
-                      <span className="ml-2 text-sm text-gray-600">TechCorp Summit</span>
+                      <span className="ml-2 text-sm text-gray-600">
+                        TechCorp Summit
+                      </span>
                     </div>
                     <p className="text-gray-700 italic">
-                      "Outstanding workshop delivery. Clear, practical insights that our team immediately implemented."
+                      "Outstanding workshop delivery. Clear, practical insights
+                      that our team immediately implemented."
                     </p>
                   </div>
                 </div>
@@ -286,7 +413,8 @@ export default function Professional() {
                   Book This Expert
                 </CardTitle>
                 <CardDescription>
-                  Available {professional.availability_start} - {professional.availability_end}
+                  Available {professional.availability_start} -{" "}
+                  {professional.availability_end}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -296,26 +424,66 @@ export default function Professional() {
                     <span className="text-sm text-gray-600">Fee Range</span>
                   </div>
                   <span className="font-semibold">
-                    ₹{professional.fees_min.toLocaleString('en-IN')} - ₹{professional.fees_max.toLocaleString('en-IN')}
+                    ₹{professional.fees_min.toLocaleString("en-IN")} - ₹
+                    {professional.fees_max.toLocaleString("en-IN")}
                   </span>
                 </div>
 
                 {/* Availability Status */}
-                <div className={`p-4 rounded-lg border-2 ${professional.currently_available ? 'bg-green-50 border-green-200' : 'bg-orange-50 border-orange-200'}`}>
+                <div
+                  className={`p-4 rounded-lg border-2 ${professional.currently_available ? "bg-green-50 border-green-200" : "bg-orange-50 border-orange-200"}`}
+                >
                   <div className="flex items-center mb-2">
-                    <div className={`w-3 h-3 rounded-full mr-2 ${professional.currently_available ? 'bg-green-500' : 'bg-orange-500'}`}></div>
-                    <span className={`font-medium ${professional.currently_available ? 'text-green-800' : 'text-orange-800'}`}>
-                      {professional.currently_available ? 'Currently Available' : 'Currently Busy'}
+                    <div
+                      className={`w-3 h-3 rounded-full mr-2 ${professional.currently_available ? "bg-green-500" : "bg-orange-500"}`}
+                    ></div>
+                    <span
+                      className={`font-medium ${professional.currently_available ? "text-green-800" : "text-orange-800"}`}
+                    >
+                      {professional.currently_available
+                        ? "Currently Available"
+                        : "Currently Busy"}
                     </span>
                   </div>
                   <div className="text-sm text-gray-600 space-y-1">
                     {professional.currently_available ? (
-                      <p>Available until {professional.available_until ? new Date(professional.available_until).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : 'TBD'}</p>
+                      <p>
+                        Available until{" "}
+                        {professional.available_until
+                          ? new Date(
+                              professional.available_until,
+                            ).toLocaleDateString("en-IN", {
+                              day: "numeric",
+                              month: "long",
+                              year: "numeric",
+                            })
+                          : "TBD"}
+                      </p>
                     ) : (
                       <>
-                        <p>Next available: {professional.next_available_date ? new Date(professional.next_available_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : 'TBD'}</p>
+                        <p>
+                          Next available:{" "}
+                          {professional.next_available_date
+                            ? new Date(
+                                professional.next_available_date,
+                              ).toLocaleDateString("en-IN", {
+                                day: "numeric",
+                                month: "long",
+                                year: "numeric",
+                              })
+                            : "TBD"}
+                        </p>
                         {professional.available_until && (
-                          <p>Available until: {new Date(professional.available_until).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                          <p>
+                            Available until:{" "}
+                            {new Date(
+                              professional.available_until,
+                            ).toLocaleDateString("en-IN", {
+                              day: "numeric",
+                              month: "long",
+                              year: "numeric",
+                            })}
+                          </p>
                         )}
                       </>
                     )}
@@ -334,14 +502,19 @@ export default function Professional() {
                       <DialogHeader>
                         <DialogTitle>Book {professional.name}</DialogTitle>
                         <DialogDescription>
-                          Fill out the form below and we'll connect you with {professional.name} to discuss your event.
+                          Fill out the form below and we'll connect you with{" "}
+                          {professional.name} to discuss your event.
                         </DialogDescription>
                       </DialogHeader>
                       <BookingForm />
                       <div className="flex gap-2 mt-6">
                         <Button
                           className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
-                          onClick={() => alert('Booking system coming soon! Your request has been noted. The expert will be contacted via email.')}
+                          onClick={() =>
+                            alert(
+                              "Booking system coming soon! Your request has been noted. The expert will be contacted via email.",
+                            )
+                          }
                         >
                           Send Booking Request
                         </Button>
@@ -352,17 +525,44 @@ export default function Professional() {
                   <Button
                     variant="outline"
                     className="w-full"
-                    onClick={() => alert('Messaging feature coming soon! For now, please use the booking form to contact the expert.')}
+                    onClick={() => {
+                      // Create a custom event to initiate chat
+                      const chatEvent = new CustomEvent("initiate-chat", {
+                        detail: {
+                          participantId: professional.id,
+                          participantName: professional.name,
+                          participantType: "expert",
+                          participantAvatar: professional.photo,
+                        },
+                      });
+                      window.dispatchEvent(chatEvent);
+
+                      // Show brief visual feedback
+                      const button = event?.currentTarget as HTMLButtonElement;
+                      if (button) {
+                        const originalText = button.textContent;
+                        button.textContent = "✓ Chat Started";
+                        button.classList.add("bg-green-600");
+                        setTimeout(() => {
+                          button.textContent = originalText;
+                          button.classList.remove("bg-green-600");
+                        }, 2000);
+                      }
+                    }}
                   >
                     <MessageCircle className="w-4 h-4 mr-2" />
-                    Message First
+                    Start Chat
                   </Button>
 
                   <div className="grid grid-cols-1 gap-2">
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => alert('Email functionality coming soon! Please use the booking form to contact the expert.')}
+                      onClick={() =>
+                        alert(
+                          "Email functionality coming soon! Please use the booking form to contact the expert.",
+                        )
+                      }
                     >
                       <Mail className="w-4 h-4 mr-1" />
                       Email
@@ -372,7 +572,7 @@ export default function Professional() {
 
                 <Separator />
 
-                <div className="text-center text-sm text-gray-600">
+                <div className="text-center text-sm text-gray-400">
                   <div className="flex items-center justify-center mb-2">
                     <Award className="w-4 h-4 mr-1" />
                     Verified Professional
@@ -389,14 +589,16 @@ export default function Professional() {
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Experience</span>
-                  <span className="font-medium">{professional.experience_years} years</span>
+                  <span className="text-gray-300">Experience</span>
+                  <span className="font-medium text-white">
+                    {professional.experience_years} years
+                  </span>
                 </div>
-
-
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Languages</span>
-                  <span className="font-medium">{professional.languages?.length}</span>
+                  <span className="text-gray-300">Languages</span>
+                  <span className="font-medium text-white">
+                    {professional.languages?.length}
+                  </span>
                 </div>
               </CardContent>
             </Card>
@@ -409,19 +611,36 @@ export default function Professional() {
               <CardContent>
                 <div className="space-y-3">
                   {mockProfessionals
-                    .filter(p => p.id !== professional.id && p.field_of_expertise === professional.field_of_expertise)
+                    .filter(
+                      (p) =>
+                        p.id !== professional.id &&
+                        p.field_of_expertise ===
+                          professional.field_of_expertise,
+                    )
                     .slice(0, 2)
                     .map((expert) => (
-                      <Link key={expert.id} to={`/professional/${expert.id}`} className="block">
-                        <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                      <Link
+                        key={expert.id}
+                        to={`/professional/${expert.id}`}
+                        className="block"
+                      >
+                        <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-800 transition-colors">
                           <Avatar className="w-12 h-12">
                             <AvatarImage src={expert.photo} alt={expert.name} />
-                            <AvatarFallback>{expert.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                            <AvatarFallback>
+                              {expert.name
+                                .split(" ")
+                                .map((n) => n[0])
+                                .join("")}
+                            </AvatarFallback>
                           </Avatar>
                           <div className="flex-1 min-w-0">
-                            <p className="font-medium text-sm text-gray-900 truncate">{expert.name}</p>
-                            <p className="text-xs text-gray-600 truncate">{expert.topics[0]}</p>
-
+                            <p className="font-medium text-sm text-white truncate">
+                              {expert.name}
+                            </p>
+                            <p className="text-xs text-gray-400 truncate">
+                              {expert.topics[0]}
+                            </p>
                           </div>
                         </div>
                       </Link>
