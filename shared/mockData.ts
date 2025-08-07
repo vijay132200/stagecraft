@@ -77,8 +77,6 @@ export const mockProfessionals: Professional[] = [
       { platform: 'Twitter', url: 'https://twitter.com/sarahchen_ai' }
     ],
     profile_status: 'approved',
-    rating: 4.9,
-    reviews_count: 127,
     languages: ['English', 'Mandarin'],
     experience_years: 15,
     currently_available: true,
