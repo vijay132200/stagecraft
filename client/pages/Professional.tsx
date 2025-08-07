@@ -532,6 +532,18 @@ export default function Professional() {
                         }
                       });
                       window.dispatchEvent(chatEvent);
+
+                      // Show brief visual feedback
+                      const button = event?.currentTarget as HTMLButtonElement;
+                      if (button) {
+                        const originalText = button.textContent;
+                        button.textContent = '✓ Chat Started';
+                        button.classList.add('bg-green-600');
+                        setTimeout(() => {
+                          button.textContent = originalText;
+                          button.classList.remove('bg-green-600');
+                        }, 2000);
+                      }
                     }}
                   >
                     <MessageCircle className="w-4 h-4 mr-2" />
