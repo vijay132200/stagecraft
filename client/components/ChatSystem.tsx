@@ -49,7 +49,27 @@ export default function ChatSystem({
   const [isMinimized, setIsMinimized] = useState(false);
   const [activeChat, setActiveChat] = useState<string | null>(null);
   const [newMessage, setNewMessage] = useState("");
+  const [isTyping, setIsTyping] = useState(false);
+  const [isConnected, setIsConnected] = useState(true);
+  const [typingUsers, setTypingUsers] = useState<{ [chatId: string]: string[] }>({});
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Simulate connection status
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIsConnected(Math.random() > 0.1); // 90% uptime simulation
+    }, 30000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Simulate typing indicators
+  useEffect(() => {
+    if (newMessage.length > 0) {
+      setIsTyping(true);
+      const timeout = setTimeout(() => setIsTyping(false), 1000);
+      return () => clearTimeout(timeout);
+    }
+  }, [newMessage]);
 
   const [chats, setChats] = useState<Chat[]>([
     {
