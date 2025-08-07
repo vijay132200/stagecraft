@@ -521,14 +521,21 @@ export default function Professional() {
                   <Button
                     variant="outline"
                     className="w-full"
-                    onClick={() =>
-                      alert(
-                        "Messaging feature coming soon! For now, please use the booking form to contact the expert.",
-                      )
-                    }
+                    onClick={() => {
+                      // Create a custom event to initiate chat
+                      const chatEvent = new CustomEvent('initiate-chat', {
+                        detail: {
+                          participantId: professional.id,
+                          participantName: professional.name,
+                          participantType: 'expert',
+                          participantAvatar: professional.photo
+                        }
+                      });
+                      window.dispatchEvent(chatEvent);
+                    }}
                   >
                     <MessageCircle className="w-4 h-4 mr-2" />
-                    Message First
+                    Start Chat
                   </Button>
 
                   <div className="grid grid-cols-1 gap-2">
