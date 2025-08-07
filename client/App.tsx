@@ -55,6 +55,8 @@ const App = () => (
           <Route path="/download-manual" element={<DownloadManual />} />
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/expert-profile" element={<ExpertProfile />} />
+          <Route path="/client-profile" element={<ClientProfile />} />
           <Route path="/help" element={<HelpPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
