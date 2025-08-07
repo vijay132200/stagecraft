@@ -17,6 +17,8 @@ import Admin from "./pages/Admin";
 import DownloadManual from "./pages/DownloadManual";
 import HowItWorks from "./pages/HowItWorks";
 import Contact from "./pages/Contact";
+import ExpertProfile from "./pages/ExpertProfile";
+import ClientProfile from "./pages/ClientProfile";
 import {
   HelpPage,
   PrivacyPage
