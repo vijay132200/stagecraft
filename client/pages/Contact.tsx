@@ -77,36 +77,36 @@ export default function Contact() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                <div className="flex items-center space-x-4 p-4 bg-blue-50 rounded-lg">
+                <div className="flex items-center space-x-4 p-4 bg-blue-900/30 rounded-lg border border-blue-800">
                   <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
                     <Mail className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900">Email</h3>
-                    <p className="text-gray-600">grishab995@gmail.com</p>
-                    <p className="text-sm text-gray-500">We'll respond within 24 hours</p>
+                    <h3 className="font-semibold text-white">Email</h3>
+                    <p className="text-gray-300">grishab995@gmail.com</p>
+                    <p className="text-sm text-gray-400">We'll respond within 24 hours</p>
                   </div>
                 </div>
 
-                <div className="flex items-center space-x-4 p-4 bg-green-50 rounded-lg">
+                <div className="flex items-center space-x-4 p-4 bg-green-900/30 rounded-lg border border-green-800">
                   <div className="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center">
                     <Phone className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900">Phone</h3>
-                    <p className="text-gray-600">+91 7222958843</p>
-                    <p className="text-sm text-gray-500">Mon-Fri, 9:00 AM - 6:00 PM IST</p>
+                    <h3 className="font-semibold text-white">Phone</h3>
+                    <p className="text-gray-300">+91 7222958843</p>
+                    <p className="text-sm text-gray-400">Mon-Fri, 9:00 AM - 6:00 PM IST</p>
                   </div>
                 </div>
 
-                <div className="flex items-center space-x-4 p-4 bg-purple-50 rounded-lg">
+                <div className="flex items-center space-x-4 p-4 bg-purple-900/30 rounded-lg border border-purple-800">
                   <div className="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center">
                     <MapPin className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900">Address</h3>
-                    <p className="text-gray-600">StageCraft Headquarters</p>
-                    <p className="text-sm text-gray-500">India</p>
+                    <h3 className="font-semibold text-white">Address</h3>
+                    <p className="text-gray-300">StageCraft Headquarters</p>
+                    <p className="text-sm text-gray-400">India</p>
                   </div>
                 </div>
               </CardContent>
