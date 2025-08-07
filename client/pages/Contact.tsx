@@ -302,7 +302,6 @@ export default function Contact() {
               <ul className="space-y-2 text-gray-400">
                 <li><Link to="/directory" className="hover:text-white transition-colors">Find Experts</Link></li>
                 <li><Link to="/how-it-works" className="hover:text-white transition-colors">How it Works</Link></li>
-                <li><Link to="/pricing" className="hover:text-white transition-colors">Pricing</Link></li>
               </ul>
             </div>
             <div>
