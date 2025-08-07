@@ -52,7 +52,9 @@ export default function ChatSystem({
   const [newMessage, setNewMessage] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [isConnected, setIsConnected] = useState(true);
-  const [typingUsers, setTypingUsers] = useState<{ [chatId: string]: string[] }>({});
+  const [typingUsers, setTypingUsers] = useState<{
+    [chatId: string]: string[];
+  }>({});
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const [chats, setChats] = useState<Chat[]>([
@@ -104,7 +106,8 @@ export default function ChatSystem({
         id: "2",
         senderId: currentUserId,
         senderName: "You",
-        content: "Yes, we are very interested. Could you share more details about the agenda?",
+        content:
+          "Yes, we are very interested. Could you share more details about the agenda?",
         timestamp: new Date("2024-02-15T10:15:00"),
         type: "text",
       },
@@ -112,7 +115,8 @@ export default function ChatSystem({
         id: "3",
         senderId: "expert-1",
         senderName: "Dr. Sarah Chen",
-        content: "Of course! I will send you a detailed agenda. Thank you for your interest in my workshop!",
+        content:
+          "Of course! I will send you a detailed agenda. Thank you for your interest in my workshop!",
         timestamp: new Date("2024-02-15T10:30:00"),
         type: "text",
       },
@@ -165,10 +169,17 @@ export default function ChatSystem({
   // Listen for chat initiation events
   useEffect(() => {
     const handleChatInitiation = (event: CustomEvent) => {
-      const { participantId, participantName, participantType, participantAvatar } = event.detail;
+      const {
+        participantId,
+        participantName,
+        participantType,
+        participantAvatar,
+      } = event.detail;
 
       // Check if chat already exists
-      const existingChat = chats.find(chat => chat.participantId === participantId);
+      const existingChat = chats.find(
+        (chat) => chat.participantId === participantId,
+      );
 
       if (existingChat) {
         // Open existing chat
@@ -185,7 +196,7 @@ export default function ChatSystem({
           isOnline: Math.random() > 0.3, // 70% chance of being online
         };
 
-        setChats(prev => [newChat, ...prev]);
+        setChats((prev) => [newChat, ...prev]);
         openChat(newChat.id);
 
         // Send initial welcome message
@@ -197,19 +208,26 @@ export default function ChatSystem({
             content: `Hi ${participantName}! I'm interested in learning more about your services.`,
             timestamp: new Date(),
             type: "text",
-            status: "sent"
+            status: "sent",
           };
 
-          setMessages(prev => ({
+          setMessages((prev) => ({
             ...prev,
-            [newChat.id]: [welcomeMsg]
+            [newChat.id]: [welcomeMsg],
           }));
         }, 500);
       }
     };
 
-    window.addEventListener('initiate-chat', handleChatInitiation as EventListener);
-    return () => window.removeEventListener('initiate-chat', handleChatInitiation as EventListener);
+    window.addEventListener(
+      "initiate-chat",
+      handleChatInitiation as EventListener,
+    );
+    return () =>
+      window.removeEventListener(
+        "initiate-chat",
+        handleChatInitiation as EventListener,
+      );
   }, [chats, currentUserId]);
 
   const scrollToBottom = () => {
@@ -230,7 +248,7 @@ export default function ChatSystem({
       content: newMessage.trim(),
       timestamp: new Date(),
       type: "text",
-      status: "sending"
+      status: "sending",
     };
 
     setMessages((prev) => ({
@@ -243,7 +261,7 @@ export default function ChatSystem({
       setMessages((prev) => ({
         ...prev,
         [activeChat]: prev[activeChat].map((msg) =>
-          msg.id === newMsg.id ? { ...msg, status: "sent" } : msg
+          msg.id === newMsg.id ? { ...msg, status: "sent" } : msg,
         ),
       }));
     }, 500);
@@ -252,49 +270,58 @@ export default function ChatSystem({
       setMessages((prev) => ({
         ...prev,
         [activeChat]: prev[activeChat].map((msg) =>
-          msg.id === newMsg.id ? { ...msg, status: "delivered" } : msg
+          msg.id === newMsg.id ? { ...msg, status: "delivered" } : msg,
         ),
       }));
     }, 1000);
 
     // Simulate auto-response from the other party
-    setTimeout(() => {
-      const activeChat_data = chats.find((chat) => chat.id === activeChat);
-      if (activeChat_data) {
-        const autoResponse: Message = {
-          id: (Date.now() + 1).toString(),
-          senderId: activeChat_data.participantId,
-          senderName: activeChat_data.participantName,
-          content: getAutoResponse(newMessage.trim()),
-          timestamp: new Date(),
-          type: "text",
-          status: "delivered"
-        };
+    setTimeout(
+      () => {
+        const activeChat_data = chats.find((chat) => chat.id === activeChat);
+        if (activeChat_data) {
+          const autoResponse: Message = {
+            id: (Date.now() + 1).toString(),
+            senderId: activeChat_data.participantId,
+            senderName: activeChat_data.participantName,
+            content: getAutoResponse(newMessage.trim()),
+            timestamp: new Date(),
+            type: "text",
+            status: "delivered",
+          };
 
-        setMessages((prev) => ({
-          ...prev,
-          [activeChat]: [...(prev[activeChat] || []), autoResponse],
-        }));
+          setMessages((prev) => ({
+            ...prev,
+            [activeChat]: [...(prev[activeChat] || []), autoResponse],
+          }));
 
-        // Update chat with new message
-        setChats((prev) =>
-          prev.map((chat) =>
-            chat.id === activeChat
-              ? { ...chat, lastMessage: autoResponse, unreadCount: chat.unreadCount + 1 }
-              : chat,
-          ),
-        );
+          // Update chat with new message
+          setChats((prev) =>
+            prev.map((chat) =>
+              chat.id === activeChat
+                ? {
+                    ...chat,
+                    lastMessage: autoResponse,
+                    unreadCount: chat.unreadCount + 1,
+                  }
+                : chat,
+            ),
+          );
 
-        // Play notification sound
-        try {
-          const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmsgASkLxvLZiDcIGGS57+OZUAX+i8zx2ogOa8nj1KdZJQS+ksnr6bUAAA==');
-          audio.volume = 0.3;
-          audio.play().catch(() => {}); // Ignore audio play errors
-        } catch (e) {
-          // Ignore audio errors
+          // Play notification sound
+          try {
+            const audio = new Audio(
+              "data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmsgASkLxvLZiDcIGGS57+OZUAX+i8zx2ogOa8nj1KdZJQS+ksnr6bUAAA==",
+            );
+            audio.volume = 0.3;
+            audio.play().catch(() => {}); // Ignore audio play errors
+          } catch (e) {
+            // Ignore audio errors
+          }
         }
-      }
-    }, 2000 + Math.random() * 3000); // Random delay between 2-5 seconds
+      },
+      2000 + Math.random() * 3000,
+    ); // Random delay between 2-5 seconds
 
     // Update last message in chat
     setChats((prev) =>
@@ -315,7 +342,7 @@ export default function ChatSystem({
       "I'm currently in a meeting but will respond soon.",
       "Thanks for the details. I'll review and get back to you.",
       "Perfect! Let's schedule a call to discuss this.",
-      "I understand your requirements. Let me prepare a proposal."
+      "I understand your requirements. Let me prepare a proposal.",
     ];
 
     return responses[Math.floor(Math.random() * responses.length)];
@@ -375,13 +402,21 @@ export default function ChatSystem({
               </span>
               <div className="flex items-center space-x-2">
                 {!isConnected && (
-                  <div className="w-2 h-2 bg-red-400 rounded-full" title="Disconnected"></div>
+                  <div
+                    className="w-2 h-2 bg-red-400 rounded-full"
+                    title="Disconnected"
+                  ></div>
                 )}
                 {activeChat_data?.isOnline && isConnected && (
-                  <div className="w-2 h-2 bg-green-400 rounded-full" title="Online"></div>
+                  <div
+                    className="w-2 h-2 bg-green-400 rounded-full"
+                    title="Online"
+                  ></div>
                 )}
                 {activeChat && typingUsers[activeChat]?.length > 0 && (
-                  <span className="text-xs text-gray-400 animate-pulse">typing...</span>
+                  <span className="text-xs text-gray-400 animate-pulse">
+                    typing...
+                  </span>
                 )}
               </div>
             </div>
@@ -495,22 +530,21 @@ export default function ChatSystem({
                                 minute: "2-digit",
                               })}
                             </p>
-                            {message.senderId === currentUserId && message.status && (
-                              <div className="text-xs opacity-70 flex items-center space-x-1">
-                                {message.status === "sending" && (
-                                  <Clock className="w-3 h-3" />
-                                )}
-                                {message.status === "sent" && (
-                                  <span>✓</span>
-                                )}
-                                {message.status === "delivered" && (
-                                  <span>✓✓</span>
-                                )}
-                                {message.status === "read" && (
-                                  <span className="text-blue-400">✓✓</span>
-                                )}
-                              </div>
-                            )}
+                            {message.senderId === currentUserId &&
+                              message.status && (
+                                <div className="text-xs opacity-70 flex items-center space-x-1">
+                                  {message.status === "sending" && (
+                                    <Clock className="w-3 h-3" />
+                                  )}
+                                  {message.status === "sent" && <span>✓</span>}
+                                  {message.status === "delivered" && (
+                                    <span>✓✓</span>
+                                  )}
+                                  {message.status === "read" && (
+                                    <span className="text-blue-400">✓✓</span>
+                                  )}
+                                </div>
+                              )}
                           </div>
                         </div>
                       </div>
