@@ -174,7 +174,7 @@ export default function Contact() {
                           value={formData.name}
                           onChange={handleInputChange}
                           required
-                          className="mt-1"
+                          className="mt-1 bg-gray-800 border-gray-700 text-white placeholder:text-gray-400"
                         />
                       </div>
                       <div>
