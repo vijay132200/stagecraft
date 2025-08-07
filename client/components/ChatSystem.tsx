@@ -23,6 +23,7 @@ interface Message {
   content: string;
   timestamp: Date;
   type: "text" | "image" | "file";
+  status?: "sending" | "sent" | "delivered" | "read";
 }
 
 interface Chat {
