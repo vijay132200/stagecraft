@@ -19,10 +19,7 @@ import HowItWorks from "./pages/HowItWorks";
 import Contact from "./pages/Contact";
 import {
   HelpPage,
-  PricingPage,
-  PrivacyPage,
-  ExpertResourcesPage,
-  SuccessStoriesPage
+  PrivacyPage
 } from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 
