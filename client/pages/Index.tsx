@@ -1,22 +1,45 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { Search, Star, MapPin, IndianRupee, Calendar, ArrowRight, Users, Shield } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { fieldsOfExpertise, getPopularProfessionals, getNewProfessionals } from '@shared/mockData';
-import { getAllExperts, getAllUsers, getAllBookings } from '@shared/completeDatabase';
-import { AuthHeader } from '@/components/AuthHeader';
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import {
+  Search,
+  Star,
+  MapPin,
+  IndianRupee,
+  Calendar,
+  ArrowRight,
+  Users,
+  Shield,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  fieldsOfExpertise,
+  getPopularProfessionals,
+  getNewProfessionals,
+} from "@shared/mockData";
+import {
+  getAllExperts,
+  getAllUsers,
+  getAllBookings,
+} from "@shared/completeDatabase";
+import { AuthHeader } from "@/components/AuthHeader";
 
 export default function Index() {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [stats, setStats] = useState({
     totalExperts: 0,
     totalUsers: 0,
     totalBookings: 0,
-    fieldsCount: fieldsOfExpertise.length
+    fieldsCount: fieldsOfExpertise.length,
   });
 
   const popularProfessionals = getPopularProfessionals();
@@ -32,7 +55,7 @@ export default function Index() {
       totalExperts: experts.length,
       totalUsers: users.length,
       totalBookings: bookings.length,
-      fieldsCount: fieldsOfExpertise.length
+      fieldsCount: fieldsOfExpertise.length,
     });
   }, []);
 
@@ -58,8 +81,9 @@ export default function Index() {
               Find the Perfect Expert for Your Event
             </h1>
             <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-              Connect with world-class professionals, speakers, and performers. From AI experts to dance instructors, 
-              find the right talent for your lectures, workshops, and cultural events.
+              Connect with world-class professionals, speakers, and performers.
+              From AI experts to dance instructors, find the right talent for
+              your lectures, workshops, and cultural events.
             </p>
           </div>
 
@@ -91,15 +115,21 @@ export default function Index() {
           {/* Quick Stats */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
             <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">{stats.totalExperts}</div>
+              <div className="text-3xl font-bold text-white mb-2">
+                {stats.totalExperts}
+              </div>
               <div className="text-gray-400">Verified Experts</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">{stats.fieldsCount}</div>
+              <div className="text-3xl font-bold text-white mb-2">
+                {stats.fieldsCount}
+              </div>
               <div className="text-gray-400">Fields of Expertise</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">{stats.totalBookings > 0 ? '100%' : '-'}</div>
+              <div className="text-3xl font-bold text-white mb-2">
+                {stats.totalBookings > 0 ? "100%" : "-"}
+              </div>
               <div className="text-gray-400">Satisfaction Rate</div>
             </div>
           </div>
@@ -114,7 +144,8 @@ export default function Index() {
               Explore Fields of Expertise
             </h2>
             <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              Discover experts across diverse domains, from cutting-edge technology to creative arts
+              Discover experts across diverse domains, from cutting-edge
+              technology to creative arts
             </p>
           </div>
 
@@ -149,13 +180,18 @@ export default function Index() {
               Top-Rated Professionals
             </h2>
             <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              Meet some of our highest-rated experts who consistently deliver exceptional experiences
+              Meet some of our highest-rated experts who consistently deliver
+              exceptional experiences
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             {popularProfessionals.map((professional) => (
-              <Link key={professional.id} to={`/professional/${professional.id}`} className="group">
+              <Link
+                key={professional.id}
+                to={`/professional/${professional.id}`}
+                className="group"
+              >
                 <Card className="hover:shadow-xl transition-all duration-300 group-hover:scale-105 overflow-hidden">
                   <CardContent className="p-0">
                     <div className="relative">
@@ -164,7 +200,6 @@ export default function Index() {
                         alt={professional.name}
                         className="w-full h-48 object-cover"
                       />
-
                     </div>
                     <div className="p-4">
                       <h3 className="font-semibold text-lg text-white mb-2 group-hover:text-blue-400 transition-colors">
@@ -179,13 +214,18 @@ export default function Index() {
                           {professional.location}
                         </div>
                         <div className="flex items-center text-sm text-gray-400">
-                          <IndianRupee className="w-4 h-4 mr-2" />
-                          ₹{professional.fees_min.toLocaleString('en-IN')} - ₹{professional.fees_max.toLocaleString('en-IN')}
+                          <IndianRupee className="w-4 h-4 mr-2" />₹
+                          {professional.fees_min.toLocaleString("en-IN")} - ₹
+                          {professional.fees_max.toLocaleString("en-IN")}
                         </div>
                       </div>
                       <div className="flex flex-wrap gap-1 mt-3">
                         {professional.topics.slice(0, 2).map((topic) => (
-                          <Badge key={topic} variant="secondary" className="text-xs">
+                          <Badge
+                            key={topic}
+                            variant="secondary"
+                            className="text-xs"
+                          >
                             {topic}
                           </Badge>
                         ))}
@@ -204,7 +244,11 @@ export default function Index() {
 
           <div className="text-center mt-10">
             <Link to="/directory">
-              <Button size="lg" variant="outline" className="border-2 border-blue-200 hover:bg-blue-50">
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-2 border-blue-200 hover:bg-blue-50"
+              >
                 View All Professionals
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
@@ -227,20 +271,33 @@ export default function Index() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {newProfessionals.map((professional) => (
-              <Link key={professional.id} to={`/professional/${professional.id}`} className="group">
+              <Link
+                key={professional.id}
+                to={`/professional/${professional.id}`}
+                className="group"
+              >
                 <Card className="hover:shadow-lg transition-all duration-300 group-hover:scale-105">
                   <CardContent className="p-6">
                     <div className="flex items-center space-x-4 mb-4">
                       <Avatar className="w-16 h-16">
-                        <AvatarImage src={professional.photo} alt={professional.name} />
-                        <AvatarFallback>{professional.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                        <AvatarImage
+                          src={professional.photo}
+                          alt={professional.name}
+                        />
+                        <AvatarFallback>
+                          {professional.name
+                            .split(" ")
+                            .map((n) => n[0])
+                            .join("")}
+                        </AvatarFallback>
                       </Avatar>
                       <div>
                         <h3 className="font-semibold text-lg text-white group-hover:text-blue-400 transition-colors">
                           {professional.name}
                         </h3>
-                        <p className="text-sm text-gray-400">{professional.location}</p>
-
+                        <p className="text-sm text-gray-400">
+                          {professional.location}
+                        </p>
                       </div>
                     </div>
                     <p className="text-sm text-gray-300 mb-4 line-clamp-3">
@@ -248,7 +305,11 @@ export default function Index() {
                     </p>
                     <div className="flex flex-wrap gap-1">
                       {professional.topics.slice(0, 3).map((topic) => (
-                        <Badge key={topic} variant="secondary" className="text-xs">
+                        <Badge
+                          key={topic}
+                          variant="secondary"
+                          className="text-xs"
+                        >
                           {topic}
                         </Badge>
                       ))}
@@ -268,17 +329,25 @@ export default function Index() {
             Ready to Find Your Perfect Expert?
           </h2>
           <p className="text-xl mb-8 text-gray-300">
-            Connect with verified experts and professionals for your events and projects
+            Connect with verified experts and professionals for your events and
+            projects
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/directory">
-              <Button size="lg" className="bg-white text-black hover:bg-gray-200">
+              <Button
+                size="lg"
+                className="bg-white text-black hover:bg-gray-200"
+              >
                 Browse Experts
                 <Search className="ml-2 w-5 h-5" />
               </Button>
             </Link>
             <Link to="/submit">
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-black">
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-white text-white hover:bg-white hover:text-black"
+              >
                 Become an Expert
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
@@ -296,28 +365,71 @@ export default function Index() {
                 <span className="stagecraft-brand text-xl">STAGECRAFT</span>
               </div>
               <p className="text-gray-400 mb-4">
-                Connecting organizations with world-class professionals for exceptional events and experiences.
+                Connecting organizations with world-class professionals for
+                exceptional events and experiences.
               </p>
             </div>
             <div>
               <h3 className="font-semibold mb-4">For Organizers</h3>
               <ul className="space-y-2 text-gray-400">
-                <li><Link to="/directory" className="hover:text-white transition-colors">Find Experts</Link></li>
-                <li><Link to="/how-it-works" className="hover:text-white transition-colors">How it Works</Link></li>
+                <li>
+                  <Link
+                    to="/directory"
+                    className="hover:text-white transition-colors"
+                  >
+                    Find Experts
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/how-it-works"
+                    className="hover:text-white transition-colors"
+                  >
+                    How it Works
+                  </Link>
+                </li>
               </ul>
             </div>
             <div>
               <h3 className="font-semibold mb-4">For Experts</h3>
               <ul className="space-y-2 text-gray-400">
-                <li><Link to="/submit" className="hover:text-white transition-colors">Join as Expert</Link></li>
+                <li>
+                  <Link
+                    to="/submit"
+                    className="hover:text-white transition-colors"
+                  >
+                    Join as Expert
+                  </Link>
+                </li>
               </ul>
             </div>
             <div>
               <h3 className="font-semibold mb-4">Support</h3>
               <ul className="space-y-2 text-gray-400">
-                <li><Link to="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
-                <li><Link to="/help" className="hover:text-white transition-colors">Help Center</Link></li>
-                <li><Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+                <li>
+                  <Link
+                    to="/contact"
+                    className="hover:text-white transition-colors"
+                  >
+                    Contact Us
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/help"
+                    className="hover:text-white transition-colors"
+                  >
+                    Help Center
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/privacy"
+                    className="hover:text-white transition-colors"
+                  >
+                    Privacy Policy
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>

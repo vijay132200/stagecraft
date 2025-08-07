@@ -20,10 +20,7 @@ import HowItWorks from "./pages/HowItWorks";
 import Contact from "./pages/Contact";
 import ExpertProfile from "./pages/ExpertProfile";
 import ClientProfile from "./pages/ClientProfile";
-import {
-  HelpPage,
-  PrivacyPage
-} from "./pages/PlaceholderPage";
+import { HelpPage, PrivacyPage } from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -48,22 +45,22 @@ const App = () => (
         <BrowserRouter>
           <AnalyticsTracker />
           <ChatSystem currentUserId="user-1" currentUserType="client" />
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/directory" element={<Directory />} />
-          <Route path="/professional/:id" element={<Professional />} />
-          <Route path="/submit" element={<Submit />} />
-          <Route path="/admin" element={<Admin />} />
-          <Route path="/download-manual" element={<DownloadManual />} />
-          <Route path="/how-it-works" element={<HowItWorks />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/expert-profile" element={<ExpertProfile />} />
-          <Route path="/client-profile" element={<ClientProfile />} />
-          <Route path="/help" element={<HelpPage />} />
-          <Route path="/privacy" element={<PrivacyPage />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/directory" element={<Directory />} />
+            <Route path="/professional/:id" element={<Professional />} />
+            <Route path="/submit" element={<Submit />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/download-manual" element={<DownloadManual />} />
+            <Route path="/how-it-works" element={<HowItWorks />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/expert-profile" element={<ExpertProfile />} />
+            <Route path="/client-profile" element={<ClientProfile />} />
+            <Route path="/help" element={<HelpPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
         </BrowserRouter>
       </AuthProvider>
     </TooltipProvider>

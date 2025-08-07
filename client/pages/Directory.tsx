@@ -1,26 +1,54 @@
-import { useState, useEffect, useMemo } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { Search, Filter, MapPin, IndianRupee, Calendar, Shield, SlidersHorizontal, Clock } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Slider } from '@/components/ui/slider';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { mockProfessionals, fieldsOfExpertise, searchProfessionals } from '@shared/mockData';
-import { getAllExperts, searchExperts } from '@shared/completeDatabase';
-import { Professional } from '@shared/types';
+import { useState, useEffect, useMemo } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import {
+  Search,
+  Filter,
+  MapPin,
+  IndianRupee,
+  Calendar,
+  Shield,
+  SlidersHorizontal,
+  Clock,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import {
+  mockProfessionals,
+  fieldsOfExpertise,
+  searchProfessionals,
+} from "@shared/mockData";
+import { getAllExperts, searchExperts } from "@shared/completeDatabase";
+import { Professional } from "@shared/types";
 
 export default function Directory() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
-  const [selectedField, setSelectedField] = useState(searchParams.get('field') || 'all');
-  const [selectedLocation, setSelectedLocation] = useState('all');
+  const [searchQuery, setSearchQuery] = useState(searchParams.get("q") || "");
+  const [selectedField, setSelectedField] = useState(
+    searchParams.get("field") || "all",
+  );
+  const [selectedLocation, setSelectedLocation] = useState("all");
   const [feeRange, setFeeRange] = useState([0, 2000000]);
-  const [sortBy, setSortBy] = useState('experience');
-  const [availabilityFilter, setAvailabilityFilter] = useState('all');
-  const [dateFilter, setDateFilter] = useState('');
+  const [sortBy, setSortBy] = useState("experience");
+  const [availabilityFilter, setAvailabilityFilter] = useState("all");
+  const [dateFilter, setDateFilter] = useState("");
 
   // Filter professionals based on current filters
   const filteredProfessionals = useMemo(() => {
@@ -28,7 +56,7 @@ export default function Directory() {
     const dbExperts = getAllExperts();
 
     // Convert database experts to Professional format for compatibility
-    const dbProfessionals = dbExperts.map(expert => ({
+    const dbProfessionals = dbExperts.map((expert) => ({
       id: expert.id,
       name: expert.name,
       bio: expert.bio,
@@ -37,47 +65,77 @@ export default function Directory() {
       fees_min: expert.fees_min,
       fees_max: expert.fees_max,
       experience_years: expert.experience_years,
-      profile_status: 'approved' as const,
+      profile_status: "approved" as const,
       availability: expert.availability,
       topics: expert.topics,
       languages: expert.languages,
       social_links: expert.socialLinks,
-      profile_picture: expert.avatar || ''
+      profile_picture: expert.avatar || "",
     }));
 
     // Combine with mock data for now
-    const allProfessionals = [...dbProfessionals, ...mockProfessionals.filter(p => p.profile_status === 'approved')];
+    const allProfessionals = [
+      ...dbProfessionals,
+      ...mockProfessionals.filter((p) => p.profile_status === "approved"),
+    ];
 
-    let results = allProfessionals.filter(professional => {
-      const matchesQuery = !searchQuery ||
+    let results = allProfessionals.filter((professional) => {
+      const matchesQuery =
+        !searchQuery ||
         professional.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         professional.bio.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        professional.topics.some(topic => topic.toLowerCase().includes(searchQuery.toLowerCase()));
+        professional.topics.some((topic) =>
+          topic.toLowerCase().includes(searchQuery.toLowerCase()),
+        );
 
-      const matchesField = !selectedField || selectedField === 'all' || professional.field_of_expertise === selectedField;
-      const matchesLocation = !selectedLocation || selectedLocation === 'all' || professional.location.toLowerCase().includes(selectedLocation.toLowerCase());
-      const matchesFees = professional.fees_min >= feeRange[0] && professional.fees_max <= feeRange[1];
+      const matchesField =
+        !selectedField ||
+        selectedField === "all" ||
+        professional.field_of_expertise === selectedField;
+      const matchesLocation =
+        !selectedLocation ||
+        selectedLocation === "all" ||
+        professional.location
+          .toLowerCase()
+          .includes(selectedLocation.toLowerCase());
+      const matchesFees =
+        professional.fees_min >= feeRange[0] &&
+        professional.fees_max <= feeRange[1];
 
-      const matchesAvailability = availabilityFilter === 'all' ||
-        (availabilityFilter === 'available' && professional.currently_available) ||
-        (availabilityFilter === 'unavailable' && !professional.currently_available);
+      const matchesAvailability =
+        availabilityFilter === "all" ||
+        (availabilityFilter === "available" &&
+          professional.currently_available) ||
+        (availabilityFilter === "unavailable" &&
+          !professional.currently_available);
 
-      const matchesDate = !dateFilter ||
-        (professional.currently_available) ||
-        (professional.next_available_date && new Date(professional.next_available_date) >= new Date(dateFilter));
+      const matchesDate =
+        !dateFilter ||
+        professional.currently_available ||
+        (professional.next_available_date &&
+          new Date(professional.next_available_date) >= new Date(dateFilter));
 
-      return matchesQuery && matchesField && matchesLocation && matchesFees && matchesAvailability && matchesDate;
+      return (
+        matchesQuery &&
+        matchesField &&
+        matchesLocation &&
+        matchesFees &&
+        matchesAvailability &&
+        matchesDate
+      );
     });
 
     // Sort results
     switch (sortBy) {
-      case 'experience':
-        return results.sort((a, b) => (b.experience_years || 0) - (a.experience_years || 0));
-      case 'price-low':
+      case "experience":
+        return results.sort(
+          (a, b) => (b.experience_years || 0) - (a.experience_years || 0),
+        );
+      case "price-low":
         return results.sort((a, b) => a.fees_min - b.fees_min);
-      case 'price-high':
+      case "price-high":
         return results.sort((a, b) => b.fees_min - a.fees_min);
-      case 'name':
+      case "name":
         return results.sort((a, b) => a.name.localeCompare(b.name));
       default:
         return results;
@@ -89,37 +147,53 @@ export default function Directory() {
     // Update URL params
     const params = new URLSearchParams(searchParams);
     if (searchQuery) {
-      params.set('q', searchQuery);
+      params.set("q", searchQuery);
     } else {
-      params.delete('q');
+      params.delete("q");
     }
     setSearchParams(params);
   };
 
   const clearFilters = () => {
-    setSearchQuery('');
-    setSelectedField('all');
-    setSelectedLocation('all');
+    setSearchQuery("");
+    setSelectedField("all");
+    setSelectedLocation("all");
     setFeeRange([0, 2000000]);
-    setAvailabilityFilter('all');
-    setDateFilter('');
+    setAvailabilityFilter("all");
+    setDateFilter("");
     setSearchParams(new URLSearchParams());
   };
 
-  const locations = [...new Set(mockProfessionals.map(p => p.location.split(',')[1]?.trim() || p.location))];
+  const locations = [
+    ...new Set(
+      mockProfessionals.map(
+        (p) => p.location.split(",")[1]?.trim() || p.location,
+      ),
+    ),
+  ];
 
   const FilterPanel = ({ isMobile = false }) => (
-    <div className={`space-y-6 ${isMobile ? 'p-0' : 'p-6 bg-gray-800 rounded-lg border border-gray-700'}`}>
+    <div
+      className={`space-y-6 ${isMobile ? "p-0" : "p-6 bg-gray-800 rounded-lg border border-gray-700"}`}
+    >
       <div>
-        <label className="text-sm font-medium text-gray-300 mb-2 block">Field of Expertise</label>
+        <label className="text-sm font-medium text-gray-300 mb-2 block">
+          Field of Expertise
+        </label>
         <Select value={selectedField} onValueChange={setSelectedField}>
           <SelectTrigger className="bg-gray-700 border-gray-600 text-white">
             <SelectValue placeholder="All fields" />
           </SelectTrigger>
           <SelectContent className="bg-gray-700 border-gray-600">
-            <SelectItem value="all" className="text-white hover:bg-gray-600">All fields</SelectItem>
-            {fieldsOfExpertise.map(field => (
-              <SelectItem key={field.id} value={field.id} className="text-white hover:bg-gray-600">
+            <SelectItem value="all" className="text-white hover:bg-gray-600">
+              All fields
+            </SelectItem>
+            {fieldsOfExpertise.map((field) => (
+              <SelectItem
+                key={field.id}
+                value={field.id}
+                className="text-white hover:bg-gray-600"
+              >
                 {field.name}
               </SelectItem>
             ))}
@@ -128,15 +202,23 @@ export default function Directory() {
       </div>
 
       <div>
-        <label className="text-sm font-medium text-gray-300 mb-2 block">Location</label>
+        <label className="text-sm font-medium text-gray-300 mb-2 block">
+          Location
+        </label>
         <Select value={selectedLocation} onValueChange={setSelectedLocation}>
           <SelectTrigger className="bg-gray-700 border-gray-600 text-white">
             <SelectValue placeholder="All locations" />
           </SelectTrigger>
           <SelectContent className="bg-gray-700 border-gray-600">
-            <SelectItem value="all" className="text-white hover:bg-gray-600">All locations</SelectItem>
-            {locations.map(location => (
-              <SelectItem key={location} value={location} className="text-white hover:bg-gray-600">
+            <SelectItem value="all" className="text-white hover:bg-gray-600">
+              All locations
+            </SelectItem>
+            {locations.map((location) => (
+              <SelectItem
+                key={location}
+                value={location}
+                className="text-white hover:bg-gray-600"
+              >
                 {location}
               </SelectItem>
             ))}
@@ -146,7 +228,8 @@ export default function Directory() {
 
       <div>
         <label className="text-sm font-medium text-gray-300 mb-3 block">
-          Fee Range: ₹{feeRange[0].toLocaleString('en-IN')} - ₹{feeRange[1].toLocaleString('en-IN')}
+          Fee Range: ₹{feeRange[0].toLocaleString("en-IN")} - ₹
+          {feeRange[1].toLocaleString("en-IN")}
         </label>
         <Slider
           value={feeRange}
@@ -158,21 +241,40 @@ export default function Directory() {
       </div>
 
       <div>
-        <label className="text-sm font-medium text-gray-300 mb-2 block">Availability</label>
-        <Select value={availabilityFilter} onValueChange={setAvailabilityFilter}>
+        <label className="text-sm font-medium text-gray-300 mb-2 block">
+          Availability
+        </label>
+        <Select
+          value={availabilityFilter}
+          onValueChange={setAvailabilityFilter}
+        >
           <SelectTrigger className="bg-gray-700 border-gray-600 text-white">
             <SelectValue placeholder="All availability" />
           </SelectTrigger>
           <SelectContent className="bg-gray-700 border-gray-600">
-            <SelectItem value="all" className="text-white hover:bg-gray-600">All</SelectItem>
-            <SelectItem value="available" className="text-white hover:bg-gray-600">Available Now</SelectItem>
-            <SelectItem value="unavailable" className="text-white hover:bg-gray-600">Not Available</SelectItem>
+            <SelectItem value="all" className="text-white hover:bg-gray-600">
+              All
+            </SelectItem>
+            <SelectItem
+              value="available"
+              className="text-white hover:bg-gray-600"
+            >
+              Available Now
+            </SelectItem>
+            <SelectItem
+              value="unavailable"
+              className="text-white hover:bg-gray-600"
+            >
+              Not Available
+            </SelectItem>
           </SelectContent>
         </Select>
       </div>
 
       <div>
-        <label className="text-sm font-medium text-gray-300 mb-2 block">Available From Date</label>
+        <label className="text-sm font-medium text-gray-300 mb-2 block">
+          Available From Date
+        </label>
         <Input
           type="date"
           value={dateFilter}
@@ -181,7 +283,11 @@ export default function Directory() {
         />
       </div>
 
-      <Button variant="outline" onClick={clearFilters} className="w-full border-gray-600 text-gray-300 hover:bg-gray-700 hover:text-white">
+      <Button
+        variant="outline"
+        onClick={clearFilters}
+        className="w-full border-gray-600 text-gray-300 hover:bg-gray-700 hover:text-white"
+      >
         Clear Filters
       </Button>
     </div>
@@ -193,23 +299,33 @@ export default function Directory() {
       <header className="border-b border-gray-800 bg-black/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center">
-            <span className="stagecraft-brand text-xl">
-              STAGECRAFT
-            </span>
+            <span className="stagecraft-brand text-xl">STAGECRAFT</span>
           </Link>
           <nav className="flex items-center space-x-4 md:space-x-8">
             <div className="hidden md:flex items-center space-x-8">
               <Link to="/directory" className="text-white font-medium">
                 Find Experts
               </Link>
-              <Link to="/submit" className="text-gray-300 hover:text-white transition-colors">
+              <Link
+                to="/submit"
+                className="text-gray-300 hover:text-white transition-colors"
+              >
                 Join as Expert
               </Link>
-              <Link to="/how-it-works" className="text-gray-300 hover:text-white transition-colors">
+              <Link
+                to="/how-it-works"
+                className="text-gray-300 hover:text-white transition-colors"
+              >
                 How it Works
               </Link>
             </div>
-            <Button variant="outline" size="sm" className="border-gray-600 text-white hover:bg-gray-800">Sign In</Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="border-gray-600 text-white hover:bg-gray-800"
+            >
+              Sign In
+            </Button>
           </nav>
         </div>
       </header>
@@ -260,24 +376,50 @@ export default function Directory() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="bg-gray-700 border-gray-600">
-                    <SelectItem value="experience" className="text-white hover:bg-gray-600">Experience</SelectItem>
-                    <SelectItem value="price-low" className="text-white hover:bg-gray-600">Price: Low to High</SelectItem>
-                    <SelectItem value="price-high" className="text-white hover:bg-gray-600">Price: High to Low</SelectItem>
-                    <SelectItem value="name" className="text-white hover:bg-gray-600">Name</SelectItem>
+                    <SelectItem
+                      value="experience"
+                      className="text-white hover:bg-gray-600"
+                    >
+                      Experience
+                    </SelectItem>
+                    <SelectItem
+                      value="price-low"
+                      className="text-white hover:bg-gray-600"
+                    >
+                      Price: Low to High
+                    </SelectItem>
+                    <SelectItem
+                      value="price-high"
+                      className="text-white hover:bg-gray-600"
+                    >
+                      Price: High to Low
+                    </SelectItem>
+                    <SelectItem
+                      value="name"
+                      className="text-white hover:bg-gray-600"
+                    >
+                      Name
+                    </SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               {/* Mobile Filter Button */}
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="outline" size="sm" className="md:hidden border-gray-600 text-gray-300 hover:bg-gray-700">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="md:hidden border-gray-600 text-gray-300 hover:bg-gray-700"
+                  >
                     <SlidersHorizontal className="w-4 h-4 mr-2" />
                     Filters
                   </Button>
                 </SheetTrigger>
                 <SheetContent className="bg-gray-900 border-gray-700">
                   <SheetHeader>
-                    <SheetTitle className="text-white">Filter Experts</SheetTitle>
+                    <SheetTitle className="text-white">
+                      Filter Experts
+                    </SheetTitle>
                     <SheetDescription className="text-gray-300">
                       Refine your search to find the perfect expert
                     </SheetDescription>
@@ -310,8 +452,12 @@ export default function Directory() {
                 <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
                   <Search className="w-8 h-8 text-gray-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-gray-300 mb-2">No experts found</h3>
-                <p className="text-gray-400 mb-4">Try adjusting your filters or search terms</p>
+                <h3 className="text-lg font-semibold text-gray-300 mb-2">
+                  No experts found
+                </h3>
+                <p className="text-gray-400 mb-4">
+                  Try adjusting your filters or search terms
+                </p>
                 <Button onClick={clearFilters} variant="outline">
                   Clear all filters
                 </Button>
@@ -319,7 +465,11 @@ export default function Directory() {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {filteredProfessionals.map((professional) => (
-                  <Link key={professional.id} to={`/professional/${professional.id}`} className="group">
+                  <Link
+                    key={professional.id}
+                    to={`/professional/${professional.id}`}
+                    className="group"
+                  >
                     <Card className="hover:shadow-xl transition-all duration-300 group-hover:scale-[1.02] overflow-hidden h-full">
                       <CardContent className="p-0">
                         <div className="relative">
@@ -331,8 +481,18 @@ export default function Directory() {
 
                           <div className="absolute top-3 left-3">
                             <Badge className="bg-blue-600 hover:bg-blue-600">
-                              {fieldsOfExpertise.find(f => f.id === professional.field_of_expertise)?.icon} 
-                              {fieldsOfExpertise.find(f => f.id === professional.field_of_expertise)?.name}
+                              {
+                                fieldsOfExpertise.find(
+                                  (f) =>
+                                    f.id === professional.field_of_expertise,
+                                )?.icon
+                              }
+                              {
+                                fieldsOfExpertise.find(
+                                  (f) =>
+                                    f.id === professional.field_of_expertise,
+                                )?.name
+                              }
                             </Badge>
                           </div>
                         </div>
@@ -343,7 +503,7 @@ export default function Directory() {
                           <p className="text-sm text-gray-300 mb-4 line-clamp-3">
                             {professional.bio}
                           </p>
-                          
+
                           <div className="space-y-2 mb-4">
                             <div className="flex items-center text-sm text-gray-400">
                               <MapPin className="w-4 h-4 mr-2 flex-shrink-0" />
@@ -351,7 +511,8 @@ export default function Directory() {
                             </div>
                             <div className="flex items-center text-sm text-gray-400">
                               <IndianRupee className="w-4 h-4 mr-2 flex-shrink-0" />
-                              ₹{professional.fees_min.toLocaleString('en-IN')} - ₹{professional.fees_max.toLocaleString('en-IN')}
+                              ₹{professional.fees_min.toLocaleString("en-IN")} -
+                              ₹{professional.fees_max.toLocaleString("en-IN")}
                             </div>
                             {professional.experience_years && (
                               <div className="flex items-center text-sm text-gray-400">
@@ -360,16 +521,26 @@ export default function Directory() {
                               </div>
                             )}
                             <div className="flex items-center text-sm">
-                              <div className={`w-2 h-2 rounded-full mr-2 ${professional.currently_available ? 'bg-green-500' : 'bg-orange-500'}`}></div>
-                              <span className={`font-medium ${professional.currently_available ? 'text-green-700' : 'text-orange-700'}`}>
-                                {professional.currently_available ? 'Available Now' : `Next: ${professional.next_available_date ? new Date(professional.next_available_date).toLocaleDateString('en-IN') : 'TBD'}`}
+                              <div
+                                className={`w-2 h-2 rounded-full mr-2 ${professional.currently_available ? "bg-green-500" : "bg-orange-500"}`}
+                              ></div>
+                              <span
+                                className={`font-medium ${professional.currently_available ? "text-green-700" : "text-orange-700"}`}
+                              >
+                                {professional.currently_available
+                                  ? "Available Now"
+                                  : `Next: ${professional.next_available_date ? new Date(professional.next_available_date).toLocaleDateString("en-IN") : "TBD"}`}
                               </span>
                             </div>
                           </div>
 
                           <div className="flex flex-wrap gap-1 mb-4">
                             {professional.topics.slice(0, 3).map((topic) => (
-                              <Badge key={topic} variant="secondary" className="text-xs">
+                              <Badge
+                                key={topic}
+                                variant="secondary"
+                                className="text-xs"
+                              >
                                 {topic}
                               </Badge>
                             ))}
@@ -381,13 +552,18 @@ export default function Directory() {
                           </div>
 
                           <div className="flex items-center justify-between">
-
                             <div className="flex gap-1">
-                              {professional.languages?.slice(0, 2).map((lang) => (
-                                <Badge key={lang} variant="outline" className="text-xs">
-                                  {lang}
-                                </Badge>
-                              ))}
+                              {professional.languages
+                                ?.slice(0, 2)
+                                .map((lang) => (
+                                  <Badge
+                                    key={lang}
+                                    variant="outline"
+                                    className="text-xs"
+                                  >
+                                    {lang}
+                                  </Badge>
+                                ))}
                             </div>
                           </div>
                         </div>
@@ -399,13 +575,14 @@ export default function Directory() {
             )}
 
             {/* Load More Button (placeholder) */}
-            {filteredProfessionals.length > 0 && filteredProfessionals.length >= 12 && (
-              <div className="text-center mt-12">
-                <Button variant="outline" size="lg">
-                  Load More Experts
-                </Button>
-              </div>
-            )}
+            {filteredProfessionals.length > 0 &&
+              filteredProfessionals.length >= 12 && (
+                <div className="text-center mt-12">
+                  <Button variant="outline" size="lg">
+                    Load More Experts
+                  </Button>
+                </div>
+              )}
           </div>
         </div>
       </div>

@@ -20,7 +20,7 @@ export interface Professional {
   location: string;
   field_of_expertise: string;
   social_links: SocialLink[];
-  profile_status: 'approved' | 'pending' | 'rejected';
+  profile_status: "approved" | "pending" | "rejected";
   languages?: string[];
   experience_years?: number;
   currently_available?: boolean;
