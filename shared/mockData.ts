@@ -4,56 +4,56 @@ export const fieldsOfExpertise: FieldOfExpertise[] = [
   {
     id: 'ai-tech',
     name: 'AI & Technology',
-    icon: 'AI',
+    icon: '🤖',
     description: 'Artificial Intelligence, Machine Learning, and Technology experts',
     color: 'bg-blue-500'
   },
   {
     id: 'dance-arts',
     name: 'Dance & Arts',
-    icon: 'DA',
+    icon: '💃',
     description: 'Professional dancers, choreographers, and performing artists',
     color: 'bg-pink-500'
   },
   {
     id: 'education',
     name: 'Education',
-    icon: 'ED',
+    icon: '📚',
     description: 'Professors, teachers, and educational specialists',
     color: 'bg-green-500'
   },
   {
     id: 'mental-health',
     name: 'Mental Health',
-    icon: 'MH',
+    icon: '🧠',
     description: 'Psychologists, therapists, and wellness experts',
     color: 'bg-purple-500'
   },
   {
     id: 'business',
     name: 'Business',
-    icon: 'BZ',
+    icon: '💼',
     description: 'Business leaders, entrepreneurs, and industry experts',
     color: 'bg-orange-500'
   },
   {
     id: 'health-wellness',
     name: 'Health & Wellness',
-    icon: 'HW',
+    icon: '🏥',
     description: 'Medical professionals and wellness coaches',
     color: 'bg-red-500'
   },
   {
     id: 'science',
     name: 'Science',
-    icon: 'SC',
+    icon: '🔬',
     description: 'Researchers, scientists, and STEM professionals',
     color: 'bg-indigo-500'
   },
   {
     id: 'arts-culture',
     name: 'Arts & Culture',
-    icon: 'AC',
+    icon: '🎨',
     description: 'Artists, musicians, and cultural experts',
     color: 'bg-yellow-500'
   }
