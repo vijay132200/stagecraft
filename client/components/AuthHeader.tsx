@@ -109,9 +109,11 @@ export function AuthHeader({ currentPage }: AuthHeaderProps) {
                     </div>
                   </div>
                   <DropdownMenuSeparator className="bg-gray-700" />
-                  <DropdownMenuItem className="text-gray-300 hover:text-white hover:bg-gray-800">
-                    <User className="mr-2 h-4 w-4" />
-                    Profile
+                  <DropdownMenuItem asChild className="text-gray-300 hover:text-white hover:bg-gray-800">
+                    <Link to={user.role === 'expert' ? '/expert-profile' : '/client-profile'}>
+                      <User className="mr-2 h-4 w-4" />
+                      My Profile
+                    </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="text-gray-300 hover:text-white hover:bg-gray-800">
                     <Settings className="mr-2 h-4 w-4" />
