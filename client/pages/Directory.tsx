@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Search, Filter, MapPin, IndianRupee, Star, Calendar, Shield, SlidersHorizontal, Clock } from 'lucide-react';
+import { Search, Filter, MapPin, IndianRupee, Calendar, Shield, SlidersHorizontal, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
