@@ -74,8 +74,8 @@ export default function Index() {
         <div className="container mx-auto text-center max-w-4xl">
           <div className="mb-8">
             <Badge className="mb-4 bg-blue-100 text-blue-800 hover:bg-blue-100">
-              <Shield className="w-4 h-4 mr-2" />
-              {stats.totalExperts} Verified Experts
+              <Users className="w-4 h-4 mr-2" />
+              Trusted by {stats.totalUsers} Organizations
             </Badge>
             <h1 className="text-5xl md:text-6xl font-bold mb-6 text-white leading-tight">
               Find the Perfect Expert for Your Event
