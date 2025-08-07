@@ -286,6 +286,15 @@ export default function ChatSystem({
               : chat,
           ),
         );
+
+        // Play notification sound
+        try {
+          const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmsgASkLxvLZiDcIGGS57+OZUAX+i8zx2ogOa8nj1KdZJQS+ksnr6bUAAA==');
+          audio.volume = 0.3;
+          audio.play().catch(() => {}); // Ignore audio play errors
+        } catch (e) {
+          // Ignore audio errors
+        }
       }
     }, 2000 + Math.random() * 3000); // Random delay between 2-5 seconds
 
