@@ -310,8 +310,6 @@ export default function Index() {
               <h3 className="font-semibold mb-4">For Experts</h3>
               <ul className="space-y-2 text-gray-400">
                 <li><Link to="/submit" className="hover:text-white transition-colors">Join as Expert</Link></li>
-                <li><Link to="/expert-resources" className="hover:text-white transition-colors">Resources</Link></li>
-                <li><Link to="/success-stories" className="hover:text-white transition-colors">Success Stories</Link></li>
               </ul>
             </div>
             <div>
