@@ -16,7 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 
-interface Message {
+export interface Message {
   id: string;
   senderId: string;
   senderName: string;
@@ -26,7 +26,7 @@ interface Message {
   status?: "sending" | "sent" | "delivered" | "read";
 }
 
-interface Chat {
+export interface Chat {
   id: string;
   participantId: string;
   participantName: string;
