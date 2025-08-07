@@ -182,12 +182,62 @@ export default function ChatSystem({
       content: newMessage.trim(),
       timestamp: new Date(),
       type: "text",
+      status: "sending"
     };
 
     setMessages((prev) => ({
       ...prev,
       [activeChat]: [...(prev[activeChat] || []), newMsg],
     }));
+
+    // Simulate message delivery status updates
+    setTimeout(() => {
+      setMessages((prev) => ({
+        ...prev,
+        [activeChat]: prev[activeChat].map((msg) =>
+          msg.id === newMsg.id ? { ...msg, status: "sent" } : msg
+        ),
+      }));
+    }, 500);
+
+    setTimeout(() => {
+      setMessages((prev) => ({
+        ...prev,
+        [activeChat]: prev[activeChat].map((msg) =>
+          msg.id === newMsg.id ? { ...msg, status: "delivered" } : msg
+        ),
+      }));
+    }, 1000);
+
+    // Simulate auto-response from the other party
+    setTimeout(() => {
+      const activeChat_data = chats.find((chat) => chat.id === activeChat);
+      if (activeChat_data) {
+        const autoResponse: Message = {
+          id: (Date.now() + 1).toString(),
+          senderId: activeChat_data.participantId,
+          senderName: activeChat_data.participantName,
+          content: getAutoResponse(newMessage.trim()),
+          timestamp: new Date(),
+          type: "text",
+          status: "delivered"
+        };
+
+        setMessages((prev) => ({
+          ...prev,
+          [activeChat]: [...(prev[activeChat] || []), autoResponse],
+        }));
+
+        // Update chat with new message
+        setChats((prev) =>
+          prev.map((chat) =>
+            chat.id === activeChat
+              ? { ...chat, lastMessage: autoResponse, unreadCount: chat.unreadCount + 1 }
+              : chat,
+          ),
+        );
+      }
+    }, 2000 + Math.random() * 3000); // Random delay between 2-5 seconds
 
     // Update last message in chat
     setChats((prev) =>
@@ -197,6 +247,21 @@ export default function ChatSystem({
     );
 
     setNewMessage("");
+  };
+
+  const getAutoResponse = (message: string): string => {
+    const responses = [
+      "Thank you for your message! I'll get back to you shortly.",
+      "Great question! Let me think about that.",
+      "I appreciate you reaching out. Let's discuss this further.",
+      "That sounds interesting! Can you tell me more?",
+      "I'm currently in a meeting but will respond soon.",
+      "Thanks for the details. I'll review and get back to you.",
+      "Perfect! Let's schedule a call to discuss this.",
+      "I understand your requirements. Let me prepare a proposal."
+    ];
+
+    return responses[Math.floor(Math.random() * responses.length)];
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
