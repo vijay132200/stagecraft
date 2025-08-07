@@ -119,20 +119,20 @@ export default function Contact() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">How do I book an expert?</h4>
-                  <p className="text-sm text-gray-600">Browse our directory, select an expert, and fill out the booking form. We'll connect you directly with them.</p>
+                  <h4 className="font-semibold text-white mb-2">How do I book an expert?</h4>
+                  <p className="text-sm text-gray-300">Browse our directory, select an expert, and fill out the booking form. We'll connect you directly with them.</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">How do I join as an expert?</h4>
-                  <p className="text-sm text-gray-600">Click "Join as Expert" and fill out our registration form. We'll review your application within 2-3 business days.</p>
+                  <h4 className="font-semibold text-white mb-2">How do I join as an expert?</h4>
+                  <p className="text-sm text-gray-300">Click "Join as Expert" and fill out our registration form. We'll review your application within 2-3 business days.</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">What are the fees?</h4>
-                  <p className="text-sm text-gray-600">StageCraft charges a small platform fee. Experts set their own rates, and you can see their fee ranges on their profiles.</p>
+                  <h4 className="font-semibold text-white mb-2">What are the fees?</h4>
+                  <p className="text-sm text-gray-300">StageCraft charges a small platform fee. Experts set their own rates, and you can see their fee ranges on their profiles.</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">Is there customer support?</h4>
-                  <p className="text-sm text-gray-600">Yes! Contact us through this form, email, or phone for any assistance you need.</p>
+                  <h4 className="font-semibold text-white mb-2">Is there customer support?</h4>
+                  <p className="text-sm text-gray-300">Yes! Contact us through this form, email, or phone for any assistance you need.</p>
                 </div>
               </CardContent>
             </Card>
