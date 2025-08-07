@@ -411,15 +411,14 @@ export default function Professional() {
                     .slice(0, 2)
                     .map((expert) => (
                       <Link key={expert.id} to={`/professional/${expert.id}`} className="block">
-                        <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                        <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-800 transition-colors">
                           <Avatar className="w-12 h-12">
                             <AvatarImage src={expert.photo} alt={expert.name} />
                             <AvatarFallback>{expert.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                           </Avatar>
                           <div className="flex-1 min-w-0">
-                            <p className="font-medium text-sm text-gray-900 truncate">{expert.name}</p>
-                            <p className="text-xs text-gray-600 truncate">{expert.topics[0]}</p>
-
+                            <p className="font-medium text-sm text-white truncate">{expert.name}</p>
+                            <p className="text-xs text-gray-400 truncate">{expert.topics[0]}</p>
                           </div>
                         </div>
                       </Link>
