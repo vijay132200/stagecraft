@@ -372,7 +372,7 @@ export default function Professional() {
 
                 <Separator />
 
-                <div className="text-center text-sm text-gray-600">
+                <div className="text-center text-sm text-gray-400">
                   <div className="flex items-center justify-center mb-2">
                     <Award className="w-4 h-4 mr-1" />
                     Verified Professional
