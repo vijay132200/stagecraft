@@ -37,8 +37,6 @@ export default function Directory() {
       fees_min: expert.fees_min,
       fees_max: expert.fees_max,
       experience_years: expert.experience_years,
-      rating: expert.rating,
-      total_reviews: 0, // We can calculate this from reviews later
       profile_status: 'approved' as const,
       availability: expert.availability,
       topics: expert.topics,
