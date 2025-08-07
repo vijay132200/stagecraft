@@ -55,6 +55,96 @@ export default function ChatSystem({
   const [typingUsers, setTypingUsers] = useState<{ [chatId: string]: string[] }>({});
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
+  const [chats, setChats] = useState<Chat[]>([
+    {
+      id: "1",
+      participantId: "expert-1",
+      participantName: "Dr. Sarah Chen",
+      participantType: "expert",
+      unreadCount: 2,
+      isOnline: true,
+      lastMessage: {
+        id: "1",
+        senderId: "expert-1",
+        senderName: "Dr. Sarah Chen",
+        content: "Thank you for your interest in my workshop!",
+        timestamp: new Date("2024-02-15T10:30:00"),
+        type: "text",
+      },
+    },
+    {
+      id: "2",
+      participantId: "client-1",
+      participantName: "John Smith",
+      participantType: "client",
+      unreadCount: 0,
+      isOnline: false,
+      lastMessage: {
+        id: "2",
+        senderId: "client-1",
+        senderName: "John Smith",
+        content: "Looking forward to the event!",
+        timestamp: new Date("2024-02-14T15:45:00"),
+        type: "text",
+      },
+    },
+  ]);
+
+  const [messages, setMessages] = useState<{ [chatId: string]: Message[] }>({
+    "1": [
+      {
+        id: "1",
+        senderId: "expert-1",
+        senderName: "Dr. Sarah Chen",
+        content: "Hello! I received your booking request for the AI workshop.",
+        timestamp: new Date("2024-02-15T10:00:00"),
+        type: "text",
+      },
+      {
+        id: "2",
+        senderId: currentUserId,
+        senderName: "You",
+        content: "Yes, we are very interested. Could you share more details about the agenda?",
+        timestamp: new Date("2024-02-15T10:15:00"),
+        type: "text",
+      },
+      {
+        id: "3",
+        senderId: "expert-1",
+        senderName: "Dr. Sarah Chen",
+        content: "Of course! I will send you a detailed agenda. Thank you for your interest in my workshop!",
+        timestamp: new Date("2024-02-15T10:30:00"),
+        type: "text",
+      },
+    ],
+    "2": [
+      {
+        id: "1",
+        senderId: "client-1",
+        senderName: "John Smith",
+        content: "Hi, I wanted to confirm the workshop details.",
+        timestamp: new Date("2024-02-14T15:30:00"),
+        type: "text",
+      },
+      {
+        id: "2",
+        senderId: currentUserId,
+        senderName: "You",
+        content: "Sure! The workshop is scheduled for March 15th at 2 PM.",
+        timestamp: new Date("2024-02-14T15:40:00"),
+        type: "text",
+      },
+      {
+        id: "3",
+        senderId: "client-1",
+        senderName: "John Smith",
+        content: "Perfect! Looking forward to the event!",
+        timestamp: new Date("2024-02-14T15:45:00"),
+        type: "text",
+      },
+    ],
+  });
+
   // Simulate connection status
   useEffect(() => {
     const interval = setInterval(() => {
