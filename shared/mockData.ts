@@ -100,8 +100,6 @@ export const mockProfessionals: Professional[] = [
       { platform: 'YouTube', url: 'https://youtube.com/mariadance' }
     ],
     profile_status: 'approved',
-    rating: 4.8,
-    reviews_count: 89,
     languages: ['English', 'Spanish'],
     experience_years: 12,
     currently_available: false,
@@ -125,8 +123,6 @@ export const mockProfessionals: Professional[] = [
       { platform: 'Website', url: 'https://jameswilsonpsych.com' }
     ],
     profile_status: 'approved',
-    rating: 4.7,
-    reviews_count: 156,
     languages: ['English'],
     experience_years: 18,
     currently_available: true,
@@ -150,8 +146,6 @@ export const mockProfessionals: Professional[] = [
       { platform: 'Twitter', url: 'https://twitter.com/priya_startup' }
     ],
     profile_status: 'approved',
-    rating: 4.9,
-    reviews_count: 203,
     languages: ['English', 'Hindi'],
     experience_years: 14,
     currently_available: true,
@@ -174,8 +168,6 @@ export const mockProfessionals: Professional[] = [
       { platform: 'LinkedIn', url: 'https://linkedin.com/in/michaelthompsonmd' }
     ],
     profile_status: 'approved',
-    rating: 4.6,
-    reviews_count: 94,
     languages: ['English'],
     experience_years: 11,
     currently_available: false,
@@ -199,8 +191,6 @@ export const mockProfessionals: Professional[] = [
       { platform: 'YouTube', url: 'https://youtube.com/spacewithelena' }
     ],
     profile_status: 'approved',
-    rating: 4.8,
-    reviews_count: 112,
     languages: ['English', 'Polish'],
     experience_years: 13,
     currently_available: true,
