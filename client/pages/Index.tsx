@@ -268,7 +268,7 @@ export default function Index() {
             Ready to Find Your Perfect Expert?
           </h2>
           <p className="text-xl mb-8 text-gray-300">
-            Join organizations who trust StageCraft to find exceptional talent for their events
+            Connect with verified experts and professionals for your events and projects
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/directory">
