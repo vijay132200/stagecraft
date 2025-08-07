@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Search, Filter, MapPin, IndianRupee, Star, Calendar, Shield, SlidersHorizontal } from 'lucide-react';
+import { Search, Filter, MapPin, IndianRupee, Star, Calendar, Shield, SlidersHorizontal, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
@@ -19,6 +19,8 @@ export default function Directory() {
   const [selectedLocation, setSelectedLocation] = useState('all');
   const [feeRange, setFeeRange] = useState([0, 2000000]);
   const [sortBy, setSortBy] = useState('experience');
+  const [availabilityFilter, setAvailabilityFilter] = useState('all');
+  const [dateFilter, setDateFilter] = useState('');
 
   // Filter professionals based on current filters
   const filteredProfessionals = useMemo(() => {
@@ -58,7 +60,15 @@ export default function Directory() {
       const matchesLocation = !selectedLocation || selectedLocation === 'all' || professional.location.toLowerCase().includes(selectedLocation.toLowerCase());
       const matchesFees = professional.fees_min >= feeRange[0] && professional.fees_max <= feeRange[1];
 
-      return matchesQuery && matchesField && matchesLocation && matchesFees;
+      const matchesAvailability = availabilityFilter === 'all' ||
+        (availabilityFilter === 'available' && professional.currently_available) ||
+        (availabilityFilter === 'unavailable' && !professional.currently_available);
+
+      const matchesDate = !dateFilter ||
+        (professional.currently_available) ||
+        (professional.next_available_date && new Date(professional.next_available_date) >= new Date(dateFilter));
+
+      return matchesQuery && matchesField && matchesLocation && matchesFees && matchesAvailability && matchesDate;
     });
 
     // Sort results
@@ -93,6 +103,8 @@ export default function Directory() {
     setSelectedField('all');
     setSelectedLocation('all');
     setFeeRange([0, 2000000]);
+    setAvailabilityFilter('all');
+    setDateFilter('');
     setSearchParams(new URLSearchParams());
   };
 
@@ -144,6 +156,30 @@ export default function Directory() {
           max={2000000}
           step={50000}
           className="w-full"
+        />
+      </div>
+
+      <div>
+        <label className="text-sm font-medium text-gray-300 mb-2 block">Availability</label>
+        <Select value={availabilityFilter} onValueChange={setAvailabilityFilter}>
+          <SelectTrigger className="bg-gray-700 border-gray-600 text-white">
+            <SelectValue placeholder="All availability" />
+          </SelectTrigger>
+          <SelectContent className="bg-gray-700 border-gray-600">
+            <SelectItem value="all" className="text-white hover:bg-gray-600">All</SelectItem>
+            <SelectItem value="available" className="text-white hover:bg-gray-600">Available Now</SelectItem>
+            <SelectItem value="unavailable" className="text-white hover:bg-gray-600">Not Available</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div>
+        <label className="text-sm font-medium text-gray-300 mb-2 block">Available From Date</label>
+        <Input
+          type="date"
+          value={dateFilter}
+          onChange={(e) => setDateFilter(e.target.value)}
+          className="bg-gray-700 border-gray-600 text-white"
         />
       </div>
 
@@ -261,7 +297,7 @@ export default function Directory() {
           {/* Desktop Filters Sidebar */}
           <div className="hidden lg:block">
             <div className="sticky top-24">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+              <h3 className="text-lg font-semibold text-gray-300 mb-4 flex items-center">
                 <Filter className="w-5 h-5 mr-2" />
                 Filters
               </h3>
@@ -276,8 +312,8 @@ export default function Directory() {
                 <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
                   <Search className="w-8 h-8 text-gray-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">No experts found</h3>
-                <p className="text-gray-600 mb-4">Try adjusting your filters or search terms</p>
+                <h3 className="text-lg font-semibold text-gray-300 mb-2">No experts found</h3>
+                <p className="text-gray-400 mb-4">Try adjusting your filters or search terms</p>
                 <Button onClick={clearFilters} variant="outline">
                   Clear all filters
                 </Button>
@@ -303,24 +339,24 @@ export default function Directory() {
                           </div>
                         </div>
                         <div className="p-5">
-                          <h3 className="font-semibold text-lg text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
+                          <h3 className="font-semibold text-lg text-gray-200 mb-2 group-hover:text-blue-400 transition-colors">
                             {professional.name}
                           </h3>
-                          <p className="text-sm text-gray-600 mb-4 line-clamp-3">
+                          <p className="text-sm text-gray-300 mb-4 line-clamp-3">
                             {professional.bio}
                           </p>
                           
                           <div className="space-y-2 mb-4">
-                            <div className="flex items-center text-sm text-gray-500">
+                            <div className="flex items-center text-sm text-gray-400">
                               <MapPin className="w-4 h-4 mr-2 flex-shrink-0" />
                               {professional.location}
                             </div>
-                            <div className="flex items-center text-sm text-gray-500">
+                            <div className="flex items-center text-sm text-gray-400">
                               <IndianRupee className="w-4 h-4 mr-2 flex-shrink-0" />
                               ₹{professional.fees_min.toLocaleString('en-IN')} - ₹{professional.fees_max.toLocaleString('en-IN')}
                             </div>
                             {professional.experience_years && (
-                              <div className="flex items-center text-sm text-gray-500">
+                              <div className="flex items-center text-sm text-gray-400">
                                 <Calendar className="w-4 h-4 mr-2 flex-shrink-0" />
                                 {professional.experience_years} years experience
                               </div>
