@@ -187,7 +187,7 @@ export default function Contact() {
                           value={formData.email}
                           onChange={handleInputChange}
                           required
-                          className="mt-1"
+                          className="mt-1 bg-gray-800 border-gray-700 text-white placeholder:text-gray-400"
                         />
                       </div>
                     </div>
@@ -202,7 +202,7 @@ export default function Contact() {
                           placeholder="+91 9876543210"
                           value={formData.phone}
                           onChange={handleInputChange}
-                          className="mt-1"
+                          className="mt-1 bg-gray-800 border-gray-700 text-white placeholder:text-gray-400"
                         />
                       </div>
                       <div>
@@ -215,7 +215,7 @@ export default function Contact() {
                           value={formData.subject}
                           onChange={handleInputChange}
                           required
-                          className="mt-1"
+                          className="mt-1 bg-gray-800 border-gray-700 text-white placeholder:text-gray-400"
                         />
                       </div>
                     </div>
@@ -230,7 +230,7 @@ export default function Contact() {
                         onChange={handleInputChange}
                         required
                         rows={6}
-                        className="mt-1 resize-none"
+                        className="mt-1 resize-none bg-gray-800 border-gray-700 text-white placeholder:text-gray-400"
                       />
                     </div>
 
@@ -243,7 +243,7 @@ export default function Contact() {
                       Send Message
                     </Button>
 
-                    <p className="text-sm text-gray-500 text-center">
+                    <p className="text-sm text-gray-400 text-center">
                       * Required fields. We respect your privacy and won't share your information.
                     </p>
                   </form>
@@ -258,10 +258,10 @@ export default function Contact() {
           <Card>
             <CardContent className="p-8">
               <div className="text-center">
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                <h3 className="text-2xl font-bold text-white mb-4">
                   Need Immediate Assistance?
                 </h3>
-                <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
+                <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
                   For urgent inquiries or if you need immediate help with your event planning, 
                   don't hesitate to call us directly or send us an email.
                 </p>
@@ -290,11 +290,8 @@ export default function Contact() {
         <div className="container mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
-              <div className="flex items-center space-x-2 mb-4">
-                <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
-                  <Sparkles className="w-5 h-5 text-white" />
-                </div>
-                <span className="text-xl font-bold">StageCraft</span>
+              <div className="flex items-center mb-4">
+                <span className="stagecraft-brand text-xl">STAGECRAFT</span>
               </div>
               <p className="text-gray-400 mb-4">
                 Connecting organizations with world-class professionals for exceptional events and experiences.
