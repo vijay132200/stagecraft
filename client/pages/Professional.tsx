@@ -292,7 +292,7 @@ export default function Professional() {
                 <CardTitle>About</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-700 leading-relaxed">
+                <p className="text-gray-300 leading-relaxed">
                   {professional.bio}
                 </p>
               </CardContent>
