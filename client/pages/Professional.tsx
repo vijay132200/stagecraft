@@ -236,7 +236,7 @@ export default function Professional() {
                   <div className="flex-1">
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
                       <div>
-                        <h1 className="text-3xl font-bold text-gray-900 mb-2">
+                        <h1 className="text-3xl font-bold text-white mb-2">
                           {professional.name}
                         </h1>
                         <div className="flex items-center gap-4 mb-4">
