@@ -200,16 +200,16 @@ export default function Professional() {
 
       <div className="container mx-auto px-4 py-8">
         {/* Breadcrumb */}
-        <div className="flex items-center space-x-2 text-sm text-gray-600 mb-6">
+        <div className="flex items-center space-x-2 text-sm text-gray-400 mb-6">
           <Link
             to="/directory"
-            className="hover:text-blue-600 flex items-center"
+            className="hover:text-blue-400 flex items-center"
           >
             <ArrowLeft className="w-4 h-4 mr-1" />
             Back to Directory
           </Link>
           <span>/</span>
-          <span className="text-gray-900">{professional.name}</span>
+          <span className="text-white">{professional.name}</span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
