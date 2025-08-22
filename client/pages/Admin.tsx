@@ -215,16 +215,26 @@ export default function Admin() {
     bio: expert.bio || ''
   }));
 
-  const filteredProfessionals = databaseProfessionals.filter(prof => {
-    const matchesSearch = prof.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         prof.email?.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesStatus = statusFilter === 'all' || prof.profile_status === statusFilter;
-    return matchesSearch && matchesStatus;
+  const filteredProfessionals = (databaseProfessionals || []).filter(prof => {
+    try {
+      const matchesSearch = (prof?.name || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+                           (prof?.email || '').toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesStatus = statusFilter === 'all' || prof?.profile_status === statusFilter;
+      return matchesSearch && matchesStatus;
+    } catch (error) {
+      console.error('Error filtering professional:', error);
+      return false;
+    }
   });
 
-  const filteredMessages = mockMessages.filter(msg => {
-    return msg.from.toLowerCase().includes(searchQuery.toLowerCase()) ||
-           msg.subject.toLowerCase().includes(searchQuery.toLowerCase());
+  const filteredMessages = (mockMessages || []).filter(msg => {
+    try {
+      return (msg?.from || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+             (msg?.subject || '').toLowerCase().includes(searchQuery.toLowerCase());
+    } catch (error) {
+      console.error('Error filtering message:', error);
+      return false;
+    }
   });
 
   const getStatusBadge = (status: string) => {
@@ -611,7 +621,7 @@ export default function Admin() {
                       </TableCell>
                       <TableCell className="text-xs text-gray-300 hidden md:table-cell">{professional.location}</TableCell>
                       <TableCell className="text-xs text-gray-300 hidden lg:table-cell">
-                        ₹{professional.fees_min.toLocaleString()} - ₹{professional.fees_max.toLocaleString()}
+                        ��{professional.fees_min.toLocaleString()} - ₹{professional.fees_max.toLocaleString()}
                       </TableCell>
                       <TableCell className="hidden sm:table-cell">{getStatusBadge(professional.profile_status)}</TableCell>
                       <TableCell>
