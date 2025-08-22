@@ -446,7 +446,7 @@ export default function Professional() {
                         : "Currently Busy"}
                     </span>
                   </div>
-                  <div className="text-sm text-gray-600 space-y-1">
+                  <div className="text-sm text-gray-400 space-y-1">
                     {professional.currently_available ? (
                       <p>
                         Available until{" "}
