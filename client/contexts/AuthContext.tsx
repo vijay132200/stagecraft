@@ -46,24 +46,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const token = getTokenFromStorage();
-        if (token) {
-          const result = verifyToken(token);
-          if (result.valid && result.user) {
-            setAuthState({
-              user: result.user,
-              isAuthenticated: true,
-              isLoading: false
-            });
-          } else {
-            // Invalid token, remove it
-            removeTokenFromStorage();
-            setAuthState({
-              user: null,
-              isAuthenticated: false,
-              isLoading: false
-            });
-          }
+        const { data: { session } } = await supabase.auth.getSession();
+
+        if (session?.user) {
+          const user = await getCurrentUser();
+          setAuthState({
+            user,
+            isAuthenticated: !!user,
+            isLoading: false
+          });
         } else {
           setAuthState({
             user: null,
@@ -82,6 +73,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
 
     checkAuth();
+
+    // Listen for auth changes
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      async (event, session) => {
+        if (session?.user) {
+          const user = await getCurrentUser();
+          setAuthState({
+            user,
+            isAuthenticated: !!user,
+            isLoading: false
+          });
+        } else {
+          setAuthState({
+            user: null,
+            isAuthenticated: false,
+            isLoading: false
+          });
+        }
+      }
+    );
+
+    return () => subscription.unsubscribe();
   }, []);
 
   const login = async (credentials: LoginCredentials): Promise<{ success: boolean; error?: string }> => {
