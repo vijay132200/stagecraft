@@ -64,19 +64,45 @@ const mockMessages = [
   }
 ];
 
-// Real analytics data - updated dynamically
+// Real analytics data - updated dynamically with error handling
 const getRealStats = () => {
-  const platformAnalytics = getPlatformAnalytics();
-  const analytics = getAnalytics();
+  try {
+    const platformAnalytics = getPlatformAnalytics();
+    const analytics = getAnalytics();
 
-  return {
-    ...platformAnalytics,
-    totalVisitors: analytics.totalVisitors,
-    todayVisitors: analytics.todayVisitors,
-    totalRegistrations: analytics.totalRegistrations,
-    todayRegistrations: analytics.todayRegistrations,
-    lastUpdated: platformAnalytics.lastUpdated
-  };
+    return {
+      ...platformAnalytics,
+      totalVisitors: analytics.totalVisitors || 0,
+      todayVisitors: analytics.todayVisitors || 0,
+      totalRegistrations: analytics.totalRegistrations || 0,
+      todayRegistrations: analytics.todayRegistrations || 0,
+      lastUpdated: platformAnalytics.lastUpdated
+    };
+  } catch (error) {
+    console.error('Error getting real stats:', error);
+    // Return default values
+    return {
+      totalUsers: 0,
+      totalExperts: 0,
+      totalClients: 0,
+      pendingApprovals: 0,
+      approvedExperts: 0,
+      totalBookings: 0,
+      completedBookings: 0,
+      totalRevenue: 0,
+      monthlyRevenue: 0,
+      averageRating: 0,
+      totalReviews: 0,
+      activeUsers: 0,
+      totalVisitors: 0,
+      todayVisitors: 0,
+      totalRegistrations: 0,
+      todayRegistrations: 0,
+      newRegistrations: { today: 0, thisWeek: 0, thisMonth: 0 },
+      bookingStats: { pending: 0, confirmed: 0, completed: 0, cancelled: 0 },
+      lastUpdated: new Date().toISOString()
+    };
+  }
 };
 
 export default function Admin() {
