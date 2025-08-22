@@ -30,12 +30,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import {
-  mockProfessionals,
-  fieldsOfExpertise,
-  searchProfessionals,
-} from "@shared/mockData";
-import { getAllExperts, searchExperts } from "@shared/completeDatabase";
+import { fieldsOfExpertise } from "@shared/mockData";
+import { getAllExperts, searchExperts } from "@shared/supabaseDatabase";
 import { Professional } from "@shared/types";
 
 export default function Directory() {
@@ -49,36 +45,56 @@ export default function Directory() {
   const [sortBy, setSortBy] = useState("experience");
   const [availabilityFilter, setAvailabilityFilter] = useState("all");
   const [dateFilter, setDateFilter] = useState("");
+  const [allProfessionals, setAllProfessionals] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  // Load experts from Supabase
+  useEffect(() => {
+    const loadExperts = async () => {
+      try {
+        setLoading(true);
+        const dbExperts = await getAllExperts();
+
+        // Convert database experts to Professional format for compatibility
+        const dbProfessionals = dbExperts.map((expert) => ({
+          id: expert.id,
+          name: expert.name,
+          bio: expert.bio,
+          field_of_expertise: expert.field_of_expertise,
+          location: expert.location,
+          fees_min: expert.fees_min,
+          fees_max: expert.fees_max,
+          experience_years: expert.experience_years,
+          profile_status: "approved" as const,
+          availability: expert.availability,
+          topics: expert.topics,
+          languages: expert.languages,
+          social_links: expert.social_links || [],
+          profile_picture: expert.avatar || "",
+          photo:
+            expert.avatar ||
+            "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIyNCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwLCA2MCkiPjxzdmcgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggZD0iTTIwIDIxdi0yYTQgNCAwIDAgMC00LTRIOGE0IDQgMCAwIDAtNCA0djIiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjciIHI9IjQiLz48L3N2Zz48L2c+PC9zdmc+",
+          currently_available: expert.availability === "available",
+          next_available_date:
+            expert.availability === "available" ? undefined : "2024-03-01",
+          available_until:
+            expert.availability === "available" ? "2024-12-31" : undefined,
+        }));
+
+        setAllProfessionals(dbProfessionals);
+      } catch (error) {
+        console.error("Error loading experts:", error);
+        setAllProfessionals([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadExperts();
+  }, []);
 
   // Filter professionals based on current filters
   const filteredProfessionals = useMemo(() => {
-    // Get approved experts from database
-    const dbExperts = getAllExperts();
-
-    // Convert database experts to Professional format for compatibility
-    const dbProfessionals = dbExperts.map((expert) => ({
-      id: expert.id,
-      name: expert.name,
-      bio: expert.bio,
-      field_of_expertise: expert.field_of_expertise,
-      location: expert.location,
-      fees_min: expert.fees_min,
-      fees_max: expert.fees_max,
-      experience_years: expert.experience_years,
-      profile_status: "approved" as const,
-      availability: expert.availability,
-      topics: expert.topics,
-      languages: expert.languages,
-      social_links: expert.socialLinks,
-      profile_picture: expert.avatar || "",
-    }));
-
-    // Combine with mock data for now
-    const allProfessionals = [
-      ...dbProfessionals,
-      ...mockProfessionals.filter((p) => p.profile_status === "approved"),
-    ];
-
     let results = allProfessionals.filter((professional) => {
       const matchesQuery =
         !searchQuery ||
@@ -140,7 +156,16 @@ export default function Directory() {
       default:
         return results;
     }
-  }, [searchQuery, selectedField, selectedLocation, feeRange, sortBy]);
+  }, [
+    allProfessionals,
+    searchQuery,
+    selectedField,
+    selectedLocation,
+    feeRange,
+    sortBy,
+    availabilityFilter,
+    dateFilter,
+  ]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -166,7 +191,7 @@ export default function Directory() {
 
   const locations = [
     ...new Set(
-      mockProfessionals.map(
+      allProfessionals.map(
         (p) => p.location.split(",")[1]?.trim() || p.location,
       ),
     ),
