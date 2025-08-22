@@ -268,15 +268,15 @@ export default function Professional() {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                      <div className="flex items-center text-gray-600">
+                      <div className="flex items-center text-gray-400">
                         <MapPin className="w-4 h-4 mr-2" />
                         {professional.location}
                       </div>
-                      <div className="flex items-center text-gray-600">
+                      <div className="flex items-center text-gray-400">
                         <Clock className="w-4 h-4 mr-2" />
                         {professional.experience_years} years exp.
                       </div>
-                      <div className="flex items-center text-gray-600">
+                      <div className="flex items-center text-gray-400">
                         <Languages className="w-4 h-4 mr-2" />
                         {professional.languages?.join(", ")}
                       </div>
