@@ -88,7 +88,7 @@ export default function Professional() {
           setProfessional(null);
         }
       } catch (error) {
-        console.error('Error loading professional:', error);
+        console.error("Error loading professional:", error);
         setProfessional(null);
       } finally {
         setLoading(false);

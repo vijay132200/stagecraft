@@ -30,9 +30,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import {
-  fieldsOfExpertise,
-} from "@shared/mockData";
+import { fieldsOfExpertise } from "@shared/mockData";
 import { getAllExperts, searchExperts } from "@shared/supabaseDatabase";
 import { Professional } from "@shared/types";
 
@@ -73,15 +71,19 @@ export default function Directory() {
           languages: expert.languages,
           social_links: expert.social_links || [],
           profile_picture: expert.avatar || "",
-          photo: expert.avatar || "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIyNCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwLCA2MCkiPjxzdmcgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggZD0iTTIwIDIxdi0yYTQgNCAwIDAgMC00LTRIOGE0IDQgMCAwIDAtNCA0djIiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjciIHI9IjQiLz48L3N2Zz48L2c+PC9zdmc+",
+          photo:
+            expert.avatar ||
+            "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIyNCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwLCA2MCkiPjxzdmcgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggZD0iTTIwIDIxdi0yYTQgNCAwIDAgMC00LTRIOGE0IDQgMCAwIDAtNCA0djIiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjciIHI9IjQiLz48L3N2Zz48L2c+PC9zdmc+",
           currently_available: expert.availability === "available",
-          next_available_date: expert.availability === "available" ? undefined : "2024-03-01",
-          available_until: expert.availability === "available" ? "2024-12-31" : undefined,
+          next_available_date:
+            expert.availability === "available" ? undefined : "2024-03-01",
+          available_until:
+            expert.availability === "available" ? "2024-12-31" : undefined,
         }));
 
         setAllProfessionals(dbProfessionals);
       } catch (error) {
-        console.error('Error loading experts:', error);
+        console.error("Error loading experts:", error);
         setAllProfessionals([]);
       } finally {
         setLoading(false);
@@ -154,7 +156,16 @@ export default function Directory() {
       default:
         return results;
     }
-  }, [allProfessionals, searchQuery, selectedField, selectedLocation, feeRange, sortBy, availabilityFilter, dateFilter]);
+  }, [
+    allProfessionals,
+    searchQuery,
+    selectedField,
+    selectedLocation,
+    feeRange,
+    sortBy,
+    availabilityFilter,
+    dateFilter,
+  ]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();

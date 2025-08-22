@@ -1,18 +1,20 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient } from "@supabase/supabase-js";
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error('Missing Supabase environment variables. Please check your .env file.');
+  throw new Error(
+    "Missing Supabase environment variables. Please check your .env file.",
+  );
 }
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
     autoRefreshToken: true,
     persistSession: true,
-    detectSessionInUrl: true
-  }
+    detectSessionInUrl: true,
+  },
 });
 
 // Database types for TypeScript support
@@ -25,8 +27,8 @@ export type Database = {
           email: string;
           name: string;
           phone?: string;
-          role: 'admin' | 'expert' | 'client';
-          status: 'active' | 'pending' | 'suspended' | 'rejected';
+          role: "admin" | "expert" | "client";
+          status: "active" | "pending" | "suspended" | "rejected";
           profile_picture?: string;
           created_at: string;
           updated_at: string;
@@ -38,8 +40,8 @@ export type Database = {
           email: string;
           name: string;
           phone?: string;
-          role: 'admin' | 'expert' | 'client';
-          status?: 'active' | 'pending' | 'suspended' | 'rejected';
+          role: "admin" | "expert" | "client";
+          status?: "active" | "pending" | "suspended" | "rejected";
           profile_picture?: string;
           created_at?: string;
           updated_at?: string;
@@ -51,8 +53,8 @@ export type Database = {
           email?: string;
           name?: string;
           phone?: string;
-          role?: 'admin' | 'expert' | 'client';
-          status?: 'active' | 'pending' | 'suspended' | 'rejected';
+          role?: "admin" | "expert" | "client";
+          status?: "active" | "pending" | "suspended" | "rejected";
           profile_picture?: string;
           created_at?: string;
           updated_at?: string;
@@ -77,10 +79,10 @@ export type Database = {
           languages: string[];
           social_links: any;
           avatar?: string;
-          status: 'pending' | 'approved' | 'rejected' | 'suspended';
+          status: "pending" | "approved" | "rejected" | "suspended";
           rating: number;
           total_bookings: number;
-          availability: 'available' | 'busy' | 'away';
+          availability: "available" | "busy" | "away";
           created_at: string;
           updated_at: string;
           approved_at?: string;
@@ -102,10 +104,10 @@ export type Database = {
           languages: string[];
           social_links?: any;
           avatar?: string;
-          status?: 'pending' | 'approved' | 'rejected' | 'suspended';
+          status?: "pending" | "approved" | "rejected" | "suspended";
           rating?: number;
           total_bookings?: number;
-          availability?: 'available' | 'busy' | 'away';
+          availability?: "available" | "busy" | "away";
           created_at?: string;
           updated_at?: string;
           approved_at?: string;
@@ -127,10 +129,10 @@ export type Database = {
           languages?: string[];
           social_links?: any;
           avatar?: string;
-          status?: 'pending' | 'approved' | 'rejected' | 'suspended';
+          status?: "pending" | "approved" | "rejected" | "suspended";
           rating?: number;
           total_bookings?: number;
-          availability?: 'available' | 'busy' | 'away';
+          availability?: "available" | "busy" | "away";
           created_at?: string;
           updated_at?: string;
           approved_at?: string;
@@ -155,8 +157,13 @@ export type Database = {
           requirements?: string;
           agreed_fee: number;
           currency: string;
-          status: 'pending' | 'confirmed' | 'completed' | 'cancelled' | 'disputed';
-          payment_status: 'pending' | 'paid' | 'refunded' | 'failed';
+          status:
+            | "pending"
+            | "confirmed"
+            | "completed"
+            | "cancelled"
+            | "disputed";
+          payment_status: "pending" | "paid" | "refunded" | "failed";
           created_at: string;
           updated_at: string;
         };
@@ -177,8 +184,13 @@ export type Database = {
           requirements?: string;
           agreed_fee: number;
           currency?: string;
-          status?: 'pending' | 'confirmed' | 'completed' | 'cancelled' | 'disputed';
-          payment_status?: 'pending' | 'paid' | 'refunded' | 'failed';
+          status?:
+            | "pending"
+            | "confirmed"
+            | "completed"
+            | "cancelled"
+            | "disputed";
+          payment_status?: "pending" | "paid" | "refunded" | "failed";
           created_at?: string;
           updated_at?: string;
         };
@@ -199,8 +211,13 @@ export type Database = {
           requirements?: string;
           agreed_fee?: number;
           currency?: string;
-          status?: 'pending' | 'confirmed' | 'completed' | 'cancelled' | 'disputed';
-          payment_status?: 'pending' | 'paid' | 'refunded' | 'failed';
+          status?:
+            | "pending"
+            | "confirmed"
+            | "completed"
+            | "cancelled"
+            | "disputed";
+          payment_status?: "pending" | "paid" | "refunded" | "failed";
           created_at?: string;
           updated_at?: string;
         };
