@@ -47,6 +47,8 @@ export default function Directory() {
   const [sortBy, setSortBy] = useState("experience");
   const [availabilityFilter, setAvailabilityFilter] = useState("all");
   const [dateFilter, setDateFilter] = useState("");
+  const [allProfessionals, setAllProfessionals] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
   // Filter professionals based on current filters
   const filteredProfessionals = useMemo(() => {
