@@ -31,11 +31,9 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import {
-  mockProfessionals,
   fieldsOfExpertise,
-  searchProfessionals,
 } from "@shared/mockData";
-import { getAllExperts, searchExperts } from "@shared/completeDatabase";
+import { getAllExperts, searchExperts } from "@shared/supabaseDatabase";
 import { Professional } from "@shared/types";
 
 export default function Directory() {
