@@ -87,7 +87,7 @@ export default function Professional() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">
+          <h1 className="text-2xl font-bold text-white mb-4">
             Professional not found
           </h1>
           <Link to="/directory">
