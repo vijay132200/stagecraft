@@ -123,33 +123,50 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const register = async (data: RegisterData): Promise<{ success: boolean; error?: string }> => {
     try {
-      const result = createUser({
+      setAuthState(prev => ({ ...prev, isLoading: true }));
+
+      const result = await signUpUser({
         email: data.email,
         password: data.password,
         name: data.name,
+        phone: data.phone,
         role: data.role
       });
 
-      if (result.success && result.user) {
-        // Auto-login after registration
-        const loginResult = await login({ email: data.email, password: data.password });
-        return loginResult;
+      if (result.success) {
+        // Check if user needs email verification
+        setAuthState(prev => ({ ...prev, isLoading: false }));
+        return {
+          success: true,
+          error: result.user?.email_confirmed_at ? undefined : 'Please check your email to verify your account'
+        };
       } else {
+        setAuthState(prev => ({ ...prev, isLoading: false }));
         return { success: false, error: result.error };
       }
     } catch (error) {
+      setAuthState(prev => ({ ...prev, isLoading: false }));
       return { success: false, error: 'Registration failed' };
     }
   };
 
-  const logout = () => {
-    removeTokenFromStorage();
-
-    setAuthState({
-      user: null,
-      isAuthenticated: false,
-      isLoading: false
-    });
+  const logout = async (): Promise<void> => {
+    try {
+      await signOutUser();
+      setAuthState({
+        user: null,
+        isAuthenticated: false,
+        isLoading: false
+      });
+    } catch (error) {
+      console.error('Logout error:', error);
+      // Force logout even if there's an error
+      setAuthState({
+        user: null,
+        isAuthenticated: false,
+        isLoading: false
+      });
+    }
   };
 
   const value: AuthContextValue = {
