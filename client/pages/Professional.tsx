@@ -369,11 +369,11 @@ export default function Professional() {
                           />
                         ))}
                       </div>
-                      <span className="ml-2 text-sm text-gray-600">
+                      <span className="ml-2 text-sm text-gray-400">
                         Harvard Business School
                       </span>
                     </div>
-                    <p className="text-gray-700 italic">
+                    <p className="text-gray-300 italic">
                       "Exceptional presentation on {professional.topics[0]}.
                       Engaging, knowledgeable, and perfectly tailored to our
                       audience."
@@ -390,11 +390,11 @@ export default function Professional() {
                           />
                         ))}
                       </div>
-                      <span className="ml-2 text-sm text-gray-600">
+                      <span className="ml-2 text-sm text-gray-400">
                         TechCorp Summit
                       </span>
                     </div>
-                    <p className="text-gray-700 italic">
+                    <p className="text-gray-300 italic">
                       "Outstanding workshop delivery. Clear, practical insights
                       that our team immediately implemented."
                     </p>
