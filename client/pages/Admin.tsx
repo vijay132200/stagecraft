@@ -1,26 +1,76 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import {
-  Users, MessageSquare, Settings, BarChart3, Plus, Eye, Edit,
-  Trash2, Search, Filter, Download, Sparkles, Shield, Clock,
-  CheckCircle, XCircle, AlertCircle, Mail, Phone, MapPin, Save, X
-} from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
-import { mockProfessionals, fieldsOfExpertise } from '@shared/mockData';
-import { getAnalytics, getRegistrations, getRecentVisitors, updateRegistrationStatus } from '@shared/analytics';
-import { useAuth } from '@/contexts/AuthContext';
-import { AuthHeader } from '@/components/AuthHeader';
-import { toast } from '@/hooks/use-toast';
+  Users,
+  MessageSquare,
+  Settings,
+  BarChart3,
+  Plus,
+  Eye,
+  Edit,
+  Trash2,
+  Search,
+  Filter,
+  Download,
+  Sparkles,
+  Shield,
+  Clock,
+  CheckCircle,
+  XCircle,
+  AlertCircle,
+  Mail,
+  Phone,
+  MapPin,
+  Save,
+  X,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { mockProfessionals, fieldsOfExpertise } from "@shared/mockData";
+import {
+  getAnalytics,
+  getRegistrations,
+  getRecentVisitors,
+  updateRegistrationStatus,
+} from "@shared/analytics";
+import { useAuth } from "@/contexts/AuthContext";
+import { AuthHeader } from "@/components/AuthHeader";
+import { toast } from "@/hooks/use-toast";
 import {
   getPlatformAnalytics,
   getAllUsers,
@@ -29,39 +79,46 @@ import {
   updateExpertStatus,
   getNotificationsByUserId,
   getAllBookings,
-  User
-} from '@shared/completeDatabase';
-import { debugStorageState, clearAllStorageData, getStoredPasswords } from '@shared/persistentDatabase';
+  User,
+} from "@shared/completeDatabase";
+import {
+  debugStorageState,
+  clearAllStorageData,
+  getStoredPasswords,
+} from "@shared/persistentDatabase";
 
 // Mock admin data
 const mockMessages = [
   {
-    id: '1',
-    from: 'john@university.edu',
-    subject: 'Booking Inquiry - AI Workshop',
-    message: 'Hi, we would like to book Dr. Sarah Chen for a 2-day AI workshop for our computer science students.',
-    timestamp: '2024-01-15T10:30:00Z',
-    status: 'unread',
-    type: 'booking'
+    id: "1",
+    from: "john@university.edu",
+    subject: "Booking Inquiry - AI Workshop",
+    message:
+      "Hi, we would like to book Dr. Sarah Chen for a 2-day AI workshop for our computer science students.",
+    timestamp: "2024-01-15T10:30:00Z",
+    status: "unread",
+    type: "booking",
   },
   {
-    id: '2',
-    from: 'support@stagecraft.com',
-    subject: 'Platform Feedback',
-    message: 'Great platform! Easy to find experts. Would love to see more filtering options.',
-    timestamp: '2024-01-14T15:45:00Z',
-    status: 'read',
-    type: 'feedback'
+    id: "2",
+    from: "support@stagecraft.com",
+    subject: "Platform Feedback",
+    message:
+      "Great platform! Easy to find experts. Would love to see more filtering options.",
+    timestamp: "2024-01-14T15:45:00Z",
+    status: "read",
+    type: "feedback",
   },
   {
-    id: '3',
-    from: 'maria.dance@gmail.com',
-    subject: 'Profile Update Request',
-    message: 'I need to update my availability dates and add new workshops to my profile.',
-    timestamp: '2024-01-13T09:15:00Z',
-    status: 'replied',
-    type: 'support'
-  }
+    id: "3",
+    from: "maria.dance@gmail.com",
+    subject: "Profile Update Request",
+    message:
+      "I need to update my availability dates and add new workshops to my profile.",
+    timestamp: "2024-01-13T09:15:00Z",
+    status: "replied",
+    type: "support",
+  },
 ];
 
 // Real analytics data - updated dynamically with error handling
@@ -76,10 +133,10 @@ const getRealStats = () => {
       todayVisitors: analytics.todayVisitors || 0,
       totalRegistrations: analytics.totalRegistrations || 0,
       todayRegistrations: analytics.todayRegistrations || 0,
-      lastUpdated: platformAnalytics.lastUpdated
+      lastUpdated: platformAnalytics.lastUpdated,
     };
   } catch (error) {
-    console.error('Error getting real stats:', error);
+    console.error("Error getting real stats:", error);
     // Return default values
     return {
       totalUsers: 0,
@@ -100,15 +157,15 @@ const getRealStats = () => {
       todayRegistrations: 0,
       newRegistrations: { today: 0, thisWeek: 0, thisMonth: 0 },
       bookingStats: { pending: 0, confirmed: 0, completed: 0, cancelled: 0 },
-      lastUpdated: new Date().toISOString()
+      lastUpdated: new Date().toISOString(),
     };
   }
 };
 
 export default function Admin() {
-  const [selectedTab, setSelectedTab] = useState('dashboard');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState('all');
+  const [selectedTab, setSelectedTab] = useState("dashboard");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
   const [realStats, setRealStats] = useState(getRealStats());
   const [registrations, setRegistrations] = useState(getRegistrations());
   const [recentVisitors, setRecentVisitors] = useState(getRecentVisitors());
@@ -134,9 +191,9 @@ export default function Admin() {
         setAllUsers(getAllUsers());
         setAllBookings(getAllBookings());
         setPasswords(getStoredPasswords());
-        console.log('Admin data refreshed');
+        console.log("Admin data refreshed");
       } catch (error) {
-        console.error('Error refreshing admin data:', error);
+        console.error("Error refreshing admin data:", error);
         // Set default empty states on error
         setRealStats(getRealStats()); // This has its own error handling
         setRegistrations([]);
@@ -157,7 +214,11 @@ export default function Admin() {
 
   // Expert approval functions
   const handleApproveExpert = (expertId: string) => {
-    const result = updateExpertStatus(expertId, 'approved', user?.id || 'admin');
+    const result = updateExpertStatus(
+      expertId,
+      "approved",
+      user?.id || "admin",
+    );
     if (result.success) {
       toast({
         title: "Expert Approved",
@@ -176,7 +237,11 @@ export default function Admin() {
   };
 
   const handleRejectExpert = (expertId: string) => {
-    const result = updateExpertStatus(expertId, 'rejected', user?.id || 'admin');
+    const result = updateExpertStatus(
+      expertId,
+      "rejected",
+      user?.id || "admin",
+    );
     if (result.success) {
       toast({
         title: "Expert Rejected",
@@ -198,7 +263,7 @@ export default function Admin() {
   const allExperts = [...pendingExperts, ...getAllExperts()];
 
   // Convert database experts to the format expected by the admin table
-  const databaseProfessionals = allExperts.map(expert => ({
+  const databaseProfessionals = allExperts.map((expert) => ({
     id: expert.id,
     name: expert.name,
     email: expert.email,
@@ -209,50 +274,59 @@ export default function Admin() {
     fees_min: expert.fees_min,
     fees_max: expert.fees_max,
     profile_status: expert.status,
-    photo: expert.avatar || '',
+    photo: expert.avatar || "",
     created_at: expert.createdAt,
     topics: expert.topics || [],
-    bio: expert.bio || ''
+    bio: expert.bio || "",
   }));
 
-  const filteredProfessionals = (databaseProfessionals || []).filter(prof => {
+  const filteredProfessionals = (databaseProfessionals || []).filter((prof) => {
     try {
-      const matchesSearch = (prof?.name || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-                           (prof?.email || '').toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesStatus = statusFilter === 'all' || prof?.profile_status === statusFilter;
+      const matchesSearch =
+        (prof?.name || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (prof?.email || "").toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesStatus =
+        statusFilter === "all" || prof?.profile_status === statusFilter;
       return matchesSearch && matchesStatus;
     } catch (error) {
-      console.error('Error filtering professional:', error);
+      console.error("Error filtering professional:", error);
       return false;
     }
   });
 
-  const filteredMessages = (mockMessages || []).filter(msg => {
+  const filteredMessages = (mockMessages || []).filter((msg) => {
     try {
-      return (msg?.from || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-             (msg?.subject || '').toLowerCase().includes(searchQuery.toLowerCase());
+      return (
+        (msg?.from || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (msg?.subject || "").toLowerCase().includes(searchQuery.toLowerCase())
+      );
     } catch (error) {
-      console.error('Error filtering message:', error);
+      console.error("Error filtering message:", error);
       return false;
     }
   });
 
   const getStatusBadge = (status: string) => {
     const statusConfig = {
-      approved: { color: 'bg-green-100 text-green-800', label: 'Approved' },
-      pending: { color: 'bg-yellow-100 text-yellow-800', label: 'Pending' },
-      rejected: { color: 'bg-red-100 text-red-800', label: 'Rejected' }
+      approved: { color: "bg-green-100 text-green-800", label: "Approved" },
+      pending: { color: "bg-yellow-100 text-yellow-800", label: "Pending" },
+      rejected: { color: "bg-red-100 text-red-800", label: "Rejected" },
     };
-    const config = statusConfig[status as keyof typeof statusConfig] || statusConfig.pending;
+    const config =
+      statusConfig[status as keyof typeof statusConfig] || statusConfig.pending;
     return <Badge className={config.color}>{config.label}</Badge>;
   };
 
   const getMessageStatusIcon = (status: string) => {
     switch (status) {
-      case 'unread': return <AlertCircle className="w-4 h-4 text-orange-500" />;
-      case 'read': return <Eye className="w-4 h-4 text-blue-500" />;
-      case 'replied': return <CheckCircle className="w-4 h-4 text-green-500" />;
-      default: return <AlertCircle className="w-4 h-4 text-gray-500" />;
+      case "unread":
+        return <AlertCircle className="w-4 h-4 text-orange-500" />;
+      case "read":
+        return <Eye className="w-4 h-4 text-blue-500" />;
+      case "replied":
+        return <CheckCircle className="w-4 h-4 text-green-500" />;
+      default:
+        return <AlertCircle className="w-4 h-4 text-gray-500" />;
     }
   };
 
@@ -263,7 +337,9 @@ export default function Admin() {
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8 flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2">Admin Dashboard</h1>
+            <h1 className="text-3xl font-bold text-white mb-2">
+              Admin Dashboard
+            </h1>
             <p className="text-gray-300">Manage your STAGECRAFT platform</p>
           </div>
           <div className="flex items-center space-x-4">
@@ -271,7 +347,10 @@ export default function Admin() {
               <Shield className="w-3 h-3 mr-1" />
               Admin Panel
             </Badge>
-            <Badge variant="outline" className="text-orange-400 border-orange-600">
+            <Badge
+              variant="outline"
+              className="text-orange-400 border-orange-600"
+            >
               {realStats.todayRegistrations} new registrations today
             </Badge>
             <Button
@@ -296,34 +375,56 @@ export default function Admin() {
           </div>
         </div>
 
-        <Tabs value={selectedTab} onValueChange={setSelectedTab} className="space-y-6">
+        <Tabs
+          value={selectedTab}
+          onValueChange={setSelectedTab}
+          className="space-y-6"
+        >
           <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-1">
-            <TabsTrigger value="dashboard" className="flex items-center gap-1 text-xs sm:text-sm">
+            <TabsTrigger
+              value="dashboard"
+              className="flex items-center gap-1 text-xs sm:text-sm"
+            >
               <BarChart3 className="w-3 h-3 sm:w-4 sm:h-4" />
               <span className="hidden sm:inline">Dashboard</span>
               <span className="sm:hidden">Dash</span>
             </TabsTrigger>
-            <TabsTrigger value="users" className="flex items-center gap-1 text-xs sm:text-sm">
+            <TabsTrigger
+              value="users"
+              className="flex items-center gap-1 text-xs sm:text-sm"
+            >
               <Users className="w-3 h-3 sm:w-4 sm:h-4" />
               <span className="hidden sm:inline">All Users</span>
               <span className="sm:hidden">Users</span>
             </TabsTrigger>
-            <TabsTrigger value="professionals" className="flex items-center gap-1 text-xs sm:text-sm">
+            <TabsTrigger
+              value="professionals"
+              className="flex items-center gap-1 text-xs sm:text-sm"
+            >
               <Shield className="w-3 h-3 sm:w-4 sm:h-4" />
               <span className="hidden sm:inline">Experts</span>
               <span className="sm:hidden">Experts</span>
             </TabsTrigger>
-            <TabsTrigger value="messages" className="flex items-center gap-1 text-xs sm:text-sm">
+            <TabsTrigger
+              value="messages"
+              className="flex items-center gap-1 text-xs sm:text-sm"
+            >
               <MessageSquare className="w-3 h-3 sm:w-4 sm:h-4" />
               <span className="hidden sm:inline">Messages</span>
               <span className="sm:hidden">Msgs</span>
             </TabsTrigger>
-            <TabsTrigger value="bookings" className="flex items-center gap-1 text-xs sm:text-sm">
+            <TabsTrigger
+              value="bookings"
+              className="flex items-center gap-1 text-xs sm:text-sm"
+            >
               <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
               <span className="hidden sm:inline">Bookings</span>
               <span className="sm:hidden">Book</span>
             </TabsTrigger>
-            <TabsTrigger value="settings" className="flex items-center gap-1 text-xs sm:text-sm">
+            <TabsTrigger
+              value="settings"
+              className="flex items-center gap-1 text-xs sm:text-sm"
+            >
               <Settings className="w-3 h-3 sm:w-4 sm:h-4" />
               <span className="hidden sm:inline">Settings</span>
               <span className="sm:hidden">Set</span>
@@ -337,8 +438,12 @@ export default function Admin() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-300">Total Experts</p>
-                      <p className="text-2xl font-bold text-white">{realStats.totalExperts.toLocaleString()}</p>
+                      <p className="text-sm font-medium text-gray-300">
+                        Total Experts
+                      </p>
+                      <p className="text-2xl font-bold text-white">
+                        {realStats.totalExperts.toLocaleString()}
+                      </p>
                     </div>
                     <Users className="w-8 h-8 text-blue-600" />
                   </div>
@@ -349,8 +454,12 @@ export default function Admin() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-300">Pending Approvals</p>
-                      <p className="text-2xl font-bold text-orange-600">{realStats.pendingApprovals}</p>
+                      <p className="text-sm font-medium text-gray-300">
+                        Pending Approvals
+                      </p>
+                      <p className="text-2xl font-bold text-orange-600">
+                        {realStats.pendingApprovals}
+                      </p>
                     </div>
                     <Clock className="w-8 h-8 text-orange-600" />
                   </div>
@@ -361,9 +470,15 @@ export default function Admin() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-300">Total Bookings</p>
-                      <p className="text-2xl font-bold text-green-600">{realStats.totalVisitors.toLocaleString()}</p>
-                      <p className="text-xs text-gray-400">Today: {realStats.todayVisitors}</p>
+                      <p className="text-sm font-medium text-gray-300">
+                        Total Bookings
+                      </p>
+                      <p className="text-2xl font-bold text-green-600">
+                        {realStats.totalVisitors.toLocaleString()}
+                      </p>
+                      <p className="text-xs text-gray-400">
+                        Today: {realStats.todayVisitors}
+                      </p>
                     </div>
                     <CheckCircle className="w-8 h-8 text-green-600" />
                   </div>
@@ -374,8 +489,12 @@ export default function Admin() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-300">Monthly Revenue</p>
-                      <p className="text-2xl font-bold text-purple-600">₹{realStats.monthlyRevenue.toLocaleString()}</p>
+                      <p className="text-sm font-medium text-gray-300">
+                        Monthly Revenue
+                      </p>
+                      <p className="text-2xl font-bold text-purple-600">
+                        ₹{realStats.monthlyRevenue.toLocaleString()}
+                      </p>
                     </div>
                     <BarChart3 className="w-8 h-8 text-purple-600" />
                   </div>
@@ -392,15 +511,21 @@ export default function Admin() {
                   <div className="space-y-4">
                     <div className="flex items-center space-x-3">
                       <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                      <p className="text-sm">New expert registration: Dr. Sarah Chen</p>
+                      <p className="text-sm">
+                        New expert registration: Dr. Sarah Chen
+                      </p>
                     </div>
                     <div className="flex items-center space-x-3">
                       <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                      <p className="text-sm">Booking confirmed: AI Workshop at Stanford</p>
+                      <p className="text-sm">
+                        Booking confirmed: AI Workshop at Stanford
+                      </p>
                     </div>
                     <div className="flex items-center space-x-3">
                       <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
-                      <p className="text-sm">New message from john@university.edu</p>
+                      <p className="text-sm">
+                        New message from john@university.edu
+                      </p>
                     </div>
                     <div className="flex items-center space-x-3">
                       <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
@@ -417,9 +542,14 @@ export default function Admin() {
                 <CardContent>
                   <div className="space-y-3">
                     {fieldsOfExpertise.slice(0, 5).map((field, index) => (
-                      <div key={field.id} className="flex items-center justify-between">
+                      <div
+                        key={field.id}
+                        className="flex items-center justify-between"
+                      >
                         <div className="flex items-center space-x-2">
-                          <span className="text-sm font-medium text-white">{field.name}</span>
+                          <span className="text-sm font-medium text-white">
+                            {field.name}
+                          </span>
                         </div>
                         <Badge variant="secondary">0 bookings</Badge>
                       </div>
@@ -448,7 +578,9 @@ export default function Admin() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="text-white">All Registered Users</CardTitle>
+                <CardTitle className="text-white">
+                  All Registered Users
+                </CardTitle>
                 <CardDescription className="text-gray-300">
                   Complete list of everyone who has registered on the platform
                 </CardDescription>
@@ -458,77 +590,110 @@ export default function Admin() {
                   <TableHeader>
                     <TableRow>
                       <TableHead className="min-w-[150px]">User</TableHead>
-                      <TableHead className="hidden sm:table-cell">Email</TableHead>
-                      <TableHead className="hidden md:table-cell">Password</TableHead>
-                      <TableHead className="hidden sm:table-cell">Role</TableHead>
-                      <TableHead className="hidden md:table-cell">Status</TableHead>
-                      <TableHead className="hidden lg:table-cell">Registered</TableHead>
+                      <TableHead className="hidden sm:table-cell">
+                        Email
+                      </TableHead>
+                      <TableHead className="hidden md:table-cell">
+                        Password
+                      </TableHead>
+                      <TableHead className="hidden sm:table-cell">
+                        Role
+                      </TableHead>
+                      <TableHead className="hidden md:table-cell">
+                        Status
+                      </TableHead>
+                      <TableHead className="hidden lg:table-cell">
+                        Registered
+                      </TableHead>
                       <TableHead>Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {allUsers.filter(user =>
-                      user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                      user.email.toLowerCase().includes(searchQuery.toLowerCase())
-                    ).map((user) => (
-                      <TableRow key={user.id}>
-                        <TableCell className="min-w-[150px]">
-                          <div className="flex items-center space-x-3">
-                            <Avatar className="w-8 h-8 sm:w-10 sm:h-10">
-                              <AvatarFallback className="bg-blue-600 text-white text-xs sm:text-sm">
-                                {user.name.split(' ').map(n => n[0]).join('')}
-                              </AvatarFallback>
-                            </Avatar>
-                            <div>
-                              <p className="font-medium text-white text-sm sm:text-base">{user.name}</p>
-                              <p className="text-xs sm:text-sm text-gray-300 sm:hidden">
-                                {user.email}
-                              </p>
-                              <p className="text-xs text-gray-300 md:hidden">
-                                {user.role.charAt(0).toUpperCase() + user.role.slice(1)}
-                              </p>
+                    {allUsers
+                      .filter(
+                        (user) =>
+                          user.name
+                            .toLowerCase()
+                            .includes(searchQuery.toLowerCase()) ||
+                          user.email
+                            .toLowerCase()
+                            .includes(searchQuery.toLowerCase()),
+                      )
+                      .map((user) => (
+                        <TableRow key={user.id}>
+                          <TableCell className="min-w-[150px]">
+                            <div className="flex items-center space-x-3">
+                              <Avatar className="w-8 h-8 sm:w-10 sm:h-10">
+                                <AvatarFallback className="bg-blue-600 text-white text-xs sm:text-sm">
+                                  {user.name
+                                    .split(" ")
+                                    .map((n) => n[0])
+                                    .join("")}
+                                </AvatarFallback>
+                              </Avatar>
+                              <div>
+                                <p className="font-medium text-white text-sm sm:text-base">
+                                  {user.name}
+                                </p>
+                                <p className="text-xs sm:text-sm text-gray-300 sm:hidden">
+                                  {user.email}
+                                </p>
+                                <p className="text-xs text-gray-300 md:hidden">
+                                  {user.role.charAt(0).toUpperCase() +
+                                    user.role.slice(1)}
+                                </p>
+                              </div>
                             </div>
-                          </div>
-                        </TableCell>
-                        <TableCell className="text-gray-300 hidden sm:table-cell">{user.email}</TableCell>
-                        <TableCell className="text-gray-300 font-mono text-xs hidden md:table-cell">
-                          {passwords.find(p => p.email === user.email)?.password || 'N/A'}
-                        </TableCell>
-                        <TableCell className="hidden sm:table-cell">
-                          <Badge
-                            variant={user.role === 'admin' ? 'default' : 'outline'}
-                            className={
-                              user.role === 'admin' ? 'bg-purple-600 text-white' :
-                              user.role === 'expert' ? 'bg-blue-600 text-white' :
-                              'bg-green-600 text-white'
-                            }
-                          >
-                            {user.role.charAt(0).toUpperCase() + user.role.slice(1)}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="hidden md:table-cell">{getStatusBadge(user.status)}</TableCell>
-                        <TableCell className="text-xs text-gray-300 hidden lg:table-cell">
-                          {new Date(user.createdAt).toLocaleDateString()}
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex items-center space-x-2">
-                            <Button variant="outline" size="sm">
-                              <Eye className="w-4 h-4" />
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => {
-                                setEditingUser(user);
-                                setEditDialogOpen(true);
-                              }}
+                          </TableCell>
+                          <TableCell className="text-gray-300 hidden sm:table-cell">
+                            {user.email}
+                          </TableCell>
+                          <TableCell className="text-gray-300 font-mono text-xs hidden md:table-cell">
+                            {passwords.find((p) => p.email === user.email)
+                              ?.password || "N/A"}
+                          </TableCell>
+                          <TableCell className="hidden sm:table-cell">
+                            <Badge
+                              variant={
+                                user.role === "admin" ? "default" : "outline"
+                              }
+                              className={
+                                user.role === "admin"
+                                  ? "bg-purple-600 text-white"
+                                  : user.role === "expert"
+                                    ? "bg-blue-600 text-white"
+                                    : "bg-green-600 text-white"
+                              }
                             >
-                              <Edit className="w-4 h-4" />
-                            </Button>
-                          </div>
-                        </TableCell>
-                      </TableRow>
-                    ))}
+                              {user.role.charAt(0).toUpperCase() +
+                                user.role.slice(1)}
+                            </Badge>
+                          </TableCell>
+                          <TableCell className="hidden md:table-cell">
+                            {getStatusBadge(user.status)}
+                          </TableCell>
+                          <TableCell className="text-xs text-gray-300 hidden lg:table-cell">
+                            {new Date(user.createdAt).toLocaleDateString()}
+                          </TableCell>
+                          <TableCell>
+                            <div className="flex items-center space-x-2">
+                              <Button variant="outline" size="sm">
+                                <Eye className="w-4 h-4" />
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {
+                                  setEditingUser(user);
+                                  setEditDialogOpen(true);
+                                }}
+                              >
+                                <Edit className="w-4 h-4" />
+                              </Button>
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      ))}
                   </TableBody>
                 </Table>
 
@@ -584,81 +749,120 @@ export default function Admin() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="min-w-[200px]">Professional</TableHead>
-                      <TableHead className="hidden sm:table-cell">Field</TableHead>
-                      <TableHead className="hidden md:table-cell">Location</TableHead>
-                      <TableHead className="hidden lg:table-cell">Fee Range</TableHead>
-                      <TableHead className="hidden sm:table-cell">Status</TableHead>
+                      <TableHead className="min-w-[200px]">
+                        Professional
+                      </TableHead>
+                      <TableHead className="hidden sm:table-cell">
+                        Field
+                      </TableHead>
+                      <TableHead className="hidden md:table-cell">
+                        Location
+                      </TableHead>
+                      <TableHead className="hidden lg:table-cell">
+                        Fee Range
+                      </TableHead>
+                      <TableHead className="hidden sm:table-cell">
+                        Status
+                      </TableHead>
                       <TableHead>Actions</TableHead>
                     </TableRow>
                   </TableHeader>
-                <TableBody>
-                  {filteredProfessionals.slice(0, 10).map((professional) => (
-                    <TableRow key={professional.id}>
-                      <TableCell className="min-w-[200px]">
-                        <div className="flex items-center space-x-3">
-                          <Avatar className="w-8 h-8 sm:w-10 sm:h-10">
-                            <AvatarImage src={professional.photo} alt={professional.name} />
-                            <AvatarFallback className="text-xs sm:text-sm">{professional.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-                          </Avatar>
-                          <div>
-                            <p className="font-medium text-white text-sm sm:text-base">{professional.name}</p>
-                            <p className="text-xs sm:text-sm text-gray-300">
-                              {professional.experience_years} years experience
-                            </p>
-                            <div className="sm:hidden mt-1">
-                              <Badge variant="outline" className="text-xs">
-                                {fieldsOfExpertise.find(f => f.id === professional.field_of_expertise)?.name}
-                              </Badge>
+                  <TableBody>
+                    {filteredProfessionals.slice(0, 10).map((professional) => (
+                      <TableRow key={professional.id}>
+                        <TableCell className="min-w-[200px]">
+                          <div className="flex items-center space-x-3">
+                            <Avatar className="w-8 h-8 sm:w-10 sm:h-10">
+                              <AvatarImage
+                                src={professional.photo}
+                                alt={professional.name}
+                              />
+                              <AvatarFallback className="text-xs sm:text-sm">
+                                {professional.name
+                                  .split(" ")
+                                  .map((n) => n[0])
+                                  .join("")}
+                              </AvatarFallback>
+                            </Avatar>
+                            <div>
+                              <p className="font-medium text-white text-sm sm:text-base">
+                                {professional.name}
+                              </p>
+                              <p className="text-xs sm:text-sm text-gray-300">
+                                {professional.experience_years} years experience
+                              </p>
+                              <div className="sm:hidden mt-1">
+                                <Badge variant="outline" className="text-xs">
+                                  {
+                                    fieldsOfExpertise.find(
+                                      (f) =>
+                                        f.id ===
+                                        professional.field_of_expertise,
+                                    )?.name
+                                  }
+                                </Badge>
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      </TableCell>
-                      <TableCell className="hidden sm:table-cell">
-                        <Badge variant="outline">
-                          {fieldsOfExpertise.find(f => f.id === professional.field_of_expertise)?.name}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-xs text-gray-300 hidden md:table-cell">{professional.location}</TableCell>
-                      <TableCell className="text-xs text-gray-300 hidden lg:table-cell">
-                        ��{professional.fees_min.toLocaleString()} - ₹{professional.fees_max.toLocaleString()}
-                      </TableCell>
-                      <TableCell className="hidden sm:table-cell">{getStatusBadge(professional.profile_status)}</TableCell>
-                      <TableCell>
-                        <div className="flex items-center space-x-2">
-                          {professional.profile_status === 'pending' ? (
-                            <>
-                              <Button
-                                onClick={() => handleApproveExpert(professional.id)}
-                                size="sm"
-                                className="bg-green-600 hover:bg-green-700 text-white"
-                              >
-                                <CheckCircle className="w-4 h-4" />
-                              </Button>
-                              <Button
-                                onClick={() => handleRejectExpert(professional.id)}
-                                variant="outline"
-                                size="sm"
-                                className="text-red-600 hover:text-red-700"
-                              >
-                                <XCircle className="w-4 h-4" />
-                              </Button>
-                            </>
-                          ) : (
-                            <>
-                              <Button variant="outline" size="sm">
-                                <Eye className="w-4 h-4" />
-                              </Button>
-                              <Button variant="outline" size="sm">
-                                <Edit className="w-4 h-4" />
-                              </Button>
-                            </>
-                          )}
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
+                        </TableCell>
+                        <TableCell className="hidden sm:table-cell">
+                          <Badge variant="outline">
+                            {
+                              fieldsOfExpertise.find(
+                                (f) => f.id === professional.field_of_expertise,
+                              )?.name
+                            }
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-xs text-gray-300 hidden md:table-cell">
+                          {professional.location}
+                        </TableCell>
+                        <TableCell className="text-xs text-gray-300 hidden lg:table-cell">
+                          ��{professional.fees_min.toLocaleString()} - ₹
+                          {professional.fees_max.toLocaleString()}
+                        </TableCell>
+                        <TableCell className="hidden sm:table-cell">
+                          {getStatusBadge(professional.profile_status)}
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex items-center space-x-2">
+                            {professional.profile_status === "pending" ? (
+                              <>
+                                <Button
+                                  onClick={() =>
+                                    handleApproveExpert(professional.id)
+                                  }
+                                  size="sm"
+                                  className="bg-green-600 hover:bg-green-700 text-white"
+                                >
+                                  <CheckCircle className="w-4 h-4" />
+                                </Button>
+                                <Button
+                                  onClick={() =>
+                                    handleRejectExpert(professional.id)
+                                  }
+                                  variant="outline"
+                                  size="sm"
+                                  className="text-red-600 hover:text-red-700"
+                                >
+                                  <XCircle className="w-4 h-4" />
+                                </Button>
+                              </>
+                            ) : (
+                              <>
+                                <Button variant="outline" size="sm">
+                                  <Eye className="w-4 h-4" />
+                                </Button>
+                                <Button variant="outline" size="sm">
+                                  <Edit className="w-4 h-4" />
+                                </Button>
+                              </>
+                            )}
+                          </div>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
                 </Table>
               </div>
             </Card>
@@ -686,18 +890,27 @@ export default function Admin() {
               <CardContent className="p-0">
                 <div className="divide-y">
                   {filteredMessages.map((message) => (
-                    <div key={message.id} className="p-4 hover:bg-gray-50 cursor-pointer">
+                    <div
+                      key={message.id}
+                      className="p-4 hover:bg-gray-50 cursor-pointer"
+                    >
                       <div className="flex items-start justify-between">
                         <div className="flex-1">
                           <div className="flex items-center space-x-2 mb-1">
                             {getMessageStatusIcon(message.status)}
-                            <span className="font-medium text-sm">{message.from}</span>
+                            <span className="font-medium text-sm">
+                              {message.from}
+                            </span>
                             <Badge variant="outline" className="text-xs">
                               {message.type}
                             </Badge>
                           </div>
-                          <h4 className="font-medium text-gray-900 mb-1">{message.subject}</h4>
-                          <p className="text-sm text-gray-600 line-clamp-2">{message.message}</p>
+                          <h4 className="font-medium text-gray-900 mb-1">
+                            {message.subject}
+                          </h4>
+                          <p className="text-sm text-gray-600 line-clamp-2">
+                            {message.message}
+                          </p>
                         </div>
                         <div className="text-xs text-gray-500 ml-4">
                           {new Date(message.timestamp).toLocaleDateString()}
@@ -715,13 +928,17 @@ export default function Admin() {
             <Card>
               <CardHeader>
                 <CardTitle>Recent Bookings</CardTitle>
-                <CardDescription>Manage and track all booking requests</CardDescription>
+                <CardDescription>
+                  Manage and track all booking requests
+                </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="text-center py-8 text-gray-500">
                   <Clock className="w-12 h-12 mx-auto mb-4 text-gray-400" />
                   <p>Booking management system would be implemented here.</p>
-                  <p className="text-sm mt-2">This requires backend integration with a real database.</p>
+                  <p className="text-sm mt-2">
+                    This requires backend integration with a real database.
+                  </p>
                 </div>
               </CardContent>
             </Card>
@@ -744,7 +961,9 @@ export default function Admin() {
                     <Input defaultValue="admin@stagecraft.com" />
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Platform Fee (%)</label>
+                    <label className="text-sm font-medium">
+                      Platform Fee (%)
+                    </label>
                     <Input defaultValue="10" type="number" />
                   </div>
                   <Button>Save Settings</Button>
@@ -796,37 +1015,53 @@ export default function Admin() {
           {editingUser && (
             <div className="space-y-4">
               <div>
-                <Label htmlFor="name" className="text-sm font-medium">Name</Label>
+                <Label htmlFor="name" className="text-sm font-medium">
+                  Name
+                </Label>
                 <Input
                   id="name"
                   defaultValue={editingUser.name}
                   className="mt-1"
-                  onChange={(e) => setEditingUser({...editingUser, name: e.target.value})}
+                  onChange={(e) =>
+                    setEditingUser({ ...editingUser, name: e.target.value })
+                  }
                 />
               </div>
               <div>
-                <Label htmlFor="email" className="text-sm font-medium">Email</Label>
+                <Label htmlFor="email" className="text-sm font-medium">
+                  Email
+                </Label>
                 <Input
                   id="email"
                   defaultValue={editingUser.email}
                   className="mt-1"
-                  onChange={(e) => setEditingUser({...editingUser, email: e.target.value})}
+                  onChange={(e) =>
+                    setEditingUser({ ...editingUser, email: e.target.value })
+                  }
                 />
               </div>
               <div>
-                <Label htmlFor="phone" className="text-sm font-medium">Phone</Label>
+                <Label htmlFor="phone" className="text-sm font-medium">
+                  Phone
+                </Label>
                 <Input
                   id="phone"
-                  defaultValue={editingUser.phone || ''}
+                  defaultValue={editingUser.phone || ""}
                   className="mt-1"
-                  onChange={(e) => setEditingUser({...editingUser, phone: e.target.value})}
+                  onChange={(e) =>
+                    setEditingUser({ ...editingUser, phone: e.target.value })
+                  }
                 />
               </div>
               <div>
-                <Label htmlFor="role" className="text-sm font-medium">Role</Label>
+                <Label htmlFor="role" className="text-sm font-medium">
+                  Role
+                </Label>
                 <Select
                   defaultValue={editingUser.role}
-                  onValueChange={(value) => setEditingUser({...editingUser, role: value as any})}
+                  onValueChange={(value) =>
+                    setEditingUser({ ...editingUser, role: value as any })
+                  }
                 >
                   <SelectTrigger className="mt-1">
                     <SelectValue />
@@ -839,10 +1074,14 @@ export default function Admin() {
                 </Select>
               </div>
               <div>
-                <Label htmlFor="status" className="text-sm font-medium">Status</Label>
+                <Label htmlFor="status" className="text-sm font-medium">
+                  Status
+                </Label>
                 <Select
                   defaultValue={editingUser.status}
-                  onValueChange={(value) => setEditingUser({...editingUser, status: value as any})}
+                  onValueChange={(value) =>
+                    setEditingUser({ ...editingUser, status: value as any })
+                  }
                 >
                   <SelectTrigger className="mt-1">
                     <SelectValue />
