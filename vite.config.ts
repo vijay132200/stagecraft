@@ -15,6 +15,17 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     outDir: "dist/spa",
+    chunkSizeWarningLimit: 1000,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom'],
+          ui: ['@radix-ui/react-dialog', '@radix-ui/react-select', '@radix-ui/react-tabs'],
+          router: ['react-router-dom'],
+          utils: ['clsx', 'tailwind-merge']
+        }
+      }
+    }
   },
   plugins: [react(), expressPlugin()],
   resolve: {
