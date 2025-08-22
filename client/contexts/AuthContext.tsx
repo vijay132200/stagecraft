@@ -99,23 +99,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = async (credentials: LoginCredentials): Promise<{ success: boolean; error?: string }> => {
     try {
-      const result = dbLoginUser(credentials);
+      setAuthState(prev => ({ ...prev, isLoading: true }));
+
+      const result = await signInUser(credentials);
 
       if (result.success && result.user) {
-        // Generate a simple token for session management
-        const token = Date.now().toString(36) + Math.random().toString(36);
-        saveTokenToStorage(token);
-
+        const user = await getCurrentUser();
         setAuthState({
-          user: result.user,
-          isAuthenticated: true,
+          user,
+          isAuthenticated: !!user,
           isLoading: false
         });
         return { success: true };
       } else {
+        setAuthState(prev => ({ ...prev, isLoading: false }));
         return { success: false, error: result.error };
       }
     } catch (error) {
+      setAuthState(prev => ({ ...prev, isLoading: false }));
       return { success: false, error: 'Login failed' };
     }
   };
