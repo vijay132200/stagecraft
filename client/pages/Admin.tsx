@@ -124,16 +124,28 @@ export default function Admin() {
 
   // Force refresh data when component mounts and every 30 seconds
   useEffect(() => {
-    // Initial load
+    // Initial load with error handling
     const refreshData = () => {
-      setRealStats(getRealStats());
-      setRegistrations(getRegistrations());
-      setRecentVisitors(getRecentVisitors());
-      setPendingExperts(getPendingExperts());
-      setAllUsers(getAllUsers());
-      setAllBookings(getAllBookings());
-      setPasswords(getStoredPasswords());
-      console.log('Admin data refreshed');
+      try {
+        setRealStats(getRealStats());
+        setRegistrations(getRegistrations());
+        setRecentVisitors(getRecentVisitors());
+        setPendingExperts(getPendingExperts());
+        setAllUsers(getAllUsers());
+        setAllBookings(getAllBookings());
+        setPasswords(getStoredPasswords());
+        console.log('Admin data refreshed');
+      } catch (error) {
+        console.error('Error refreshing admin data:', error);
+        // Set default empty states on error
+        setRealStats(getRealStats()); // This has its own error handling
+        setRegistrations([]);
+        setRecentVisitors([]);
+        setPendingExperts([]);
+        setAllUsers([]);
+        setAllBookings([]);
+        setPasswords([]);
+      }
     };
 
     refreshData(); // Load immediately
