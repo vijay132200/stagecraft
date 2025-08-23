@@ -17,14 +17,23 @@ The following has been set up for you:
 
 ## 🚀 Next Steps (Required)
 
-### Step 1: Set Up Database Tables
+### Step 1: Fix Database Schema Issues
+
+**If you're getting "relation 'users' already exists" error:**
 
 1. Go to your Supabase project dashboard at [supabase.com](https://supabase.com)
 2. Navigate to **SQL Editor**
 3. Create a new query
-4. Copy the entire contents of `database/schema.sql` file
+4. Copy the entire contents of `database/fix_schema_collision.sql` file
 5. Paste it into the SQL Editor
 6. Click **Run** to execute the script
+
+This will clean up any conflicting tables and create a fresh, correct schema.
+
+**For fresh installations:**
+
+1. Use `database/schema.sql` instead of the fix script above
+2. Follow the same steps to run it in the SQL Editor
 
 This will create all necessary tables, indexes, and security policies.
 
