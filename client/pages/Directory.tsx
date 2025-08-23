@@ -31,14 +31,17 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import {
-  mockProfessionals,
   fieldsOfExpertise,
-  searchProfessionals,
 } from "@shared/mockData";
-import { getAllExperts, searchExperts } from "@shared/completeDatabase";
-import { Professional } from "@shared/types";
+import {
+  getExperts,
+  trackEvent,
+  DatabaseExpert
+} from "@shared/supabaseIntegration";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function Directory() {
+  const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(searchParams.get("q") || "");
   const [selectedField, setSelectedField] = useState(
@@ -48,6 +51,9 @@ export default function Directory() {
   const [feeRange, setFeeRange] = useState([0, 2000000]);
   const [sortBy, setSortBy] = useState("experience");
   const [availabilityFilter, setAvailabilityFilter] = useState("all");
+  const [experts, setExperts] = useState<DatabaseExpert[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [dateFilter, setDateFilter] = useState("");
 
   // Filter professionals based on current filters
