@@ -478,53 +478,55 @@ export default function Professional() {
 
                 {/* Availability Status */}
                 <div
-                  className={`p-4 rounded-lg border-2 ${professional.currently_available ? "bg-green-50 border-green-200" : "bg-orange-50 border-orange-200"}`}
+                  className={`p-4 rounded-lg border-2 ${professional.availability === "available" ? "bg-green-50 border-green-200" : "bg-orange-50 border-orange-200"}`}
                 >
                   <div className="flex items-center mb-2">
                     <div
-                      className={`w-3 h-3 rounded-full mr-2 ${professional.currently_available ? "bg-green-500" : "bg-orange-500"}`}
+                      className={`w-3 h-3 rounded-full mr-2 ${professional.availability === "available" ? "bg-green-500" : "bg-orange-500"}`}
                     ></div>
                     <span
-                      className={`font-medium ${professional.currently_available ? "text-green-800" : "text-orange-800"}`}
+                      className={`font-medium ${professional.availability === "available" ? "text-green-800" : "text-orange-800"}`}
                     >
-                      {professional.currently_available
+                      {professional.availability === "available"
                         ? "Currently Available"
-                        : "Currently Busy"}
+                        : professional.availability === "busy"
+                          ? "Currently Busy"
+                          : "Unavailable"}
                     </span>
                   </div>
                   <div className="text-sm text-gray-300 space-y-1">
-                    {professional.currently_available ? (
+                    {professional.availability === "available" ? (
                       <p>
                         Available until{" "}
-                        {professional.available_until
+                        {professional.availability_end
                           ? new Date(
-                              professional.available_until,
+                              professional.availability_end,
                             ).toLocaleDateString("en-IN", {
                               day: "numeric",
                               month: "long",
                               year: "numeric",
                             })
-                          : "TBD"}
+                          : "Contact for availability"}
                       </p>
                     ) : (
                       <>
                         <p>
                           Next available:{" "}
-                          {professional.next_available_date
+                          {professional.availability_start
                             ? new Date(
-                                professional.next_available_date,
+                                professional.availability_start,
                               ).toLocaleDateString("en-IN", {
                                 day: "numeric",
                                 month: "long",
                                 year: "numeric",
                               })
-                            : "TBD"}
+                            : "Contact for availability"}
                         </p>
-                        {professional.available_until && (
+                        {professional.availability_end && (
                           <p>
                             Available until:{" "}
                             {new Date(
-                              professional.available_until,
+                              professional.availability_end,
                             ).toLocaleDateString("en-IN", {
                               day: "numeric",
                               month: "long",
