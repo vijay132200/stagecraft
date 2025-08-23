@@ -61,6 +61,7 @@ export default function Professional() {
     audienceSize: '',
     budgetRange: ''
   });
+  const [similarExperts, setSimilarExperts] = useState([]);
 
   // Fetch expert data from Supabase
   useEffect(() => {
@@ -81,6 +82,19 @@ export default function Professional() {
             expertName: result.expert.name,
             userId: user?.id
           });
+
+          // Fetch similar experts
+          const similarResult = await getExperts({
+            status: 'approved',
+            field: result.expert.field_of_expertise
+          });
+          if (similarResult.success) {
+            // Filter out current expert and limit to 2
+            const similar = similarResult.experts
+              .filter(expert => expert.id !== id)
+              .slice(0, 2);
+            setSimilarExperts(similar);
+          }
         } else {
           setError(result.error || 'Expert not found');
         }
