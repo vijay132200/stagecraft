@@ -757,15 +757,7 @@ export default function Professional() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  {mockProfessionals
-                    .filter(
-                      (p) =>
-                        p.id !== professional.id &&
-                        p.field_of_expertise ===
-                          professional.field_of_expertise,
-                    )
-                    .slice(0, 2)
-                    .map((expert) => (
+                  {similarExperts.map((expert) => (
                       <Link
                         key={expert.id}
                         to={`/professional/${expert.id}`}
@@ -773,7 +765,7 @@ export default function Professional() {
                       >
                         <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-800 transition-colors">
                           <Avatar className="w-12 h-12">
-                            <AvatarImage src={expert.photo} alt={expert.name} />
+                            <AvatarImage src={expert.avatar} alt={expert.name} />
                             <AvatarFallback>
                               {expert.name
                                 .split(" ")
@@ -786,7 +778,7 @@ export default function Professional() {
                               {expert.name}
                             </p>
                             <p className="text-xs text-gray-400 truncate">
-                              {expert.topics[0]}
+                              {expert.topics?.[0] || expert.field_of_expertise}
                             </p>
                           </div>
                         </div>
