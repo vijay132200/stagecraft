@@ -87,7 +87,7 @@ router.post('/auth/login', (req, res) => {
   }
 });
 
-router.post('/auth/register', (req, res) => {
+router.post('/auth/register', async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
     const result = registerUser({ name, email, password, role });
