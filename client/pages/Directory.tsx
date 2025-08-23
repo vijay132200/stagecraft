@@ -497,7 +497,7 @@ export default function Directory() {
                       <CardContent className="p-0">
                         <div className="relative">
                           <img
-                            src={professional.photo}
+                            src={professional.avatar || "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIyNCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwLCA2MCkiPjxzdmcgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggZD0iTTIwIDIxdi0yYTQgNCAwIDAgMC00LTRIOGE0IDQgMCAwIDAtNCA0djIiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjciIHI9IjQiLz48L3N2Zz48L2c+PC9zdmc+"}
                             alt={professional.name}
                             className="w-full h-48 object-cover"
                           />
@@ -545,7 +545,7 @@ export default function Directory() {
                             )}
                             <div className="flex items-center text-sm">
                               <div
-                                className={`w-2 h-2 rounded-full mr-2 ${professional.currently_available ? "bg-green-500" : "bg-orange-500"}`}
+                                className={`w-2 h-2 rounded-full mr-2 ${professional.availability === "available" ? "bg-green-500" : "bg-orange-500"}`}
                               ></div>
                               <span
                                 className={`font-medium ${professional.currently_available ? "text-green-700" : "text-orange-700"}`}
