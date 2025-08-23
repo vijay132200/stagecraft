@@ -94,9 +94,44 @@ export default function Professional() {
     fetchExpert();
   }, [id, user?.id]);
 
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-black text-white flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
+          <h1 className="text-xl font-bold text-white mb-2">
+            Loading expert profile...
+          </h1>
+          <p className="text-gray-300">Please wait</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-black text-white flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-white mb-4">
+            Error loading profile
+          </h1>
+          <p className="text-gray-300 mb-4">{error}</p>
+          <div className="space-x-4">
+            <Button onClick={() => window.location.reload()}>
+              Try Again
+            </Button>
+            <Link to="/directory">
+              <Button variant="outline">Back to Directory</Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (!professional) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen bg-black text-white flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-white mb-4">
             Professional not found
@@ -233,7 +268,7 @@ export default function Professional() {
                   <div className="flex-shrink-0">
                     <Avatar className="w-32 h-32">
                       <AvatarImage
-                        src={professional.photo}
+                        src={professional.avatar || "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIyNCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwLCA2MCkiPjxzdmcgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggZD0iTTIwIDIxdi0yYTQgNCAwIDAgMC00LTRIOGE0IDQgMCAwIDAtNCA0djIiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjciIHI9IjQiLz48L3N2Zz48L2c+PC9zdmc+"}
                         alt={professional.name}
                       />
                       <AvatarFallback className="text-2xl">
