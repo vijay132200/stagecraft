@@ -162,8 +162,8 @@ export default function Directory() {
 
   const locations = [
     ...new Set(
-      mockProfessionals.map(
-        (p) => p.location.split(",")[1]?.trim() || p.location,
+      experts.map(
+        (expert) => expert.location.split(",")[1]?.trim() || expert.location,
       ),
     ),
   ];
