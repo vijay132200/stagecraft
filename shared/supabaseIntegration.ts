@@ -451,32 +451,62 @@ export async function getAnalytics() {
 // Database initialization
 export async function initializeDatabase() {
   try {
-    console.log('Checking Supabase connection...');
-    
-    // Test connection
+    console.log('🔍 Checking Supabase connection...');
+
+    // Test basic connection first
+    try {
+      const { error: connectionError } = await supabase.auth.getSession();
+      if (connectionError && !connectionError.message.includes('session')) {
+        throw connectionError;
+      }
+    } catch (connError: any) {
+      console.error('❌ Supabase connection failed:', connError);
+      return {
+        success: false,
+        error: 'Failed to connect to Supabase. Please check your credentials.',
+        details: connError.message
+      };
+    }
+
+    // Test if database tables exist
     const { data, error } = await supabase
       .from('users')
       .select('count')
       .limit(1);
 
     if (error) {
-      console.error('Database connection error:', error);
-      return { 
-        success: false, 
-        error: 'Database tables not found. Please run the schema.sql file in your Supabase SQL Editor.',
-        details: error.message
-      };
+      if (error.message.includes('relation "users" does not exist')) {
+        console.warn('⚠️  Database tables not found. Please run the schema.sql file in your Supabase SQL Editor.');
+        return {
+          success: false,
+          error: 'Database tables not found. Please run the schema.sql file in your Supabase SQL Editor.',
+          details: 'Tables need to be created'
+        };
+      } else {
+        console.error('❌ Database error:', error);
+        return {
+          success: false,
+          error: 'Database connection error: ' + error.message,
+          details: error.message
+        };
+      }
     }
 
-    console.log('Database connection successful!');
-    
-    // Track initialization
-    await trackEvent('database_initialized');
-    
+    console.log('✅ Database connection successful!');
+
+    // Track initialization (safe)
+    trackEvent('database_initialized').catch(() => {
+      console.warn('⚠️  Analytics tracking not available - this is normal if analytics table is not set up yet');
+    });
+
     return { success: true };
   } catch (error: any) {
-    console.error('Database initialization error:', error);
-    return { success: false, error: error.message };
+    console.error('❌ Database initialization error:', error);
+    return {
+      success: false,
+      error: 'Database initialization failed: ' + (error.message || String(error)),
+      details: error.message || String(error)
+    };
   }
 }
 

@@ -42,11 +42,21 @@ function AnalyticsTracker() {
         if (result.success) {
           console.log('✅ Supabase connection established');
         } else {
-          console.error('❌ Supabase connection failed:', result.error);
-          console.error('Please check your .env.local file and database setup');
+          console.warn('⚠️  Supabase setup incomplete:', result.error);
+
+          if (result.details === 'Tables need to be created') {
+            console.log('📋 Next steps:');
+            console.log('1. Go to your Supabase dashboard');
+            console.log('2. Open the SQL Editor');
+            console.log('3. Run the schema.sql file to create tables');
+            console.log('4. Refresh this page');
+          } else {
+            console.log('🔧 Please check your .env.local file and Supabase configuration');
+          }
         }
       } catch (error) {
-        console.error('❌ Database initialization error:', error);
+        console.warn('⚠️  Database initialization error:', error);
+        console.log('🔧 The app will still work, but some features may be limited');
       }
     };
 
