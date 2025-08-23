@@ -40,7 +40,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { fieldsOfExpertise } from "@shared/mockData";
-import { getExpertById, trackEvent, createBooking } from "@shared/supabaseIntegration";
+import { getExpertById, getExperts, trackEvent, createBooking } from "@shared/supabaseIntegration";
 import { useAuth } from "@/contexts/AuthContext";
 
 export default function Professional() {

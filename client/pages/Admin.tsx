@@ -900,7 +900,7 @@ export default function Admin() {
                   Cancel
                 </Button>
                 <Button
-                  onClick={() => {
+                  onClick={async () => {
                     // Here you would typically save to the database
                     toast({
                       title: "User Updated",
