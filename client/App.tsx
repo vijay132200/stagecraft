@@ -27,18 +27,26 @@ import NotFound from "./pages/NotFound";
 const queryClient = new QueryClient();
 
 // Analytics tracking component
-function AnalyticsTracker() {
+const AnalyticsTracker = React.memo(() => {
   const location = useLocation();
 
   useEffect(() => {
-    trackPageVisit(location.pathname);
+    try {
+      trackPageVisit(location.pathname);
+    } catch (error) {
+      console.warn('Analytics tracking failed:', error);
+    }
   }, [location]);
 
   // Initialize database connection on app start
   useEffect(() => {
+    let isMounted = true;
+
     const checkDatabase = async () => {
       try {
         const result = await initializeDatabase();
+        if (!isMounted) return;
+
         if (result.success) {
           console.log('✅ Supabase connection established');
         } else {
@@ -55,46 +63,58 @@ function AnalyticsTracker() {
           }
         }
       } catch (error) {
-        console.warn('⚠️  Database initialization error:', error);
-        console.log('🔧 The app will still work, but some features may be limited');
+        if (isMounted) {
+          console.warn('⚠️  Database initialization error:', error);
+          console.log('🔧 The app will still work, but some features may be limited');
+        }
       }
     };
 
     checkDatabase();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   return null;
-}
+});
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <AuthProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <AnalyticsTracker />
-          <ChatSystem currentUserId="user-1" currentUserType="client" />
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/directory" element={<Directory />} />
-            <Route path="/professional/:id" element={<Professional />} />
-            <Route path="/submit" element={<Submit />} />
-            <Route path="/admin" element={<Admin />} />
-            <Route path="/download-manual" element={<DownloadManual />} />
-            <Route path="/how-it-works" element={<HowItWorks />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/expert-profile" element={<ExpertProfile />} />
-            <Route path="/client-profile" element={<ClientProfile />} />
-            <Route path="/help" element={<HelpPage />} />
-            <Route path="/privacy" element={<PrivacyPage />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </AuthProvider>
-    </TooltipProvider>
-  </QueryClientProvider>
+const App = () => {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <AuthProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <AnalyticsTracker />
+            <ChatSystem currentUserId="user-1" currentUserType="client" />
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/directory" element={<Directory />} />
+              <Route path="/professional/:id" element={<Professional />} />
+              <Route path="/submit" element={<Submit />} />
+              <Route path="/admin" element={<Admin />} />
+              <Route path="/download-manual" element={<DownloadManual />} />
+              <Route path="/how-it-works" element={<HowItWorks />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/expert-profile" element={<ExpertProfile />} />
+              <Route path="/client-profile" element={<ClientProfile />} />
+              <Route path="/help" element={<HelpPage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+};
+
+createRoot(document.getElementById("root")!).render(
+  <ErrorBoundary>
+    <App />
+  </ErrorBoundary>
 );
-
-createRoot(document.getElementById("root")!).render(<App />);
