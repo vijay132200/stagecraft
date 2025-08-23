@@ -121,15 +121,43 @@ export default function Admin() {
   // Force refresh data when component mounts and every 30 seconds
   useEffect(() => {
     // Initial load
-    const refreshData = () => {
-      setRealStats(getRealStats());
-      setRegistrations(getRegistrations());
-      setRecentVisitors(getRecentVisitors());
-      setPendingExperts(getPendingExperts());
-      setAllUsers(getAllUsers());
-      setAllBookings(getAllBookings());
-      setPasswords(getStoredPasswords());
-      console.log('Admin data refreshed');
+    const refreshData = async () => {
+      try {
+        setLoading(true);
+
+        // Fetch all data in parallel
+        const [statsResult, usersResult, expertsResult, pendingResult, bookingsResult] = await Promise.all([
+          getRealStats(),
+          getUsers(),
+          getExperts({ status: 'approved' }),
+          getExperts({ status: 'pending' }),
+          getBookings()
+        ]);
+
+        setRealStats(statsResult);
+
+        if (usersResult.success) {
+          setAllUsers(usersResult.users);
+        }
+
+        if (expertsResult.success) {
+          setAllExperts(expertsResult.experts);
+        }
+
+        if (pendingResult.success) {
+          setPendingExperts(pendingResult.experts);
+        }
+
+        if (bookingsResult.success) {
+          setAllBookings(bookingsResult.bookings);
+        }
+
+        console.log('Admin data refreshed from Supabase');
+      } catch (error) {
+        console.error('Failed to refresh admin data:', error);
+      } finally {
+        setLoading(false);
+      }
     };
 
     refreshData(); // Load immediately
