@@ -67,7 +67,7 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
   const onLogin = async (data: LoginForm) => {
     setIsLoading(true);
     try {
-      const result = await login(data);
+      const result = await login(data.email, data.password);
       if (result.success) {
         toast({
           title: "Welcome back!",
