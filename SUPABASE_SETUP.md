@@ -17,14 +17,23 @@ The following has been set up for you:
 
 ## 🚀 Next Steps (Required)
 
-### Step 1: Set Up Database Tables
+### Step 1: Fix Database Schema Issues
+
+**If you're getting "relation 'users' already exists" error:**
 
 1. Go to your Supabase project dashboard at [supabase.com](https://supabase.com)
 2. Navigate to **SQL Editor**
 3. Create a new query
-4. Copy the entire contents of `database/schema.sql` file
+4. Copy the entire contents of `database/fix_schema_collision.sql` file
 5. Paste it into the SQL Editor
 6. Click **Run** to execute the script
+
+This will clean up any conflicting tables and create a fresh, correct schema.
+
+**For fresh installations:**
+
+1. Use `database/schema.sql` instead of the fix script above
+2. Follow the same steps to run it in the SQL Editor
 
 This will create all necessary tables, indexes, and security policies.
 
@@ -51,22 +60,26 @@ The database schema already includes RLS policies, but you may need to adjust th
 ## 🧪 Testing Checklist
 
 ### Authentication Flow
+
 - [ ] Register a new user account
 - [ ] Login with the account
 - [ ] Logout functionality
 
 ### Expert Directory
+
 - [ ] Browse experts in the directory
 - [ ] Search for experts
 - [ ] Filter by field/location
 - [ ] View individual expert profiles
 
 ### Booking System
+
 - [ ] Fill out a booking form for an expert
 - [ ] Submit the booking request
 - [ ] Check that booking appears in admin dashboard
 
 ### Admin Features
+
 - [ ] Login as admin (use sample account below)
 - [ ] View dashboard statistics
 - [ ] Approve/reject pending experts
@@ -77,16 +90,19 @@ The database schema already includes RLS policies, but you may need to adjust th
 If you want to test with sample data, you can manually create these accounts or run the initialization script:
 
 ### Admin Account
+
 - **Email**: admin@stagecraft.com
 - **Password**: admin123
 - **Role**: Admin
 
 ### Expert Account
+
 - **Email**: sarah.chen@example.com
 - **Password**: expert123
 - **Role**: Expert
 
 ### Client Account
+
 - **Email**: john.doe@company.com
 - **Password**: client123
 - **Role**: Client
@@ -99,8 +115,8 @@ To populate your database with sample experts and users for testing:
 2. Run the following command:
 
 ```javascript
-import { initializeSupabaseData } from './shared/initializeDatabase';
-initializeSupabaseData().then(result => console.log(result));
+import { initializeSupabaseData } from "./shared/initializeDatabase";
+initializeSupabaseData().then((result) => console.log(result));
 ```
 
 Or create a temporary script to run this initialization.
@@ -108,21 +124,25 @@ Or create a temporary script to run this initialization.
 ## 🔍 Troubleshooting
 
 ### Connection Issues
+
 - Verify your `.env.local` file has the correct Supabase URL and key
 - Check that your Supabase project is active
 - Ensure you've run the database schema
 
 ### Authentication Issues
+
 - Make sure email confirmation is disabled for testing
 - Check that the auth provider is enabled
 - Verify the redirect URLs are configured
 
 ### Data Not Showing
+
 - Confirm the database tables were created successfully
 - Check RLS policies are not blocking access
 - Verify the user has the correct role permissions
 
 ### Console Errors
+
 - Check browser developer console for specific error messages
 - Look for any CORS or network errors
 - Verify API requests are being made to the correct endpoints
