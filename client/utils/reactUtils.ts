@@ -1,4 +1,5 @@
 // React utilities to prevent DOM manipulation errors
+import * as React from 'react';
 
 let keyCounter = 0;
 
