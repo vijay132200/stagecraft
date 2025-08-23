@@ -36,20 +36,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   // Check for existing session on mount
   useEffect(() => {
+    let isMounted = true; // Track if component is still mounted
+
     const initializeAuth = async () => {
       try {
         const result = await getCurrentUser();
-        if (result.success) {
+        if (isMounted && result.success) {
           setUser(result.user);
           setProfile(result.profile);
         }
       } catch (error) {
-        console.warn('Auth initialization failed:', error);
-        // Set to unauthenticated state
-        setUser(null);
-        setProfile(null);
+        if (isMounted) {
+          console.warn('Auth initialization failed:', error);
+          setUser(null);
+          setProfile(null);
+        }
       } finally {
-        setIsLoading(false);
+        if (isMounted) {
+          setIsLoading(false);
+        }
       }
     };
 
@@ -58,6 +63,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, session) => {
+        if (!isMounted) return; // Prevent state updates after unmount
+
         try {
           if (event === 'SIGNED_IN' && session?.user) {
             setUser(session.user);
@@ -70,51 +77,80 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 .eq('id', session.user.id)
                 .single();
 
-              if (error && !error.message.includes('No rows')) {
-                console.warn('Profile fetch error:', error);
+              if (isMounted) {
+                if (error && !error.message.includes('No rows')) {
+                  console.warn('Profile fetch error:', error);
+                }
+                setProfile(profile || null);
               }
-              setProfile(profile || null);
             } catch (profileError) {
-              console.warn('Failed to fetch user profile:', profileError);
-              setProfile(null);
+              if (isMounted) {
+                console.warn('Failed to fetch user profile:', profileError);
+                setProfile(null);
+              }
             }
 
-            // Track sign in (with safe error handling)
-            trackEvent('user_signed_in', { userId: session.user.id }).catch(console.warn);
+            // Track sign in (with safe error handling) - non-blocking
+            if (isMounted) {
+              trackEvent('user_signed_in', { userId: session.user.id }).catch(() => {
+                // Silent fail for tracking
+              });
+            }
           } else if (event === 'SIGNED_OUT') {
-            setUser(null);
-            setProfile(null);
-            // Track sign out (with safe error handling)
-            trackEvent('user_signed_out').catch(console.warn);
+            if (isMounted) {
+              setUser(null);
+              setProfile(null);
+              // Track sign out (with safe error handling) - non-blocking
+              trackEvent('user_signed_out').catch(() => {
+                // Silent fail for tracking
+              });
+            }
           }
         } catch (error) {
-          console.warn('Auth state change error:', error);
+          if (isMounted) {
+            console.warn('Auth state change error:', error);
+          }
         } finally {
-          setIsLoading(false);
+          if (isMounted) {
+            setIsLoading(false);
+          }
         }
       }
     );
 
-    return () => subscription.unsubscribe();
+    return () => {
+      isMounted = false; // Mark as unmounted
+      subscription.unsubscribe();
+    };
   }, []);
 
   const login = async (email: string, password: string): Promise<{ success: boolean; error?: string }> => {
+    let isCancelled = false;
+
     try {
       setIsLoading(true);
       const result = await signInWithEmail(email, password);
 
+      if (isCancelled) return { success: false, error: 'Operation cancelled' };
+
       if (result.success && result.user) {
         setUser(result.user);
         setProfile(result.profile);
-        await trackEvent('user_login', { userId: result.user.id });
+        // Track login - non-blocking
+        trackEvent('user_login', { userId: result.user.id }).catch(() => {
+          // Silent fail for tracking
+        });
         return { success: true };
       } else {
         return { success: false, error: result.error };
       }
     } catch (error: any) {
+      if (isCancelled) return { success: false, error: 'Operation cancelled' };
       return { success: false, error: error.message || 'Login failed' };
     } finally {
-      setIsLoading(false);
+      if (!isCancelled) {
+        setIsLoading(false);
+      }
     }
   };
 
@@ -125,6 +161,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     role: 'admin' | 'expert' | 'client';
     phone?: string;
   }): Promise<{ success: boolean; error?: string }> => {
+    let isCancelled = false;
+
     try {
       setIsLoading(true);
       const result = await signUpWithEmail(data.email, data.password, {
@@ -133,10 +171,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         phone: data.phone
       });
 
+      if (isCancelled) return { success: false, error: 'Operation cancelled' };
+
       if (result.success && result.user) {
         setUser(result.user);
         setProfile(result.profile);
-        await trackEvent('user_register', { userId: result.user.id, role: data.role });
+
+        // Track registration - non-blocking
+        trackEvent('user_register', { userId: result.user.id, role: data.role }).catch(() => {
+          // Silent fail for tracking
+        });
 
         if (result.needsEmailVerification) {
           return {
@@ -150,23 +194,38 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return { success: false, error: result.error };
       }
     } catch (error: any) {
+      if (isCancelled) return { success: false, error: 'Operation cancelled' };
       return { success: false, error: error.message || 'Registration failed' };
     } finally {
-      setIsLoading(false);
+      if (!isCancelled) {
+        setIsLoading(false);
+      }
     }
   };
 
   const logout = async () => {
+    let isCancelled = false;
+
     try {
       setIsLoading(true);
       await signOut();
-      setUser(null);
-      setProfile(null);
-      await trackEvent('user_logout');
+
+      if (!isCancelled) {
+        setUser(null);
+        setProfile(null);
+        // Track logout - non-blocking
+        trackEvent('user_logout').catch(() => {
+          // Silent fail for tracking
+        });
+      }
     } catch (error) {
-      console.error('Logout error:', error);
+      if (!isCancelled) {
+        console.error('Logout error:', error);
+      }
     } finally {
-      setIsLoading(false);
+      if (!isCancelled) {
+        setIsLoading(false);
+      }
     }
   };
 
@@ -187,10 +246,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function useAuth() {
+export const useAuth = () => {
   const context = useContext(AuthContext);
   if (context === undefined) {
     throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;
-}
+};
