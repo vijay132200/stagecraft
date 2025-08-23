@@ -30,7 +30,35 @@ import {
   exportExpertsData,
   exportBookingsData
 } from '../../shared/database';
-import { trackEvent, getAnalytics } from '../../shared/supabaseIntegration';
+// Create server-side analytics functions that work without Supabase for now
+const trackEvent = async (eventType: string, metadata: any) => {
+  try {
+    console.log('Event tracked:', eventType, metadata);
+    return { success: true };
+  } catch (error) {
+    console.error('Error tracking event:', error);
+    return { success: false, error: error.message };
+  }
+};
+
+const getAnalytics = async () => {
+  try {
+    // Return basic analytics for now
+    return {
+      success: true,
+      analytics: {
+        totalUsers: 0,
+        totalExperts: 0,
+        totalBookings: 0,
+        pendingApprovals: 0,
+        monthlyRevenue: 0,
+        lastUpdated: new Date().toISOString()
+      }
+    };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+};
 import { sendWelcomeExpertEmail } from '../../shared/emailService';
 
 const router = express.Router();
