@@ -40,7 +40,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { fieldsOfExpertise } from "@shared/mockData";
-import { getExpertById, getExperts, trackEvent, createBooking } from "@shared/supabaseIntegration";
+import {
+  getExpertById,
+  getExperts,
+  trackEvent,
+  createBooking,
+} from "@shared/supabaseIntegration";
 import { useAuth } from "@/contexts/AuthContext";
 
 export default function Professional() {
@@ -53,13 +58,13 @@ export default function Professional() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [bookingData, setBookingData] = useState({
-    clientName: '',
-    clientEmail: '',
-    clientPhone: '',
-    organization: '',
-    eventType: '',
-    audienceSize: '',
-    budgetRange: ''
+    clientName: "",
+    clientEmail: "",
+    clientPhone: "",
+    organization: "",
+    eventType: "",
+    audienceSize: "",
+    budgetRange: "",
   });
   const [similarExperts, setSimilarExperts] = useState([]);
 
@@ -77,29 +82,29 @@ export default function Professional() {
         if (result.success) {
           setProfessional(result.expert);
           // Track profile view
-          await trackEvent('expert_profile_view', {
+          await trackEvent("expert_profile_view", {
             expertId: id,
             expertName: result.expert.name,
-            userId: user?.id
+            userId: user?.id,
           });
 
           // Fetch similar experts
           const similarResult = await getExperts({
-            status: 'approved',
-            field: result.expert.field_of_expertise
+            status: "approved",
+            field: result.expert.field_of_expertise,
           });
           if (similarResult.success) {
             // Filter out current expert and limit to 2
             const similar = similarResult.experts
-              .filter(expert => expert.id !== id)
+              .filter((expert) => expert.id !== id)
               .slice(0, 2);
             setSimilarExperts(similar);
           }
         } else {
-          setError(result.error || 'Expert not found');
+          setError(result.error || "Expert not found");
         }
       } catch (err) {
-        setError(err.message || 'Failed to load expert profile');
+        setError(err.message || "Failed to load expert profile");
       } finally {
         setLoading(false);
       }
@@ -131,9 +136,7 @@ export default function Professional() {
           </h1>
           <p className="text-gray-300 mb-4">{error}</p>
           <div className="space-x-4">
-            <Button onClick={() => window.location.reload()}>
-              Try Again
-            </Button>
+            <Button onClick={() => window.location.reload()}>Try Again</Button>
             <Link to="/directory">
               <Button variant="outline">Back to Directory</Button>
             </Link>
@@ -171,7 +174,9 @@ export default function Professional() {
             id="name"
             placeholder="Enter your name"
             value={bookingData.clientName}
-            onChange={(e) => setBookingData({...bookingData, clientName: e.target.value})}
+            onChange={(e) =>
+              setBookingData({ ...bookingData, clientName: e.target.value })
+            }
             required
           />
         </div>
@@ -182,7 +187,9 @@ export default function Professional() {
             type="email"
             placeholder="Enter your email"
             value={bookingData.clientEmail}
-            onChange={(e) => setBookingData({...bookingData, clientEmail: e.target.value})}
+            onChange={(e) =>
+              setBookingData({ ...bookingData, clientEmail: e.target.value })
+            }
             required
           />
         </div>
@@ -194,7 +201,9 @@ export default function Professional() {
             id="phone"
             placeholder="Your phone number"
             value={bookingData.clientPhone}
-            onChange={(e) => setBookingData({...bookingData, clientPhone: e.target.value})}
+            onChange={(e) =>
+              setBookingData({ ...bookingData, clientPhone: e.target.value })
+            }
           />
         </div>
         <div>
@@ -213,7 +222,9 @@ export default function Professional() {
           id="organization"
           placeholder="Your organization name"
           value={bookingData.organization}
-          onChange={(e) => setBookingData({...bookingData, organization: e.target.value})}
+          onChange={(e) =>
+            setBookingData({ ...bookingData, organization: e.target.value })
+          }
         />
       </div>
       <div>
@@ -222,7 +233,9 @@ export default function Professional() {
           id="event-type"
           placeholder="e.g., Workshop, Keynote, Consultation"
           value={bookingData.eventType}
-          onChange={(e) => setBookingData({...bookingData, eventType: e.target.value})}
+          onChange={(e) =>
+            setBookingData({ ...bookingData, eventType: e.target.value })
+          }
           required
         />
       </div>
@@ -233,7 +246,9 @@ export default function Professional() {
           type="number"
           placeholder="Number of attendees"
           value={bookingData.audienceSize}
-          onChange={(e) => setBookingData({...bookingData, audienceSize: e.target.value})}
+          onChange={(e) =>
+            setBookingData({ ...bookingData, audienceSize: e.target.value })
+          }
         />
       </div>
       <div>
@@ -242,7 +257,9 @@ export default function Professional() {
           id="budget"
           placeholder={`₹${professional.fees_min.toLocaleString("en-IN")} - ₹${professional.fees_max.toLocaleString("en-IN")}`}
           value={bookingData.budgetRange}
-          onChange={(e) => setBookingData({...bookingData, budgetRange: e.target.value})}
+          onChange={(e) =>
+            setBookingData({ ...bookingData, budgetRange: e.target.value })
+          }
         />
       </div>
       <div>
@@ -316,7 +333,10 @@ export default function Professional() {
                   <div className="flex-shrink-0">
                     <Avatar className="w-32 h-32">
                       <AvatarImage
-                        src={professional.avatar || "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIyNCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwLCA2MCkiPjxzdmcgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggZD0iTTIwIDIxdi0yYTQgNCAwIDAgMC00LTRIOGE0IDQgMCAwIDAtNCA0djIiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjciIHI9IjQiLz48L3N2Zz48L2c+PC9zdmc+"}
+                        src={
+                          professional.avatar ||
+                          "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIyNCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwLCA2MCkiPjxzdmcgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggZD0iTTIwIDIxdi0yYTQgNCAwIDAgMC00LTRIOGE0IDQgMCAwIDAtNCA0djIiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjciIHI9IjQiLz48L3N2Zz48L2c+PC9zdmc+"
+                        }
                         alt={professional.name}
                       />
                       <AvatarFallback className="text-2xl">
@@ -610,14 +630,20 @@ export default function Professional() {
                           onClick={async () => {
                             try {
                               // Validate required fields
-                              if (!bookingData.clientName || !bookingData.clientEmail || !bookingData.eventType) {
-                                alert('Please fill in all required fields (Name, Email, Event Type)');
+                              if (
+                                !bookingData.clientName ||
+                                !bookingData.clientEmail ||
+                                !bookingData.eventType
+                              ) {
+                                alert(
+                                  "Please fill in all required fields (Name, Email, Event Type)",
+                                );
                                 return;
                               }
 
                               // Create booking in Supabase
                               const result = await createBooking({
-                                client_id: user?.id || 'anonymous',
+                                client_id: user?.id || "anonymous",
                                 expert_id: professional.id,
                                 client_name: bookingData.clientName,
                                 client_email: bookingData.clientEmail,
@@ -625,41 +651,49 @@ export default function Professional() {
                                 organization: bookingData.organization,
                                 event_type: bookingData.eventType,
                                 event_date: selectedDate || undefined,
-                                audience_size: bookingData.audienceSize ? parseInt(bookingData.audienceSize) : undefined,
+                                audience_size: bookingData.audienceSize
+                                  ? parseInt(bookingData.audienceSize)
+                                  : undefined,
                                 budget_range: bookingData.budgetRange,
                                 message: bookingMessage,
-                                status: 'pending'
+                                status: "pending",
                               });
 
                               if (result.success) {
                                 // Track booking event
-                                await trackEvent('booking_created', {
+                                await trackEvent("booking_created", {
                                   expertId: professional.id,
                                   expertName: professional.name,
                                   eventType: bookingData.eventType,
-                                  userId: user?.id
+                                  userId: user?.id,
                                 });
 
-                                alert('Booking request sent successfully! The expert will contact you soon.');
+                                alert(
+                                  "Booking request sent successfully! The expert will contact you soon.",
+                                );
 
                                 // Reset form
                                 setBookingData({
-                                  clientName: '',
-                                  clientEmail: '',
-                                  clientPhone: '',
-                                  organization: '',
-                                  eventType: '',
-                                  audienceSize: '',
-                                  budgetRange: ''
+                                  clientName: "",
+                                  clientEmail: "",
+                                  clientPhone: "",
+                                  organization: "",
+                                  eventType: "",
+                                  audienceSize: "",
+                                  budgetRange: "",
                                 });
-                                setSelectedDate('');
-                                setBookingMessage('');
+                                setSelectedDate("");
+                                setBookingMessage("");
                               } else {
-                                alert(`Failed to send booking request: ${result.error}`);
+                                alert(
+                                  `Failed to send booking request: ${result.error}`,
+                                );
                               }
                             } catch (error) {
-                              console.error('Booking error:', error);
-                              alert('Failed to send booking request. Please try again.');
+                              console.error("Booking error:", error);
+                              alert(
+                                "Failed to send booking request. Please try again.",
+                              );
                             }
                           }}
                         >
@@ -758,32 +792,32 @@ export default function Professional() {
               <CardContent>
                 <div className="space-y-3">
                   {similarExperts.map((expert) => (
-                      <Link
-                        key={expert.id}
-                        to={`/professional/${expert.id}`}
-                        className="block"
-                      >
-                        <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-800 transition-colors">
-                          <Avatar className="w-12 h-12">
-                            <AvatarImage src={expert.avatar} alt={expert.name} />
-                            <AvatarFallback>
-                              {expert.name
-                                .split(" ")
-                                .map((n) => n[0])
-                                .join("")}
-                            </AvatarFallback>
-                          </Avatar>
-                          <div className="flex-1 min-w-0">
-                            <p className="font-medium text-sm text-white truncate">
-                              {expert.name}
-                            </p>
-                            <p className="text-xs text-gray-400 truncate">
-                              {expert.topics?.[0] || expert.field_of_expertise}
-                            </p>
-                          </div>
+                    <Link
+                      key={expert.id}
+                      to={`/professional/${expert.id}`}
+                      className="block"
+                    >
+                      <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-800 transition-colors">
+                        <Avatar className="w-12 h-12">
+                          <AvatarImage src={expert.avatar} alt={expert.name} />
+                          <AvatarFallback>
+                            {expert.name
+                              .split(" ")
+                              .map((n) => n[0])
+                              .join("")}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-medium text-sm text-white truncate">
+                            {expert.name}
+                          </p>
+                          <p className="text-xs text-gray-400 truncate">
+                            {expert.topics?.[0] || expert.field_of_expertise}
+                          </p>
                         </div>
-                      </Link>
-                    ))}
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </CardContent>
             </Card>

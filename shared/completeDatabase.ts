@@ -1,5 +1,5 @@
 // Complete backend database system for STAGECRAFT platform
-import { trackRegistration } from './analytics';
+import { trackRegistration } from "./analytics";
 
 // Enhanced User interface
 export interface User {
@@ -7,8 +7,8 @@ export interface User {
   email: string;
   name: string;
   phone?: string;
-  role: 'admin' | 'expert' | 'client';
-  status: 'active' | 'pending' | 'suspended' | 'rejected';
+  role: "admin" | "expert" | "client";
+  status: "active" | "pending" | "suspended" | "rejected";
   profilePicture?: string;
   createdAt: string;
   lastLogin?: string;
@@ -41,10 +41,10 @@ export interface Expert {
   languages: string[];
   socialLinks: { platform: string; url: string }[];
   avatar?: string;
-  status: 'pending' | 'approved' | 'rejected' | 'suspended';
+  status: "pending" | "approved" | "rejected" | "suspended";
   rating: number;
   totalBookings: number;
-  availability: 'available' | 'busy' | 'away';
+  availability: "available" | "busy" | "away";
   availabilityDetails?: {
     availableFrom?: string;
     availableTo?: string;
@@ -82,8 +82,8 @@ export interface Booking {
   requirements?: string;
   agreedFee: number;
   currency: string;
-  status: 'pending' | 'confirmed' | 'completed' | 'cancelled' | 'disputed';
-  paymentStatus: 'pending' | 'paid' | 'refunded' | 'failed';
+  status: "pending" | "confirmed" | "completed" | "cancelled" | "disputed";
+  paymentStatus: "pending" | "paid" | "refunded" | "failed";
   paymentMethod?: string;
   transactionId?: string;
   notes?: string;
@@ -102,7 +102,7 @@ export interface Message {
   senderName: string;
   subject?: string;
   message: string;
-  type: 'booking' | 'support' | 'general';
+  type: "booking" | "support" | "general";
   attachments?: { filename: string; url: string; size: number }[];
   timestamp: string;
   isRead: boolean;
@@ -134,10 +134,10 @@ export interface Review {
 export interface Notification {
   id: string;
   userId: string;
-  type: 'booking' | 'message' | 'payment' | 'system' | 'review';
+  type: "booking" | "message" | "payment" | "system" | "review";
   title: string;
   message: string;
-  priority: 'low' | 'medium' | 'high' | 'urgent';
+  priority: "low" | "medium" | "high" | "urgent";
   isRead: boolean;
   actionUrl?: string;
   metadata?: any;
@@ -181,26 +181,30 @@ import {
   saveExpertsToStorage,
   saveUsersToStorage,
   savePasswordsToStorage,
-  debugStorageState
-} from './persistentDatabase';
+  debugStorageState,
+} from "./persistentDatabase";
 
 // Initialize from localStorage or use defaults
-let users: User[] = getStoredUsers().length > 0 ? getStoredUsers() : [
-  {
-    id: 'admin-1',
-    email: 'grishab995@gmail.com',
-    name: 'Hardik Pandya',
-    role: 'admin',
-    status: 'active',
-    emailVerified: true,
-    createdAt: new Date().toISOString(),
-    lastLogin: new Date().toISOString()
-  }
-];
+let users: User[] =
+  getStoredUsers().length > 0
+    ? getStoredUsers()
+    : [
+        {
+          id: "admin-1",
+          email: "grishab995@gmail.com",
+          name: "Hardik Pandya",
+          role: "admin",
+          status: "active",
+          emailVerified: true,
+          createdAt: new Date().toISOString(),
+          lastLogin: new Date().toISOString(),
+        },
+      ];
 
-let passwords: { email: string; password: string }[] = getStoredPasswords().length > 0 ? getStoredPasswords() : [
-  { email: 'grishab995@gmail.com', password: 'Vijaymallya735' }
-];
+let passwords: { email: string; password: string }[] =
+  getStoredPasswords().length > 0
+    ? getStoredPasswords()
+    : [{ email: "grishab995@gmail.com", password: "Vijaymallya735" }];
 
 let experts: Expert[] = getStoredExperts();
 let bookings: Booking[] = [];
@@ -223,13 +227,19 @@ export function createUser(userData: {
   password: string;
   name: string;
   phone?: string;
-  role: 'expert' | 'client';
+  role: "expert" | "client";
 }): { success: boolean; user?: User; error?: string } {
   try {
     // Check if user already exists
-    const existingUser = users.find(u => u.email.toLowerCase() === userData.email.toLowerCase());
+    const existingUser = users.find(
+      (u) => u.email.toLowerCase() === userData.email.toLowerCase(),
+    );
     if (existingUser) {
-      return { success: false, error: 'An account with this email already exists. Please sign in or use a different email.' };
+      return {
+        success: false,
+        error:
+          "An account with this email already exists. Please sign in or use a different email.",
+      };
     }
 
     const newUser: User = {
@@ -238,13 +248,16 @@ export function createUser(userData: {
       name: userData.name,
       phone: userData.phone,
       role: userData.role,
-      status: userData.role === 'expert' ? 'pending' : 'active',
+      status: userData.role === "expert" ? "pending" : "active",
       emailVerified: false,
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
     };
 
     users.push(newUser);
-    passwords.push({ email: userData.email.toLowerCase(), password: userData.password });
+    passwords.push({
+      email: userData.email.toLowerCase(),
+      password: userData.password,
+    });
 
     // Save to persistent storage
     saveUsersToStorage(users);
@@ -254,46 +267,58 @@ export function createUser(userData: {
     trackRegistration({
       name: userData.name,
       email: userData.email,
-      phone: userData.phone || '',
+      phone: userData.phone || "",
       type: userData.role,
-      status: newUser.status === 'active' ? 'approved' : newUser.status as 'pending' | 'approved' | 'rejected'
+      status:
+        newUser.status === "active"
+          ? "approved"
+          : (newUser.status as "pending" | "approved" | "rejected"),
     });
 
     // Create welcome notification
     createNotification(
       newUser.id,
-      'system',
-      'Welcome to STAGECRAFT!',
+      "system",
+      "Welcome to STAGECRAFT!",
       `Welcome ${userData.name}! Your account has been created successfully.`,
-      'medium'
+      "medium",
     );
 
     return { success: true, user: newUser };
   } catch (error) {
-    return { success: false, error: 'Failed to create account. Please try again.' };
+    return {
+      success: false,
+      error: "Failed to create account. Please try again.",
+    };
   }
 }
 
-export function loginUser(credentials: { email: string; password: string }): { 
-  success: boolean; 
-  user?: User; 
-  error?: string; 
+export function loginUser(credentials: { email: string; password: string }): {
+  success: boolean;
+  user?: User;
+  error?: string;
 } {
   try {
     const email = credentials.email.toLowerCase();
-    const user = users.find(u => u.email === email);
-    
+    const user = users.find((u) => u.email === email);
+
     if (!user) {
-      return { success: false, error: 'No account found with this email address.' };
+      return {
+        success: false,
+        error: "No account found with this email address.",
+      };
     }
 
-    const passwordEntry = passwords.find(p => p.email === email);
+    const passwordEntry = passwords.find((p) => p.email === email);
     if (!passwordEntry || passwordEntry.password !== credentials.password) {
-      return { success: false, error: 'Incorrect password. Please try again.' };
+      return { success: false, error: "Incorrect password. Please try again." };
     }
 
-    if (user.status === 'suspended') {
-      return { success: false, error: 'Your account has been suspended. Please contact support.' };
+    if (user.status === "suspended") {
+      return {
+        success: false,
+        error: "Your account has been suspended. Please contact support.",
+      };
     }
 
     // Update last login
@@ -301,7 +326,7 @@ export function loginUser(credentials: { email: string; password: string }): {
 
     return { success: true, user };
   } catch (error) {
-    return { success: false, error: 'Login failed. Please try again.' };
+    return { success: false, error: "Login failed. Please try again." };
   }
 }
 
@@ -310,102 +335,134 @@ export function getAllUsers(): User[] {
 }
 
 export function getUserById(id: string): User | null {
-  return users.find(u => u.id === id) || null;
+  return users.find((u) => u.id === id) || null;
 }
 
-export function updateUserStatus(userId: string, status: User['status']): { success: boolean; user?: User; error?: string } {
+export function updateUserStatus(
+  userId: string,
+  status: User["status"],
+): { success: boolean; user?: User; error?: string } {
   try {
-    const user = users.find(u => u.id === userId);
+    const user = users.find((u) => u.id === userId);
     if (!user) {
-      return { success: false, error: 'User not found' };
+      return { success: false, error: "User not found" };
     }
 
     user.status = status;
-    
+
     // Create notification for status change
-    let notificationMessage = '';
+    let notificationMessage = "";
     switch (status) {
-      case 'active':
-        notificationMessage = 'Your account has been activated!';
+      case "active":
+        notificationMessage = "Your account has been activated!";
         break;
-      case 'suspended':
-        notificationMessage = 'Your account has been suspended. Please contact support.';
+      case "suspended":
+        notificationMessage =
+          "Your account has been suspended. Please contact support.";
         break;
-      case 'rejected':
-        notificationMessage = 'Your application has been reviewed. Please contact support for details.';
+      case "rejected":
+        notificationMessage =
+          "Your application has been reviewed. Please contact support for details.";
         break;
     }
 
     if (notificationMessage) {
-      createNotification(userId, 'system', 'Account Status Update', notificationMessage, 'high');
+      createNotification(
+        userId,
+        "system",
+        "Account Status Update",
+        notificationMessage,
+        "high",
+      );
     }
 
     return { success: true, user };
   } catch (error) {
-    return { success: false, error: 'Failed to update user status' };
+    return { success: false, error: "Failed to update user status" };
   }
 }
 
 // Expert Management Functions
-export function createExpertProfile(expertData: Omit<Expert, 'id' | 'status' | 'rating' | 'totalBookings' | 'availability' | 'verification' | 'createdAt' | 'updatedAt'>): Expert {
+export function createExpertProfile(
+  expertData: Omit<
+    Expert,
+    | "id"
+    | "status"
+    | "rating"
+    | "totalBookings"
+    | "availability"
+    | "verification"
+    | "createdAt"
+    | "updatedAt"
+  >,
+): Expert {
   const expert: Expert = {
     ...expertData,
     id: generateId(),
-    status: 'pending',
+    status: "pending",
     rating: 0,
     totalBookings: 0,
-    availability: 'available',
+    availability: "available",
     verification: {
       emailVerified: false,
       phoneVerified: false,
       documentsVerified: false,
-      backgroundCheck: false
+      backgroundCheck: false,
     },
     createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString()
+    updatedAt: new Date().toISOString(),
   };
 
   experts.push(expert);
 
   // Save to persistent storage
   saveExpertsToStorage(experts);
-  console.log('💾 Expert saved to database:', expert.name, '- Status:', expert.status);
+  console.log(
+    "💾 Expert saved to database:",
+    expert.name,
+    "- Status:",
+    expert.status,
+  );
 
   // Create notification for admin
   createNotification(
-    'admin-1',
-    'system',
-    'New Expert Application',
+    "admin-1",
+    "system",
+    "New Expert Application",
     `${expert.name} has applied to join as an expert in ${expert.field_of_expertise}`,
-    'medium'
+    "medium",
   );
 
   return expert;
 }
 
 export function getAllExperts(): Expert[] {
-  return experts.filter(expert => expert.status === 'approved');
+  return experts.filter((expert) => expert.status === "approved");
 }
 
 export function getPendingExperts(): Expert[] {
-  return experts.filter(expert => expert.status === 'pending');
+  return experts.filter((expert) => expert.status === "pending");
 }
 
 export function getExpertById(id: string): Expert | null {
-  return experts.find(expert => expert.id === id) || null;
+  return experts.find((expert) => expert.id === id) || null;
 }
 
-export function updateExpertStatus(expertId: string, status: Expert['status'], approvedBy?: string): { success: boolean; expert?: Expert; error?: string } {
+export function updateExpertStatus(
+  expertId: string,
+  status: Expert["status"],
+  approvedBy?: string,
+): { success: boolean; expert?: Expert; error?: string } {
   try {
-    const expert = experts.find(e => e.id === expertId);
+    const expert = experts.find((e) => e.id === expertId);
     if (!expert) {
-      return { success: false, error: 'Expert not found' };
+      return { success: false, error: "Expert not found" };
     }
 
     expert.status = status;
     expert.updatedAt = new Date().toISOString();
 
-    if (status === 'approved') {
+    if (status === "approved") {
       expert.approvedAt = new Date().toISOString();
       expert.approvedBy = approvedBy;
       expert.verification.emailVerified = true;
@@ -413,57 +470,78 @@ export function updateExpertStatus(expertId: string, status: Expert['status'], a
 
     // Save to persistent storage
     saveExpertsToStorage(experts);
-    console.log('✅ Expert status updated:', expert.name, '- New Status:', status);
+    console.log(
+      "✅ Expert status updated:",
+      expert.name,
+      "- New Status:",
+      status,
+    );
 
     // Update user status too
-    const user = users.find(u => u.id === expert.userId);
+    const user = users.find((u) => u.id === expert.userId);
     if (user) {
-      user.status = status === 'approved' ? 'active' : status;
+      user.status = status === "approved" ? "active" : status;
     }
 
     // Create notification for expert
-    let notificationMessage = '';
+    let notificationMessage = "";
     switch (status) {
-      case 'approved':
-        notificationMessage = 'Congratulations! Your expert application has been approved. You can now receive bookings.';
+      case "approved":
+        notificationMessage =
+          "Congratulations! Your expert application has been approved. You can now receive bookings.";
         break;
-      case 'rejected':
-        notificationMessage = 'Your expert application needs revision. Please contact support for details.';
+      case "rejected":
+        notificationMessage =
+          "Your expert application needs revision. Please contact support for details.";
         break;
-      case 'suspended':
-        notificationMessage = 'Your expert profile has been temporarily suspended. Please contact support.';
+      case "suspended":
+        notificationMessage =
+          "Your expert profile has been temporarily suspended. Please contact support.";
         break;
     }
 
-    createNotification(expert.userId, 'system', 'Expert Application Update', notificationMessage, 'high');
+    createNotification(
+      expert.userId,
+      "system",
+      "Expert Application Update",
+      notificationMessage,
+      "high",
+    );
 
     return { success: true, expert };
   } catch (error) {
-    return { success: false, error: 'Failed to update expert status' };
+    return { success: false, error: "Failed to update expert status" };
   }
 }
 
 // Search and filter experts
-export function searchExperts(query?: string, field?: string, location?: string): Expert[] {
+export function searchExperts(
+  query?: string,
+  field?: string,
+  location?: string,
+): Expert[] {
   let results = getAllExperts();
 
   if (query) {
     const searchTerm = query.toLowerCase();
-    results = results.filter(expert => 
-      expert.name.toLowerCase().includes(searchTerm) ||
-      expert.bio.toLowerCase().includes(searchTerm) ||
-      expert.topics.some(topic => topic.toLowerCase().includes(searchTerm)) ||
-      expert.field_of_expertise.toLowerCase().includes(searchTerm)
+    results = results.filter(
+      (expert) =>
+        expert.name.toLowerCase().includes(searchTerm) ||
+        expert.bio.toLowerCase().includes(searchTerm) ||
+        expert.topics.some((topic) =>
+          topic.toLowerCase().includes(searchTerm),
+        ) ||
+        expert.field_of_expertise.toLowerCase().includes(searchTerm),
     );
   }
 
-  if (field && field !== 'all') {
-    results = results.filter(expert => expert.field_of_expertise === field);
+  if (field && field !== "all") {
+    results = results.filter((expert) => expert.field_of_expertise === field);
   }
 
   if (location) {
-    results = results.filter(expert => 
-      expert.location.toLowerCase().includes(location.toLowerCase())
+    results = results.filter((expert) =>
+      expert.location.toLowerCase().includes(location.toLowerCase()),
     );
   }
 
@@ -471,15 +549,20 @@ export function searchExperts(query?: string, field?: string, location?: string)
 }
 
 // Booking Management
-export function createBooking(bookingData: Omit<Booking, 'id' | 'status' | 'paymentStatus' | 'createdAt' | 'updatedAt'>): Booking {
+export function createBooking(
+  bookingData: Omit<
+    Booking,
+    "id" | "status" | "paymentStatus" | "createdAt" | "updatedAt"
+  >,
+): Booking {
   const booking: Booking = {
     ...bookingData,
     id: generateId(),
-    status: 'pending',
-    paymentStatus: 'pending',
-    currency: 'INR',
+    status: "pending",
+    paymentStatus: "pending",
+    currency: "INR",
     createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString()
+    updatedAt: new Date().toISOString(),
   };
 
   bookings.push(booking);
@@ -489,11 +572,11 @@ export function createBooking(bookingData: Omit<Booking, 'id' | 'status' | 'paym
   if (expert) {
     createNotification(
       expert.userId,
-      'booking',
-      'New Booking Request',
+      "booking",
+      "New Booking Request",
       `${booking.clientName} wants to book you for ${booking.eventType}`,
-      'high',
-      `/bookings/${booking.id}`
+      "high",
+      `/bookings/${booking.id}`,
     );
   }
 
@@ -501,28 +584,31 @@ export function createBooking(bookingData: Omit<Booking, 'id' | 'status' | 'paym
 }
 
 export function getBookingById(id: string): Booking | null {
-  return bookings.find(booking => booking.id === id) || null;
+  return bookings.find((booking) => booking.id === id) || null;
 }
 
 export function getAllBookings(): Booking[] {
   return bookings;
 }
 
-export function updateBookingStatus(bookingId: string, status: Booking['status']): { success: boolean; booking?: Booking; error?: string } {
+export function updateBookingStatus(
+  bookingId: string,
+  status: Booking["status"],
+): { success: boolean; booking?: Booking; error?: string } {
   try {
-    const booking = bookings.find(b => b.id === bookingId);
+    const booking = bookings.find((b) => b.id === bookingId);
     if (!booking) {
-      return { success: false, error: 'Booking not found' };
+      return { success: false, error: "Booking not found" };
     }
 
     booking.status = status;
     booking.updatedAt = new Date().toISOString();
 
-    if (status === 'confirmed') {
+    if (status === "confirmed") {
       booking.confirmedAt = new Date().toISOString();
-    } else if (status === 'completed') {
+    } else if (status === "completed") {
       booking.completedAt = new Date().toISOString();
-      
+
       // Update expert stats
       const expert = getExpertById(booking.expertId);
       if (expert) {
@@ -532,38 +618,44 @@ export function updateBookingStatus(bookingId: string, status: Booking['status']
     }
 
     // Create notification for client
-    let notificationMessage = '';
+    let notificationMessage = "";
     switch (status) {
-      case 'confirmed':
+      case "confirmed":
         notificationMessage = `Your booking with ${booking.expertName} has been confirmed!`;
         break;
-      case 'completed':
+      case "completed":
         notificationMessage = `Your session with ${booking.expertName} is complete. Please leave a review!`;
         break;
-      case 'cancelled':
+      case "cancelled":
         notificationMessage = `Your booking with ${booking.expertName} has been cancelled.`;
         break;
     }
 
     if (notificationMessage) {
-      createNotification(booking.clientId, 'booking', 'Booking Update', notificationMessage, 'medium');
+      createNotification(
+        booking.clientId,
+        "booking",
+        "Booking Update",
+        notificationMessage,
+        "medium",
+      );
     }
 
     return { success: true, booking };
   } catch (error) {
-    return { success: false, error: 'Failed to update booking status' };
+    return { success: false, error: "Failed to update booking status" };
   }
 }
 
 // Notification system
 export function createNotification(
   userId: string,
-  type: Notification['type'],
+  type: Notification["type"],
   title: string,
   message: string,
-  priority: Notification['priority'] = 'medium',
+  priority: Notification["priority"] = "medium",
   actionUrl?: string,
-  metadata?: any
+  metadata?: any,
 ): Notification {
   const notification: Notification = {
     id: generateId(),
@@ -575,7 +667,7 @@ export function createNotification(
     isRead: false,
     actionUrl,
     metadata,
-    createdAt: new Date().toISOString()
+    createdAt: new Date().toISOString(),
   };
 
   notifications.push(notification);
@@ -584,12 +676,15 @@ export function createNotification(
 
 export function getNotificationsByUserId(userId: string): Notification[] {
   return notifications
-    .filter(notification => notification.userId === userId)
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    .filter((notification) => notification.userId === userId)
+    .sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+    );
 }
 
 export function markNotificationAsRead(notificationId: string): boolean {
-  const notification = notifications.find(n => n.id === notificationId);
+  const notification = notifications.find((n) => n.id === notificationId);
   if (notification) {
     notification.isRead = true;
     notification.readAt = new Date().toISOString();
@@ -605,29 +700,39 @@ export function getPlatformAnalytics(): PlatformAnalytics {
   const thisWeek = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
   const thisMonth = new Date(now.getFullYear(), now.getMonth(), 1);
 
-  const activeUsers = users.filter(u => 
-    u.lastLogin && new Date(u.lastLogin) > new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000)
+  const activeUsers = users.filter(
+    (u) =>
+      u.lastLogin &&
+      new Date(u.lastLogin) >
+        new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000),
   ).length;
 
-  const completedBookings = bookings.filter(b => b.status === 'completed');
-  const totalRevenue = completedBookings.reduce((sum, b) => sum + b.agreedFee, 0);
-  
-  const thisMonthBookings = completedBookings.filter(b => 
-    new Date(b.completedAt || b.createdAt) >= thisMonth
+  const completedBookings = bookings.filter((b) => b.status === "completed");
+  const totalRevenue = completedBookings.reduce(
+    (sum, b) => sum + b.agreedFee,
+    0,
   );
-  const monthlyRevenue = thisMonthBookings.reduce((sum, b) => sum + b.agreedFee, 0);
+
+  const thisMonthBookings = completedBookings.filter(
+    (b) => new Date(b.completedAt || b.createdAt) >= thisMonth,
+  );
+  const monthlyRevenue = thisMonthBookings.reduce(
+    (sum, b) => sum + b.agreedFee,
+    0,
+  );
 
   const totalReviews = reviews.length;
-  const averageRating = totalReviews > 0 
-    ? reviews.reduce((sum, r) => sum + r.rating, 0) / totalReviews 
-    : 0;
+  const averageRating =
+    totalReviews > 0
+      ? reviews.reduce((sum, r) => sum + r.rating, 0) / totalReviews
+      : 0;
 
   return {
     totalUsers: users.length,
-    totalExperts: experts.filter(e => e.status === 'approved').length,
-    totalClients: users.filter(u => u.role === 'client').length,
-    pendingExperts: experts.filter(e => e.status === 'pending').length,
-    approvedExperts: experts.filter(e => e.status === 'approved').length,
+    totalExperts: experts.filter((e) => e.status === "approved").length,
+    totalClients: users.filter((u) => u.role === "client").length,
+    pendingExperts: experts.filter((e) => e.status === "pending").length,
+    approvedExperts: experts.filter((e) => e.status === "approved").length,
     totalBookings: bookings.length,
     completedBookings: completedBookings.length,
     totalRevenue,
@@ -636,29 +741,23 @@ export function getPlatformAnalytics(): PlatformAnalytics {
     totalReviews,
     activeUsers,
     newRegistrations: {
-      today: users.filter(u => new Date(u.createdAt).toDateString() === today).length,
-      thisWeek: users.filter(u => new Date(u.createdAt) >= thisWeek).length,
-      thisMonth: users.filter(u => new Date(u.createdAt) >= thisMonth).length,
+      today: users.filter((u) => new Date(u.createdAt).toDateString() === today)
+        .length,
+      thisWeek: users.filter((u) => new Date(u.createdAt) >= thisWeek).length,
+      thisMonth: users.filter((u) => new Date(u.createdAt) >= thisMonth).length,
     },
     bookingStats: {
-      pending: bookings.filter(b => b.status === 'pending').length,
-      confirmed: bookings.filter(b => b.status === 'confirmed').length,
-      completed: bookings.filter(b => b.status === 'completed').length,
-      cancelled: bookings.filter(b => b.status === 'cancelled').length,
+      pending: bookings.filter((b) => b.status === "pending").length,
+      confirmed: bookings.filter((b) => b.status === "confirmed").length,
+      completed: bookings.filter((b) => b.status === "completed").length,
+      cancelled: bookings.filter((b) => b.status === "cancelled").length,
     },
-    lastUpdated: new Date().toISOString()
+    lastUpdated: new Date().toISOString(),
   };
 }
 
 // Export functions for external use
-export {
-  users,
-  experts,
-  bookings,
-  messages,
-  reviews,
-  notifications
-};
+export { users, experts, bookings, messages, reviews, notifications };
 
 // Initialize with some sample data for demonstration
 export function initializeSampleData() {
@@ -667,49 +766,59 @@ export function initializeSampleData() {
     const sampleExperts = [
       {
         userId: generateId(),
-        name: 'Dr. Priya Sharma',
-        email: 'priya.sharma@example.com',
-        phone: '+91 9876543210',
-        location: 'Mumbai, Maharashtra',
-        bio: 'AI researcher with 10+ years of experience in machine learning and data science. I specialize in practical AI applications for business and have helped over 100 companies implement AI solutions.',
-        field_of_expertise: 'technology',
+        name: "Dr. Priya Sharma",
+        email: "priya.sharma@example.com",
+        phone: "+91 9876543210",
+        location: "Mumbai, Maharashtra",
+        bio: "AI researcher with 10+ years of experience in machine learning and data science. I specialize in practical AI applications for business and have helped over 100 companies implement AI solutions.",
+        field_of_expertise: "technology",
         experience_years: 12,
         fees_min: 50000,
         fees_max: 200000,
-        topics: ['Artificial Intelligence', 'Machine Learning', 'Data Science', 'Python Programming'],
-        languages: ['English', 'Hindi', 'Marathi'],
+        topics: [
+          "Artificial Intelligence",
+          "Machine Learning",
+          "Data Science",
+          "Python Programming",
+        ],
+        languages: ["English", "Hindi", "Marathi"],
         socialLinks: [
-          { platform: 'LinkedIn', url: 'https://linkedin.com/in/priyasharma' },
-          { platform: 'Twitter', url: 'https://twitter.com/priyasharma_ai' }
-        ]
+          { platform: "LinkedIn", url: "https://linkedin.com/in/priyasharma" },
+          { platform: "Twitter", url: "https://twitter.com/priyasharma_ai" },
+        ],
       },
       {
         userId: generateId(),
-        name: 'Rajesh Kumar',
-        email: 'rajesh.kumar@example.com',
-        phone: '+91 9876543211',
-        location: 'Delhi, India',
-        bio: 'Motivational speaker and life coach with 8 years of experience. I help individuals and teams unlock their potential and achieve their goals through proven methodologies.',
-        field_of_expertise: 'business',
+        name: "Rajesh Kumar",
+        email: "rajesh.kumar@example.com",
+        phone: "+91 9876543211",
+        location: "Delhi, India",
+        bio: "Motivational speaker and life coach with 8 years of experience. I help individuals and teams unlock their potential and achieve their goals through proven methodologies.",
+        field_of_expertise: "business",
         experience_years: 8,
         fees_min: 30000,
         fees_max: 150000,
-        topics: ['Leadership', 'Team Management', 'Personal Development', 'Goal Setting'],
-        languages: ['English', 'Hindi'],
+        topics: [
+          "Leadership",
+          "Team Management",
+          "Personal Development",
+          "Goal Setting",
+        ],
+        languages: ["English", "Hindi"],
         socialLinks: [
-          { platform: 'LinkedIn', url: 'https://linkedin.com/in/rajeshkumar' },
-          { platform: 'Website', url: 'https://rajeshkumar.com' }
-        ]
-      }
+          { platform: "LinkedIn", url: "https://linkedin.com/in/rajeshkumar" },
+          { platform: "Website", url: "https://rajeshkumar.com" },
+        ],
+      },
     ];
 
-    sampleExperts.forEach(expertData => {
+    sampleExperts.forEach((expertData) => {
       createExpertProfile(expertData);
     });
 
     // Auto-approve sample experts
-    experts.forEach(expert => {
-      updateExpertStatus(expert.id, 'approved', 'admin-1');
+    experts.forEach((expert) => {
+      updateExpertStatus(expert.id, "approved", "admin-1");
     });
   }
 }

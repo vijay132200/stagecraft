@@ -101,7 +101,7 @@ export function AuthHeader({ currentPage }: AuthHeaderProps) {
                     <Avatar className="h-10 w-10">
                       <AvatarImage src="" />
                       <AvatarFallback className="bg-blue-600 text-white">
-                        {getUserInitials(profile?.name || 'U')}
+                        {getUserInitials(profile?.name || "U")}
                       </AvatarFallback>
                     </Avatar>
                   </Button>
@@ -114,12 +114,12 @@ export function AuthHeader({ currentPage }: AuthHeaderProps) {
                     <Avatar className="h-8 w-8">
                       <AvatarImage src="" />
                       <AvatarFallback className="bg-blue-600 text-white text-sm">
-                        {getUserInitials(profile?.name || 'U')}
+                        {getUserInitials(profile?.name || "U")}
                       </AvatarFallback>
                     </Avatar>
                     <div className="space-y-1">
                       <p className="text-sm font-medium text-white">
-                        {profile?.name || 'User'}
+                        {profile?.name || "User"}
                       </p>
                       <p className="text-xs text-gray-400">{user.email}</p>
                     </div>

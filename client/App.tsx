@@ -35,7 +35,7 @@ const AnalyticsTracker = React.memo(() => {
     try {
       trackPageVisit(location.pathname);
     } catch (error) {
-      console.warn('Analytics tracking failed:', error);
+      console.warn("Analytics tracking failed:", error);
     }
   }, [location]);
 
@@ -49,24 +49,28 @@ const AnalyticsTracker = React.memo(() => {
         if (!isMounted) return;
 
         if (result.success) {
-          console.log('✅ Supabase connection established');
+          console.log("✅ Supabase connection established");
         } else {
-          console.warn('⚠️  Supabase setup incomplete:', result.error);
+          console.warn("⚠️  Supabase setup incomplete:", result.error);
 
-          if (result.details === 'Tables need to be created') {
-            console.log('📋 Next steps:');
-            console.log('1. Go to your Supabase dashboard');
-            console.log('2. Open the SQL Editor');
-            console.log('3. Run the schema.sql file to create tables');
-            console.log('4. Refresh this page');
+          if (result.details === "Tables need to be created") {
+            console.log("📋 Next steps:");
+            console.log("1. Go to your Supabase dashboard");
+            console.log("2. Open the SQL Editor");
+            console.log("3. Run the schema.sql file to create tables");
+            console.log("4. Refresh this page");
           } else {
-            console.log('🔧 Please check your .env.local file and Supabase configuration');
+            console.log(
+              "🔧 Please check your .env.local file and Supabase configuration",
+            );
           }
         }
       } catch (error) {
         if (isMounted) {
-          console.warn('⚠️  Database initialization error:', error);
-          console.log('🔧 The app will still work, but some features may be limited');
+          console.warn("⚠️  Database initialization error:", error);
+          console.log(
+            "🔧 The app will still work, but some features may be limited",
+          );
         }
       }
     };
@@ -117,5 +121,5 @@ const App = () => {
 createRoot(document.getElementById("root")!).render(
   <ErrorBoundary>
     <App />
-  </ErrorBoundary>
+  </ErrorBoundary>,
 );

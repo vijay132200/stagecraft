@@ -1,12 +1,12 @@
 // React utilities to prevent DOM manipulation errors
-import * as React from 'react';
+import * as React from "react";
 
 let keyCounter = 0;
 
 /**
  * Generate stable keys for React components to prevent DOM manipulation errors
  */
-export const generateStableKey = (prefix = 'key') => {
+export const generateStableKey = (prefix = "key") => {
   return `${prefix}-${Date.now()}-${++keyCounter}`;
 };
 
@@ -15,7 +15,7 @@ export const generateStableKey = (prefix = 'key') => {
  */
 export const createSafeStateSetter = <T>(
   setState: React.Dispatch<React.SetStateAction<T>>,
-  isMountedRef: React.MutableRefObject<boolean>
+  isMountedRef: React.MutableRefObject<boolean>,
 ) => {
   return (value: T | ((prev: T) => T)) => {
     if (isMountedRef.current) {
@@ -29,13 +29,13 @@ export const createSafeStateSetter = <T>(
  */
 export const useIsMounted = () => {
   const isMountedRef = React.useRef(true);
-  
+
   React.useEffect(() => {
     return () => {
       isMountedRef.current = false;
     };
   }, []);
-  
+
   return isMountedRef;
 };
 
@@ -44,25 +44,25 @@ export const useIsMounted = () => {
  */
 export const useSafeAsyncEffect = (
   effect: (isMounted: () => boolean) => Promise<void> | void,
-  deps?: React.DependencyList
+  deps?: React.DependencyList,
 ) => {
   const isMountedRef = useIsMounted();
-  
+
   React.useEffect(() => {
     const isMounted = () => isMountedRef.current;
-    
+
     try {
       const cleanup = effect(isMounted);
       if (cleanup instanceof Promise) {
-        cleanup.catch(error => {
+        cleanup.catch((error) => {
           if (isMounted()) {
-            console.error('Async effect error:', error);
+            console.error("Async effect error:", error);
           }
         });
       }
     } catch (error) {
       if (isMounted()) {
-        console.error('Effect error:', error);
+        console.error("Effect error:", error);
       }
     }
   }, deps);
