@@ -39,8 +39,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { mockProfessionals, fieldsOfExpertise } from "@shared/mockData";
-import { getAllExperts } from "@shared/completeDatabase";
+import { fieldsOfExpertise } from "@shared/mockData";
+import { getExpertById, trackEvent, createBooking } from "@shared/supabaseIntegration";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function Professional() {
   const { id } = useParams();
