@@ -66,34 +66,55 @@ const mockMessages = [
 ];
 
 // Real analytics data - updated dynamically
-const getRealStats = () => {
-  const platformAnalytics = getPlatformAnalytics();
-  const analytics = getAnalytics();
-
-  return {
-    ...platformAnalytics,
-    totalVisitors: analytics.totalVisitors,
-    todayVisitors: analytics.todayVisitors,
-    totalRegistrations: analytics.totalRegistrations,
-    todayRegistrations: analytics.todayRegistrations,
-    lastUpdated: platformAnalytics.lastUpdated
-  };
+const getRealStats = async () => {
+  try {
+    const result = await getAnalytics();
+    if (result.success) {
+      return result.analytics;
+    } else {
+      console.error('Failed to fetch analytics:', result.error);
+      return {
+        totalUsers: 0,
+        totalExperts: 0,
+        totalBookings: 0,
+        pendingApprovals: 0,
+        monthlyRevenue: 0,
+        lastUpdated: new Date().toISOString()
+      };
+    }
+  } catch (error) {
+    console.error('Analytics error:', error);
+    return {
+      totalUsers: 0,
+      totalExperts: 0,
+      totalBookings: 0,
+      pendingApprovals: 0,
+      monthlyRevenue: 0,
+      lastUpdated: new Date().toISOString()
+    };
+  }
 };
 
 export default function Admin() {
   const [selectedTab, setSelectedTab] = useState('dashboard');
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
-  const [realStats, setRealStats] = useState(getRealStats());
-  const [registrations, setRegistrations] = useState(getRegistrations());
-  const [recentVisitors, setRecentVisitors] = useState(getRecentVisitors());
-  const [pendingExperts, setPendingExperts] = useState(getPendingExperts());
-  const [allUsers, setAllUsers] = useState(getAllUsers());
-  const [allBookings, setAllBookings] = useState(getAllBookings());
-  const [passwords, setPasswords] = useState(getStoredPasswords());
-  const [editingUser, setEditingUser] = useState<User | null>(null);
+  const [realStats, setRealStats] = useState({
+    totalUsers: 0,
+    totalExperts: 0,
+    totalBookings: 0,
+    pendingApprovals: 0,
+    monthlyRevenue: 0,
+    lastUpdated: new Date().toISOString()
+  });
+  const [pendingExperts, setPendingExperts] = useState<DatabaseExpert[]>([]);
+  const [allUsers, setAllUsers] = useState<DatabaseUser[]>([]);
+  const [allBookings, setAllBookings] = useState<DatabaseBooking[]>([]);
+  const [allExperts, setAllExperts] = useState<DatabaseExpert[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [editingUser, setEditingUser] = useState<DatabaseUser | null>(null);
   const [editDialogOpen, setEditDialogOpen] = useState(false);
-  const { user, isAuthenticated, login } = useAuth();
+  const { user, profile } = useAuth();
 
   // Dashboard is now accessible to everyone - no authentication required
 
