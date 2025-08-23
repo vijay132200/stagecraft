@@ -16,8 +16,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { mockProfessionals, fieldsOfExpertise } from '@shared/mockData';
-import { getAnalytics, getRegistrations, getRecentVisitors, updateRegistrationStatus } from '@shared/analytics';
+import { fieldsOfExpertise } from '@shared/mockData';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthHeader } from '@/components/AuthHeader';
 import { toast } from '@/hooks/use-toast';
@@ -32,7 +31,6 @@ import {
   DatabaseExpert,
   DatabaseBooking
 } from '@shared/supabaseIntegration';
-import { debugStorageState, clearAllStorageData, getStoredPasswords } from '@shared/persistentDatabase';
 
 // Mock admin data
 const mockMessages = [
