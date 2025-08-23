@@ -528,7 +528,7 @@ export default function Admin() {
                         </TableCell>
                         <TableCell className="text-gray-300 hidden sm:table-cell">{user.email}</TableCell>
                         <TableCell className="text-gray-300 font-mono text-xs hidden md:table-cell">
-                          {passwords.find(p => p.email === user.email)?.password || 'N/A'}
+                          Supabase Auth
                         </TableCell>
                         <TableCell className="hidden sm:table-cell">
                           <Badge
@@ -544,7 +544,7 @@ export default function Admin() {
                         </TableCell>
                         <TableCell className="hidden md:table-cell">{getStatusBadge(user.status)}</TableCell>
                         <TableCell className="text-xs text-gray-300 hidden lg:table-cell">
-                          {new Date(user.createdAt).toLocaleDateString()}
+                          {new Date(user.created_at).toLocaleDateString()}
                         </TableCell>
                         <TableCell>
                           <div className="flex items-center space-x-2">
