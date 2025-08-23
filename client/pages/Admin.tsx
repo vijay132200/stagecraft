@@ -370,7 +370,13 @@ export default function Admin() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-medium text-gray-300">Total Experts</p>
-                      <p className="text-2xl font-bold text-white">{realStats.totalExperts.toLocaleString()}</p>
+                      <p className="text-2xl font-bold text-white">
+                        {loading ? (
+                          <div className="h-8 w-16 bg-gray-700 animate-pulse rounded"></div>
+                        ) : (
+                          realStats.totalExperts.toLocaleString()
+                        )}
+                      </p>
                     </div>
                     <Users className="w-8 h-8 text-blue-600" />
                   </div>
@@ -382,7 +388,13 @@ export default function Admin() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-medium text-gray-300">Pending Approvals</p>
-                      <p className="text-2xl font-bold text-orange-600">{realStats.pendingApprovals}</p>
+                      <p className="text-2xl font-bold text-orange-600">
+                        {loading ? (
+                          <div className="h-8 w-12 bg-gray-700 animate-pulse rounded"></div>
+                        ) : (
+                          realStats.pendingApprovals
+                        )}
+                      </p>
                     </div>
                     <Clock className="w-8 h-8 text-orange-600" />
                   </div>
@@ -394,8 +406,14 @@ export default function Admin() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-medium text-gray-300">Total Bookings</p>
-                      <p className="text-2xl font-bold text-green-600">{realStats.totalVisitors.toLocaleString()}</p>
-                      <p className="text-xs text-gray-400">Today: {realStats.todayVisitors}</p>
+                      <p className="text-2xl font-bold text-green-600">
+                        {loading ? (
+                          <div className="h-8 w-16 bg-gray-700 animate-pulse rounded"></div>
+                        ) : (
+                          realStats.totalBookings.toLocaleString()
+                        )}
+                      </p>
+                      <p className="text-xs text-gray-400">Active bookings</p>
                     </div>
                     <CheckCircle className="w-8 h-8 text-green-600" />
                   </div>
@@ -406,8 +424,14 @@ export default function Admin() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-300">Monthly Revenue</p>
-                      <p className="text-2xl font-bold text-purple-600">₹{realStats.monthlyRevenue.toLocaleString()}</p>
+                      <p className="text-sm font-medium text-gray-300">Total Users</p>
+                      <p className="text-2xl font-bold text-purple-600">
+                        {loading ? (
+                          <div className="h-8 w-16 bg-gray-700 animate-pulse rounded"></div>
+                        ) : (
+                          realStats.totalUsers.toLocaleString()
+                        )}
+                      </p>
                     </div>
                     <BarChart3 className="w-8 h-8 text-purple-600" />
                   </div>
