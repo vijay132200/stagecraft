@@ -548,11 +548,13 @@ export default function Directory() {
                                 className={`w-2 h-2 rounded-full mr-2 ${professional.availability === "available" ? "bg-green-500" : "bg-orange-500"}`}
                               ></div>
                               <span
-                                className={`font-medium ${professional.currently_available ? "text-green-700" : "text-orange-700"}`}
+                                className={`font-medium ${professional.availability === "available" ? "text-green-700" : "text-orange-700"}`}
                               >
-                                {professional.currently_available
+                                {professional.availability === "available"
                                   ? "Available Now"
-                                  : `Next: ${professional.next_available_date ? new Date(professional.next_available_date).toLocaleDateString("en-IN") : "TBD"}`}
+                                  : professional.availability === "busy"
+                                    ? "Currently Busy"
+                                    : "Unavailable"}
                               </span>
                             </div>
                           </div>
