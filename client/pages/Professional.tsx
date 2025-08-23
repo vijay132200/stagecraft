@@ -152,18 +152,36 @@ export default function Professional() {
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <Label htmlFor="name">Your Name</Label>
-          <Input id="name" placeholder="Enter your name" />
+          <Label htmlFor="name">Your Name*</Label>
+          <Input
+            id="name"
+            placeholder="Enter your name"
+            value={bookingData.clientName}
+            onChange={(e) => setBookingData({...bookingData, clientName: e.target.value})}
+            required
+          />
         </div>
         <div>
-          <Label htmlFor="email">Email</Label>
-          <Input id="email" type="email" placeholder="Enter your email" />
+          <Label htmlFor="email">Email*</Label>
+          <Input
+            id="email"
+            type="email"
+            placeholder="Enter your email"
+            value={bookingData.clientEmail}
+            onChange={(e) => setBookingData({...bookingData, clientEmail: e.target.value})}
+            required
+          />
         </div>
       </div>
       <div className="grid grid-cols-2 gap-4">
         <div>
           <Label htmlFor="phone">Phone</Label>
-          <Input id="phone" placeholder="Your phone number" />
+          <Input
+            id="phone"
+            placeholder="Your phone number"
+            value={bookingData.clientPhone}
+            onChange={(e) => setBookingData({...bookingData, clientPhone: e.target.value})}
+          />
         </div>
         <div>
           <Label htmlFor="date">Preferred Date</Label>
@@ -177,24 +195,40 @@ export default function Professional() {
       </div>
       <div>
         <Label htmlFor="organization">Organization</Label>
-        <Input id="organization" placeholder="Your organization name" />
+        <Input
+          id="organization"
+          placeholder="Your organization name"
+          value={bookingData.organization}
+          onChange={(e) => setBookingData({...bookingData, organization: e.target.value})}
+        />
       </div>
       <div>
-        <Label htmlFor="event-type">Event Type</Label>
+        <Label htmlFor="event-type">Event Type*</Label>
         <Input
           id="event-type"
           placeholder="e.g., Workshop, Keynote, Consultation"
+          value={bookingData.eventType}
+          onChange={(e) => setBookingData({...bookingData, eventType: e.target.value})}
+          required
         />
       </div>
       <div>
         <Label htmlFor="audience">Expected Audience Size</Label>
-        <Input id="audience" type="number" placeholder="Number of attendees" />
+        <Input
+          id="audience"
+          type="number"
+          placeholder="Number of attendees"
+          value={bookingData.audienceSize}
+          onChange={(e) => setBookingData({...bookingData, audienceSize: e.target.value})}
+        />
       </div>
       <div>
         <Label htmlFor="budget">Budget Range</Label>
         <Input
           id="budget"
           placeholder={`₹${professional.fees_min.toLocaleString("en-IN")} - ₹${professional.fees_max.toLocaleString("en-IN")}`}
+          value={bookingData.budgetRange}
+          onChange={(e) => setBookingData({...bookingData, budgetRange: e.target.value})}
         />
       </div>
       <div>
@@ -631,7 +665,7 @@ export default function Professional() {
                           participantId: professional.id,
                           participantName: professional.name,
                           participantType: "expert",
-                          participantAvatar: professional.photo,
+                          participantAvatar: professional.avatar,
                         },
                       });
                       window.dispatchEvent(chatEvent);
