@@ -30,7 +30,7 @@ import {
   exportExpertsData,
   exportBookingsData
 } from '../../shared/database';
-import { trackRegistration, getAnalytics } from '../../shared/analytics';
+import { trackEvent, getAnalytics } from '../../shared/supabaseIntegration';
 import { sendWelcomeExpertEmail } from '../../shared/emailService';
 
 const router = express.Router();
@@ -423,15 +423,15 @@ router.get('/notifications/unread-count', authenticateToken, (req: any, res) => 
 });
 
 // Admin routes
-router.get('/admin/dashboard', authenticateToken, requireAdmin, (req: any, res) => {
+router.get('/admin/dashboard', authenticateToken, requireAdmin, async (req: any, res) => {
   try {
     const stats = getDashboardStats();
-    const analytics = getAnalytics();
-    
-    res.json({ 
+    const analyticsResult = await getAnalytics();
+
+    res.json({
       stats: {
         ...stats,
-        ...analytics
+        ...(analyticsResult.success ? analyticsResult.analytics : {})
       }
     });
   } catch (error) {
