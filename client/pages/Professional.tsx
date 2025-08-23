@@ -200,7 +200,7 @@ export default function Professional() {
 
       <div className="container mx-auto px-4 py-8">
         {/* Breadcrumb */}
-        <div className="flex items-center space-x-2 text-sm text-gray-600 mb-6">
+        <div className="flex items-center space-x-2 text-sm text-gray-300 mb-6">
           <Link
             to="/directory"
             className="hover:text-blue-600 flex items-center"
@@ -369,7 +369,7 @@ export default function Professional() {
                           />
                         ))}
                       </div>
-                      <span className="ml-2 text-sm text-gray-600">
+                      <span className="ml-2 text-sm text-gray-300">
                         Harvard Business School
                       </span>
                     </div>
@@ -390,7 +390,7 @@ export default function Professional() {
                           />
                         ))}
                       </div>
-                      <span className="ml-2 text-sm text-gray-600">
+                      <span className="ml-2 text-sm text-gray-300">
                         TechCorp Summit
                       </span>
                     </div>
@@ -421,8 +421,8 @@ export default function Professional() {
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
                   <div className="flex items-center">
-                    <IndianRupee className="w-5 h-5 text-gray-600 mr-2" />
-                    <span className="text-sm text-gray-600">Fee Range</span>
+                    <IndianRupee className="w-5 h-5 text-gray-300 mr-2" />
+                    <span className="text-sm text-gray-300">Fee Range</span>
                   </div>
                   <span className="font-semibold">
                     ₹{professional.fees_min.toLocaleString("en-IN")} - ₹
@@ -446,7 +446,7 @@ export default function Professional() {
                         : "Currently Busy"}
                     </span>
                   </div>
-                  <div className="text-sm text-gray-600 space-y-1">
+                  <div className="text-sm text-gray-300 space-y-1">
                     {professional.currently_available ? (
                       <p>
                         Available until{" "}
