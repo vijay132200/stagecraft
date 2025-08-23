@@ -30,7 +30,35 @@ import {
   exportExpertsData,
   exportBookingsData
 } from '../../shared/database';
-import { trackRegistration, getAnalytics } from '../../shared/analytics';
+// Create server-side analytics functions that work without Supabase for now
+const trackEvent = async (eventType: string, metadata: any) => {
+  try {
+    console.log('Event tracked:', eventType, metadata);
+    return { success: true };
+  } catch (error) {
+    console.error('Error tracking event:', error);
+    return { success: false, error: error.message };
+  }
+};
+
+const getAnalytics = async () => {
+  try {
+    // Return basic analytics for now
+    return {
+      success: true,
+      analytics: {
+        totalUsers: 0,
+        totalExperts: 0,
+        totalBookings: 0,
+        pendingApprovals: 0,
+        monthlyRevenue: 0,
+        lastUpdated: new Date().toISOString()
+      }
+    };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+};
 import { sendWelcomeExpertEmail } from '../../shared/emailService';
 
 const router = express.Router();
@@ -87,19 +115,19 @@ router.post('/auth/login', (req, res) => {
   }
 });
 
-router.post('/auth/register', (req, res) => {
+router.post('/auth/register', async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
     const result = registerUser({ name, email, password, role });
     
     if (result.success) {
       // Track the registration
-      trackRegistration({
+      await trackEvent('user_registration', {
         name,
         email,
-        phone: '',
-        type: role,
-        status: 'pending'
+        role,
+        status: 'pending',
+        timestamp: new Date().toISOString()
       });
       
       res.json({ 
@@ -148,15 +176,16 @@ router.post('/experts', authenticateToken, async (req: any, res) => {
     const expert = createExpert(expertData);
 
     // Track the expert registration
-    trackRegistration({
+    await trackEvent('expert_registration', {
       name: expert.name,
       email: expert.email,
       phone: expert.phone,
-      type: 'expert',
+      role: 'expert',
       status: 'pending',
       field_of_expertise: expert.field_of_expertise,
       experience_years: expert.experience_years,
-      location: expert.location
+      location: expert.location,
+      timestamp: new Date().toISOString()
     });
 
     // Send welcome email (don't block response on email failure)
@@ -423,15 +452,15 @@ router.get('/notifications/unread-count', authenticateToken, (req: any, res) => 
 });
 
 // Admin routes
-router.get('/admin/dashboard', authenticateToken, requireAdmin, (req: any, res) => {
+router.get('/admin/dashboard', authenticateToken, requireAdmin, async (req: any, res) => {
   try {
     const stats = getDashboardStats();
-    const analytics = getAnalytics();
-    
-    res.json({ 
+    const analyticsResult = await getAnalytics();
+
+    res.json({
       stats: {
         ...stats,
-        ...analytics
+        ...(analyticsResult.success ? analyticsResult.analytics : {})
       }
     });
   } catch (error) {

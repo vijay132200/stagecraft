@@ -19,7 +19,7 @@ interface AuthHeaderProps {
 
 export function AuthHeader({ currentPage }: AuthHeaderProps) {
   const [showAuthDialog, setShowAuthDialog] = useState(false);
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, profile, isAuthenticated, logout } = useAuth();
 
   const handleSignInClick = () => {
     setShowAuthDialog(true);
@@ -99,9 +99,9 @@ export function AuthHeader({ currentPage }: AuthHeaderProps) {
                     className="h-10 w-10 rounded-full p-0"
                   >
                     <Avatar className="h-10 w-10">
-                      <AvatarImage src={user.profile?.avatar} />
+                      <AvatarImage src="" />
                       <AvatarFallback className="bg-blue-600 text-white">
-                        {getUserInitials(user.name)}
+                        {getUserInitials(profile?.name || "U")}
                       </AvatarFallback>
                     </Avatar>
                   </Button>
@@ -112,14 +112,14 @@ export function AuthHeader({ currentPage }: AuthHeaderProps) {
                 >
                   <div className="flex items-center space-x-2 p-2">
                     <Avatar className="h-8 w-8">
-                      <AvatarImage src={user.profile?.avatar} />
+                      <AvatarImage src="" />
                       <AvatarFallback className="bg-blue-600 text-white text-sm">
-                        {getUserInitials(user.name)}
+                        {getUserInitials(profile?.name || "U")}
                       </AvatarFallback>
                     </Avatar>
                     <div className="space-y-1">
                       <p className="text-sm font-medium text-white">
-                        {user.name}
+                        {profile?.name || "User"}
                       </p>
                       <p className="text-xs text-gray-400">{user.email}</p>
                     </div>

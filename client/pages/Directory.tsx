@@ -31,14 +31,17 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import {
-  mockProfessionals,
   fieldsOfExpertise,
-  searchProfessionals,
 } from "@shared/mockData";
-import { getAllExperts, searchExperts } from "@shared/completeDatabase";
-import { Professional } from "@shared/types";
+import {
+  getExperts,
+  trackEvent,
+  DatabaseExpert
+} from "@shared/supabaseIntegration";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function Directory() {
+  const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(searchParams.get("q") || "");
   const [selectedField, setSelectedField] = useState(
@@ -48,99 +51,92 @@ export default function Directory() {
   const [feeRange, setFeeRange] = useState([0, 2000000]);
   const [sortBy, setSortBy] = useState("experience");
   const [availabilityFilter, setAvailabilityFilter] = useState("all");
+  const [experts, setExperts] = useState<DatabaseExpert[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [dateFilter, setDateFilter] = useState("");
 
-  // Filter professionals based on current filters
+  // Fetch experts from Supabase
+  useEffect(() => {
+    const fetchExperts = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+
+        const result = await getExperts({
+          status: 'approved', // Only show approved experts
+          field: selectedField !== 'all' ? selectedField : undefined,
+          location: selectedLocation !== 'all' ? selectedLocation : undefined,
+          search: searchQuery || undefined
+        });
+
+        if (result.success) {
+          setExperts(result.experts);
+          // Track search if there's a query
+          if (searchQuery) {
+            await trackEvent('expert_search', {
+              query: searchQuery,
+              field: selectedField,
+              location: selectedLocation,
+              resultsCount: result.experts.length,
+              userId: user?.id
+            });
+          }
+        } else {
+          setError(result.error || 'Failed to load experts');
+        }
+      } catch (err: any) {
+        setError(err.message || 'Failed to load experts');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchExperts();
+  }, [searchQuery, selectedField, selectedLocation, user?.id]);
+
+  // Enhanced filtering logic (client-side for fee range, availability, and sorting)
   const filteredProfessionals = useMemo(() => {
-    // Get approved experts from database
-    const dbExperts = getAllExperts();
+    return experts.filter((expert) => {
+      // Fee range filter
+      const matchesFeeRange = expert.fees_min <= feeRange[1] &&
+        expert.fees_max >= feeRange[0];
 
-    // Convert database experts to Professional format for compatibility
-    const dbProfessionals = dbExperts.map((expert) => ({
-      id: expert.id,
-      name: expert.name,
-      bio: expert.bio,
-      field_of_expertise: expert.field_of_expertise,
-      location: expert.location,
-      fees_min: expert.fees_min,
-      fees_max: expert.fees_max,
-      experience_years: expert.experience_years,
-      profile_status: "approved" as const,
-      availability: expert.availability,
-      topics: expert.topics,
-      languages: expert.languages,
-      social_links: expert.socialLinks,
-      profile_picture: expert.avatar || "",
-    }));
-
-    // Combine with mock data for now
-    const allProfessionals = [
-      ...dbProfessionals,
-      ...mockProfessionals.filter((p) => p.profile_status === "approved"),
-    ];
-
-    let results = allProfessionals.filter((professional) => {
-      const matchesQuery =
-        !searchQuery ||
-        professional.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        professional.bio.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        professional.topics.some((topic) =>
-          topic.toLowerCase().includes(searchQuery.toLowerCase()),
-        );
-
-      const matchesField =
-        !selectedField ||
-        selectedField === "all" ||
-        professional.field_of_expertise === selectedField;
-      const matchesLocation =
-        !selectedLocation ||
-        selectedLocation === "all" ||
-        professional.location
-          .toLowerCase()
-          .includes(selectedLocation.toLowerCase());
-      const matchesFees =
-        professional.fees_min >= feeRange[0] &&
-        professional.fees_max <= feeRange[1];
-
+      // Availability filter
       const matchesAvailability =
         availabilityFilter === "all" ||
-        (availabilityFilter === "available" &&
-          professional.currently_available) ||
-        (availabilityFilter === "unavailable" &&
-          !professional.currently_available);
+        (availabilityFilter === "available" && expert.availability === "available") ||
+        (availabilityFilter === "busy" && expert.availability !== "available");
 
-      const matchesDate =
-        !dateFilter ||
-        professional.currently_available ||
-        (professional.next_available_date &&
-          new Date(professional.next_available_date) >= new Date(dateFilter));
+      // Date filter (if needed)
+      const matchesDate = !dateFilter ||
+        expert.availability === "available" ||
+        (expert.availability_start && new Date(expert.availability_start) >= new Date(dateFilter));
 
-      return (
-        matchesQuery &&
-        matchesField &&
-        matchesLocation &&
-        matchesFees &&
-        matchesAvailability &&
-        matchesDate
-      );
+      return matchesFeeRange && matchesAvailability && matchesDate;
+    }).sort((a, b) => {
+      switch (sortBy) {
+        case "name":
+          return a.name.localeCompare(b.name);
+        case "experience":
+          return b.experience_years - a.experience_years;
+        case "price-low":
+          return a.fees_min - b.fees_min;
+        case "price-high":
+          return b.fees_max - a.fees_max;
+        case "location":
+          return a.location.localeCompare(b.location);
+        default:
+          return 0;
+      }
     });
-
-    // Sort results
-    switch (sortBy) {
-      case "experience":
-        return results.sort(
-          (a, b) => (b.experience_years || 0) - (a.experience_years || 0),
-        );
-      case "price-low":
-        return results.sort((a, b) => a.fees_min - b.fees_min);
-      case "price-high":
-        return results.sort((a, b) => b.fees_min - a.fees_min);
-      case "name":
-        return results.sort((a, b) => a.name.localeCompare(b.name));
-      default:
-        return results;
-    }
-  }, [searchQuery, selectedField, selectedLocation, feeRange, sortBy]);
+  }, [
+    experts,
+    feeRange,
+    availabilityFilter,
+    dateFilter,
+    sortBy,
+  ]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -166,8 +162,8 @@ export default function Directory() {
 
   const locations = [
     ...new Set(
-      mockProfessionals.map(
-        (p) => p.location.split(",")[1]?.trim() || p.location,
+      experts.map(
+        (expert) => expert.location.split(",")[1]?.trim() || expert.location,
       ),
     ),
   ];
@@ -447,9 +443,36 @@ export default function Directory() {
 
           {/* Professionals Grid */}
           <div className="lg:col-span-3">
-            {filteredProfessionals.length === 0 ? (
+            {loading ? (
               <div className="text-center py-12">
-                <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
+                <div className="w-16 h-16 mx-auto mb-4 bg-gray-700 rounded-full flex items-center justify-center animate-pulse">
+                  <Search className="w-8 h-8 text-gray-400" />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-2">
+                  Loading experts...
+                </h3>
+                <p className="text-gray-300">
+                  Finding the perfect experts for you
+                </p>
+              </div>
+            ) : error ? (
+              <div className="text-center py-12">
+                <div className="w-16 h-16 mx-auto mb-4 bg-red-100 rounded-full flex items-center justify-center">
+                  <Search className="w-8 h-8 text-red-400" />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-2">
+                  Error loading experts
+                </h3>
+                <p className="text-gray-300 mb-4">
+                  {error}
+                </p>
+                <Button onClick={() => window.location.reload()}>
+                  Try Again
+                </Button>
+              </div>
+            ) : filteredProfessionals.length === 0 ? (
+              <div className="text-center py-12">
+                <div className="w-16 h-16 mx-auto mb-4 bg-gray-700 rounded-full flex items-center justify-center">
                   <Search className="w-8 h-8 text-gray-400" />
                 </div>
                 <h3 className="text-lg font-semibold text-gray-300 mb-2">
@@ -474,7 +497,7 @@ export default function Directory() {
                       <CardContent className="p-0">
                         <div className="relative">
                           <img
-                            src={professional.photo}
+                            src={professional.avatar || "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIyNCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwLCA2MCkiPjxzdmcgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggZD0iTTIwIDIxdi0yYTQgNCAwIDAgMC00LTRIOGE0IDQgMCAwIDAtNCA0djIiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjciIHI9IjQiLz48L3N2Zz48L2c+PC9zdmc+"}
                             alt={professional.name}
                             className="w-full h-48 object-cover"
                           />
@@ -522,14 +545,16 @@ export default function Directory() {
                             )}
                             <div className="flex items-center text-sm">
                               <div
-                                className={`w-2 h-2 rounded-full mr-2 ${professional.currently_available ? "bg-green-500" : "bg-orange-500"}`}
+                                className={`w-2 h-2 rounded-full mr-2 ${professional.availability === "available" ? "bg-green-500" : "bg-orange-500"}`}
                               ></div>
                               <span
-                                className={`font-medium ${professional.currently_available ? "text-green-700" : "text-orange-700"}`}
+                                className={`font-medium ${professional.availability === "available" ? "text-green-700" : "text-orange-700"}`}
                               >
-                                {professional.currently_available
+                                {professional.availability === "available"
                                   ? "Available Now"
-                                  : `Next: ${professional.next_available_date ? new Date(professional.next_available_date).toLocaleDateString("en-IN") : "TBD"}`}
+                                  : professional.availability === "busy"
+                                    ? "Currently Busy"
+                                    : "Unavailable"}
                               </span>
                             </div>
                           </div>
