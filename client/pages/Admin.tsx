@@ -22,15 +22,16 @@ import { useAuth } from '@/contexts/AuthContext';
 import { AuthHeader } from '@/components/AuthHeader';
 import { toast } from '@/hooks/use-toast';
 import {
-  getPlatformAnalytics,
-  getAllUsers,
-  getPendingExperts,
-  getAllExperts,
+  getAnalytics,
+  getUsers,
+  getExperts,
   updateExpertStatus,
-  getNotificationsByUserId,
-  getAllBookings,
-  User
-} from '@shared/completeDatabase';
+  getBookings,
+  updateUser,
+  DatabaseUser,
+  DatabaseExpert,
+  DatabaseBooking
+} from '@shared/supabaseIntegration';
 import { debugStorageState, clearAllStorageData, getStoredPasswords } from '@shared/persistentDatabase';
 
 // Mock admin data
