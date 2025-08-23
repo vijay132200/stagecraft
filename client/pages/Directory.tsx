@@ -443,9 +443,36 @@ export default function Directory() {
 
           {/* Professionals Grid */}
           <div className="lg:col-span-3">
-            {filteredProfessionals.length === 0 ? (
+            {loading ? (
               <div className="text-center py-12">
-                <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
+                <div className="w-16 h-16 mx-auto mb-4 bg-gray-700 rounded-full flex items-center justify-center animate-pulse">
+                  <Search className="w-8 h-8 text-gray-400" />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-2">
+                  Loading experts...
+                </h3>
+                <p className="text-gray-300">
+                  Finding the perfect experts for you
+                </p>
+              </div>
+            ) : error ? (
+              <div className="text-center py-12">
+                <div className="w-16 h-16 mx-auto mb-4 bg-red-100 rounded-full flex items-center justify-center">
+                  <Search className="w-8 h-8 text-red-400" />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-2">
+                  Error loading experts
+                </h3>
+                <p className="text-gray-300 mb-4">
+                  {error}
+                </p>
+                <Button onClick={() => window.location.reload()}>
+                  Try Again
+                </Button>
+              </div>
+            ) : filteredProfessionals.length === 0 ? (
+              <div className="text-center py-12">
+                <div className="w-16 h-16 mx-auto mb-4 bg-gray-700 rounded-full flex items-center justify-center">
                   <Search className="w-8 h-8 text-gray-400" />
                 </div>
                 <h3 className="text-lg font-semibold text-gray-300 mb-2">
