@@ -6,7 +6,8 @@ import {
   RegisterData,
   saveTokenToStorage,
   getTokenFromStorage,
-  removeTokenFromStorage
+  removeTokenFromStorage,
+  verifyToken
 } from '@shared/auth';
 import {
   createUser,
