@@ -256,7 +256,7 @@ export function createUser(userData: {
       email: userData.email,
       phone: userData.phone || '',
       type: userData.role,
-      status: newUser.status
+      status: newUser.status === 'active' ? 'approved' : newUser.status as 'pending' | 'approved' | 'rejected'
     });
 
     // Create welcome notification

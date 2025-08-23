@@ -1,5 +1,5 @@
 // Database schema and API for STAGECRAFT platform
-import { User, UserRegistration } from './auth';
+import { User } from './auth';
 
 // Database entities
 export interface Expert {
