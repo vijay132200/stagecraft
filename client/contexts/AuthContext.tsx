@@ -42,8 +42,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (result.success) {
           setUser(result.user);
           setProfile(result.profile);
-        } else {
-          console.warn('Auth initialization warning:', result.error);
         }
       } catch (error) {
         console.warn('Auth initialization failed:', error);
