@@ -19,7 +19,7 @@ interface AuthHeaderProps {
 
 export function AuthHeader({ currentPage }: AuthHeaderProps) {
   const [showAuthDialog, setShowAuthDialog] = useState(false);
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, profile, isAuthenticated, logout } = useAuth();
 
   const handleSignInClick = () => {
     setShowAuthDialog(true);
