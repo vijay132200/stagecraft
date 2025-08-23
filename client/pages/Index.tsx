@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Search,
   Star,
@@ -34,6 +34,7 @@ import {
 import { AuthHeader } from "@/components/AuthHeader";
 
 export default function Index() {
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
   const [stats, setStats] = useState({
     totalExperts: 0,
@@ -61,8 +62,8 @@ export default function Index() {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    // Navigate to directory with search query
-    window.location.href = `/directory?q=${encodeURIComponent(searchQuery)}`;
+    // Navigate to directory with search query using React Router
+    navigate(`/directory?q=${encodeURIComponent(searchQuery)}`);
   };
 
   return (
