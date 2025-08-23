@@ -94,12 +94,12 @@ router.post('/auth/register', (req, res) => {
     
     if (result.success) {
       // Track the registration
-      trackRegistration({
+      await trackEvent('user_registration', {
         name,
         email,
-        phone: '',
-        type: role,
-        status: 'pending'
+        role,
+        status: 'pending',
+        timestamp: new Date().toISOString()
       });
       
       res.json({ 
@@ -148,15 +148,16 @@ router.post('/experts', authenticateToken, async (req: any, res) => {
     const expert = createExpert(expertData);
 
     // Track the expert registration
-    trackRegistration({
+    await trackEvent('expert_registration', {
       name: expert.name,
       email: expert.email,
       phone: expert.phone,
-      type: 'expert',
+      role: 'expert',
       status: 'pending',
       field_of_expertise: expert.field_of_expertise,
       experience_years: expert.experience_years,
-      location: expert.location
+      location: expert.location,
+      timestamp: new Date().toISOString()
     });
 
     // Send welcome email (don't block response on email failure)
