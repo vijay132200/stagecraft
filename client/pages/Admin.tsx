@@ -168,49 +168,79 @@ export default function Admin() {
   }, []);
 
   // Expert approval functions
-  const handleApproveExpert = (expertId: string) => {
-    const result = updateExpertStatus(expertId, 'approved', user?.id || 'admin');
-    if (result.success) {
-      toast({
-        title: "Expert Approved",
-        description: `${result.expert?.name} has been approved and is now live on the platform!`,
-      });
-      // Refresh data
-      setPendingExperts(getPendingExperts());
-      setRealStats(getRealStats());
-    } else {
+  const handleApproveExpert = async (expertId: string) => {
+    try {
+      const result = await updateExpertStatus(expertId, 'approved');
+      if (result.success) {
+        toast({
+          title: "Expert Approved",
+          description: `${result.expert?.name} has been approved and is now live on the platform!`,
+        });
+        // Refresh data
+        const [pendingResult, statsResult] = await Promise.all([
+          getExperts({ status: 'pending' }),
+          getRealStats()
+        ]);
+
+        if (pendingResult.success) {
+          setPendingExperts(pendingResult.experts);
+        }
+        setRealStats(statsResult);
+      } else {
+        toast({
+          title: "Error",
+          description: result.error || "Failed to approve expert",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
       toast({
         title: "Error",
-        description: result.error || "Failed to approve expert",
+        description: "Failed to approve expert",
         variant: "destructive",
       });
     }
   };
 
-  const handleRejectExpert = (expertId: string) => {
-    const result = updateExpertStatus(expertId, 'rejected', user?.id || 'admin');
-    if (result.success) {
-      toast({
-        title: "Expert Rejected",
-        description: `${result.expert?.name}'s application has been rejected.`,
-      });
-      // Refresh data
-      setPendingExperts(getPendingExperts());
-      setRealStats(getRealStats());
-    } else {
+  const handleRejectExpert = async (expertId: string) => {
+    try {
+      const result = await updateExpertStatus(expertId, 'rejected');
+      if (result.success) {
+        toast({
+          title: "Expert Rejected",
+          description: `${result.expert?.name}'s application has been rejected.`,
+        });
+        // Refresh data
+        const [pendingResult, statsResult] = await Promise.all([
+          getExperts({ status: 'pending' }),
+          getRealStats()
+        ]);
+
+        if (pendingResult.success) {
+          setPendingExperts(pendingResult.experts);
+        }
+        setRealStats(statsResult);
+      } else {
+        toast({
+          title: "Error",
+          description: result.error || "Failed to reject expert",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
       toast({
         title: "Error",
-        description: result.error || "Failed to reject expert",
+        description: "Failed to reject expert",
         variant: "destructive",
       });
     }
   };
 
   // Get all experts from database (both pending and approved)
-  const allExperts = [...pendingExperts, ...getAllExperts()];
+  const combinedExperts = [...pendingExperts, ...allExperts];
 
   // Convert database experts to the format expected by the admin table
-  const databaseProfessionals = allExperts.map(expert => ({
+  const databaseProfessionals = combinedExperts.map(expert => ({
     id: expert.id,
     name: expert.name,
     email: expert.email,
@@ -222,7 +252,7 @@ export default function Admin() {
     fees_max: expert.fees_max,
     profile_status: expert.status,
     photo: expert.avatar || '',
-    created_at: expert.createdAt,
+    created_at: expert.created_at,
     topics: expert.topics || [],
     bio: expert.bio || ''
   }));
