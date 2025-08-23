@@ -908,7 +908,10 @@ export default function Admin() {
                     });
                     setEditDialogOpen(false);
                     // Refresh data
-                    setAllUsers(getAllUsers());
+                    const usersResult = await getUsers();
+                    if (usersResult.success) {
+                      setAllUsers(usersResult.users);
+                    }
                   }}
                 >
                   <Save className="w-4 h-4 mr-2" />
