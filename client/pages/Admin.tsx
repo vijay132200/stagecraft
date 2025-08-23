@@ -302,27 +302,9 @@ export default function Admin() {
               Admin Panel
             </Badge>
             <Badge variant="outline" className="text-orange-400 border-orange-600">
-              {realStats.todayRegistrations} new registrations today
+              <Clock className="w-3 h-3 mr-1" />
+              Live Data from Supabase
             </Badge>
-            <Button
-              onClick={() => debugStorageState()}
-              variant="outline"
-              size="sm"
-              className="text-blue-400 border-blue-600"
-            >
-              Debug DB
-            </Button>
-            <Button
-              onClick={() => {
-                clearAllStorageData();
-                window.location.reload();
-              }}
-              variant="outline"
-              size="sm"
-              className="text-red-400 border-red-600"
-            >
-              Clear DB
-            </Button>
           </div>
         </div>
 
