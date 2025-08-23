@@ -39,8 +39,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { fieldsOfExpertise } from "@shared/mockData";
-import { getAllExperts, getExpertById } from "@shared/supabaseDatabase";
+import { mockProfessionals, fieldsOfExpertise } from "@shared/mockData";
+import { getAllExperts } from "@shared/completeDatabase";
 
 export default function Professional() {
   const { id } = useParams();
@@ -48,74 +48,46 @@ export default function Professional() {
   const [selectedDate, setSelectedDate] = useState("");
   const [bookingMessage, setBookingMessage] = useState("");
 
-  const [professional, setProfessional] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  // Try to find in database first, then fall back to mock data
+  const dbExperts = getAllExperts();
+  const dbExpert = dbExperts.find((e) => e.id === id);
 
-  useEffect(() => {
-    const loadProfessional = async () => {
-      try {
-        setLoading(true);
-        const dbExpert = await getExpertById(id!);
-
-        if (dbExpert) {
-          // Convert database expert to Professional format
-          const professionalData = {
-            id: dbExpert.id,
-            name: dbExpert.name,
-            photo:
-              dbExpert.avatar ||
-              "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIyNCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwLCA2MCkiPjxzdmcgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggZD0iTTIwIDIxdi0yYTQgNCAwIDAgMC00LTRIOGE0IDQgMCAwIDAtNCA0djIiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjciIHI9IjQiLz48L3N2Zz48L2c+PC9zdmc+",
-            bio: dbExpert.bio,
-            topics: dbExpert.topics,
-            fees_min: dbExpert.fees_min,
-            fees_max: dbExpert.fees_max,
-            availability_start: "2024-01-01",
-            availability_end: "2024-12-31",
-            location: dbExpert.location,
-            field_of_expertise: dbExpert.field_of_expertise,
-            social_links: dbExpert.social_links || [],
-            profile_status: "approved" as const,
-            languages: dbExpert.languages || ["English"],
-            experience_years: dbExpert.experience_years,
-            currently_available: dbExpert.availability === "available",
-            next_available_date:
-              dbExpert.availability === "available" ? undefined : "2024-03-01",
-            available_until:
-              dbExpert.availability === "available" ? "2024-12-31" : undefined,
-          };
-          setProfessional(professionalData);
-        } else {
-          setProfessional(null);
-        }
-      } catch (error) {
-        console.error("Error loading professional:", error);
-        setProfessional(null);
-      } finally {
-        setLoading(false);
-      }
+  let professional;
+  if (dbExpert) {
+    // Convert database expert to Professional format
+    professional = {
+      id: dbExpert.id,
+      name: dbExpert.name,
+      photo:
+        dbExpert.avatar ||
+        "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIyNCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwLCA2MCkiPjxzdmcgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggZD0iTTIwIDIxdi0yYTQgNCAwIDAgMC00LTRIOGE0IDQgMCAwIDAtNCA0djIiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjciIHI9IjQiLz48L3N2Zz48L2c+PC9zdmc+",
+      bio: dbExpert.bio,
+      topics: dbExpert.topics,
+      fees_min: dbExpert.fees_min,
+      fees_max: dbExpert.fees_max,
+      availability_start: "2024-01-01",
+      availability_end: "2024-12-31",
+      location: dbExpert.location,
+      field_of_expertise: dbExpert.field_of_expertise,
+      social_links: dbExpert.socialLinks || [],
+      profile_status: "approved" as const,
+      languages: dbExpert.languages || ["English"],
+      experience_years: dbExpert.experience_years,
+      currently_available: dbExpert.availability === "available",
+      next_available_date:
+        dbExpert.availability === "available" ? undefined : "2024-03-01",
+      available_until:
+        dbExpert.availability === "available" ? "2024-12-31" : undefined,
     };
-
-    if (id) {
-      loadProfessional();
-    }
-  }, [id]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
-          <p className="text-white">Loading professional...</p>
-        </div>
-      </div>
-    );
+  } else {
+    professional = mockProfessionals.find((p) => p.id === id);
   }
 
   if (!professional) {
     return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-white mb-4">
+          <h1 className="text-2xl font-bold text-gray-900 mb-4">
             Professional not found
           </h1>
           <Link to="/directory">
@@ -228,16 +200,16 @@ export default function Professional() {
 
       <div className="container mx-auto px-4 py-8">
         {/* Breadcrumb */}
-        <div className="flex items-center space-x-2 text-sm text-gray-400 mb-6">
+        <div className="flex items-center space-x-2 text-sm text-gray-600 mb-6">
           <Link
             to="/directory"
-            className="hover:text-blue-400 flex items-center"
+            className="hover:text-blue-600 flex items-center"
           >
             <ArrowLeft className="w-4 h-4 mr-1" />
             Back to Directory
           </Link>
           <span>/</span>
-          <span className="text-white">{professional.name}</span>
+          <span className="text-gray-900">{professional.name}</span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -264,7 +236,7 @@ export default function Professional() {
                   <div className="flex-1">
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
                       <div>
-                        <h1 className="text-3xl font-bold text-white mb-2">
+                        <h1 className="text-3xl font-bold text-gray-900 mb-2">
                           {professional.name}
                         </h1>
                         <div className="flex items-center gap-4 mb-4">
@@ -296,15 +268,15 @@ export default function Professional() {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                      <div className="flex items-center text-gray-400">
+                      <div className="flex items-center text-gray-600">
                         <MapPin className="w-4 h-4 mr-2" />
                         {professional.location}
                       </div>
-                      <div className="flex items-center text-gray-400">
+                      <div className="flex items-center text-gray-600">
                         <Clock className="w-4 h-4 mr-2" />
                         {professional.experience_years} years exp.
                       </div>
-                      <div className="flex items-center text-gray-400">
+                      <div className="flex items-center text-gray-600">
                         <Languages className="w-4 h-4 mr-2" />
                         {professional.languages?.join(", ")}
                       </div>
@@ -320,7 +292,7 @@ export default function Professional() {
                 <CardTitle>About</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-300 leading-relaxed">
+                <p className="text-gray-700 leading-relaxed">
                   {professional.bio}
                 </p>
               </CardContent>
@@ -397,11 +369,11 @@ export default function Professional() {
                           />
                         ))}
                       </div>
-                      <span className="ml-2 text-sm text-gray-400">
+                      <span className="ml-2 text-sm text-gray-600">
                         Harvard Business School
                       </span>
                     </div>
-                    <p className="text-gray-300 italic">
+                    <p className="text-gray-700 italic">
                       "Exceptional presentation on {professional.topics[0]}.
                       Engaging, knowledgeable, and perfectly tailored to our
                       audience."
@@ -418,11 +390,11 @@ export default function Professional() {
                           />
                         ))}
                       </div>
-                      <span className="ml-2 text-sm text-gray-400">
+                      <span className="ml-2 text-sm text-gray-600">
                         TechCorp Summit
                       </span>
                     </div>
-                    <p className="text-gray-300 italic">
+                    <p className="text-gray-700 italic">
                       "Outstanding workshop delivery. Clear, practical insights
                       that our team immediately implemented."
                     </p>
@@ -449,8 +421,8 @@ export default function Professional() {
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
                   <div className="flex items-center">
-                    <IndianRupee className="w-5 h-5 text-gray-400 mr-2" />
-                    <span className="text-sm text-gray-400">Fee Range</span>
+                    <IndianRupee className="w-5 h-5 text-gray-600 mr-2" />
+                    <span className="text-sm text-gray-600">Fee Range</span>
                   </div>
                   <span className="font-semibold">
                     ₹{professional.fees_min.toLocaleString("en-IN")} - ₹
@@ -474,7 +446,7 @@ export default function Professional() {
                         : "Currently Busy"}
                     </span>
                   </div>
-                  <div className="text-sm text-gray-400 space-y-1">
+                  <div className="text-sm text-gray-600 space-y-1">
                     {professional.currently_available ? (
                       <p>
                         Available until{" "}
