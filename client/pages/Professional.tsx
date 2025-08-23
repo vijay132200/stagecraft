@@ -559,11 +559,61 @@ export default function Professional() {
                       <div className="flex gap-2 mt-6">
                         <Button
                           className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
-                          onClick={() =>
-                            alert(
-                              "Booking system coming soon! Your request has been noted. The expert will be contacted via email.",
-                            )
-                          }
+                          onClick={async () => {
+                            try {
+                              // Validate required fields
+                              if (!bookingData.clientName || !bookingData.clientEmail || !bookingData.eventType) {
+                                alert('Please fill in all required fields (Name, Email, Event Type)');
+                                return;
+                              }
+
+                              // Create booking in Supabase
+                              const result = await createBooking({
+                                client_id: user?.id || 'anonymous',
+                                expert_id: professional.id,
+                                client_name: bookingData.clientName,
+                                client_email: bookingData.clientEmail,
+                                client_phone: bookingData.clientPhone,
+                                organization: bookingData.organization,
+                                event_type: bookingData.eventType,
+                                event_date: selectedDate || undefined,
+                                audience_size: bookingData.audienceSize ? parseInt(bookingData.audienceSize) : undefined,
+                                budget_range: bookingData.budgetRange,
+                                message: bookingMessage,
+                                status: 'pending'
+                              });
+
+                              if (result.success) {
+                                // Track booking event
+                                await trackEvent('booking_created', {
+                                  expertId: professional.id,
+                                  expertName: professional.name,
+                                  eventType: bookingData.eventType,
+                                  userId: user?.id
+                                });
+
+                                alert('Booking request sent successfully! The expert will contact you soon.');
+
+                                // Reset form
+                                setBookingData({
+                                  clientName: '',
+                                  clientEmail: '',
+                                  clientPhone: '',
+                                  organization: '',
+                                  eventType: '',
+                                  audienceSize: '',
+                                  budgetRange: ''
+                                });
+                                setSelectedDate('');
+                                setBookingMessage('');
+                              } else {
+                                alert(`Failed to send booking request: ${result.error}`);
+                              }
+                            } catch (error) {
+                              console.error('Booking error:', error);
+                              alert('Failed to send booking request. Please try again.');
+                            }
+                          }}
                         >
                           Send Booking Request
                         </Button>
