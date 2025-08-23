@@ -87,7 +87,7 @@ export default function Professional() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">
+          <h1 className="text-2xl font-bold text-white mb-4">
             Professional not found
           </h1>
           <Link to="/directory">
@@ -209,7 +209,7 @@ export default function Professional() {
             Back to Directory
           </Link>
           <span>/</span>
-          <span className="text-gray-900">{professional.name}</span>
+          <span className="text-white">{professional.name}</span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -236,7 +236,7 @@ export default function Professional() {
                   <div className="flex-1">
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
                       <div>
-                        <h1 className="text-3xl font-bold text-gray-900 mb-2">
+                        <h1 className="text-3xl font-bold text-white mb-2">
                           {professional.name}
                         </h1>
                         <div className="flex items-center gap-4 mb-4">
@@ -268,15 +268,15 @@ export default function Professional() {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                      <div className="flex items-center text-gray-600">
+                      <div className="flex items-center text-gray-300">
                         <MapPin className="w-4 h-4 mr-2" />
                         {professional.location}
                       </div>
-                      <div className="flex items-center text-gray-600">
+                      <div className="flex items-center text-gray-300">
                         <Clock className="w-4 h-4 mr-2" />
                         {professional.experience_years} years exp.
                       </div>
-                      <div className="flex items-center text-gray-600">
+                      <div className="flex items-center text-gray-300">
                         <Languages className="w-4 h-4 mr-2" />
                         {professional.languages?.join(", ")}
                       </div>
@@ -292,7 +292,7 @@ export default function Professional() {
                 <CardTitle>About</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-700 leading-relaxed">
+                <p className="text-gray-200 leading-relaxed">
                   {professional.bio}
                 </p>
               </CardContent>
@@ -373,7 +373,7 @@ export default function Professional() {
                         Harvard Business School
                       </span>
                     </div>
-                    <p className="text-gray-700 italic">
+                    <p className="text-gray-200 italic">
                       "Exceptional presentation on {professional.topics[0]}.
                       Engaging, knowledgeable, and perfectly tailored to our
                       audience."
@@ -394,7 +394,7 @@ export default function Professional() {
                         TechCorp Summit
                       </span>
                     </div>
-                    <p className="text-gray-700 italic">
+                    <p className="text-gray-200 italic">
                       "Outstanding workshop delivery. Clear, practical insights
                       that our team immediately implemented."
                     </p>
