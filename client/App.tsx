@@ -9,6 +9,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { trackPageVisit } from "@shared/analytics";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { initializeDatabase } from "@shared/supabaseIntegration";
 import ChatSystem from "@/components/ChatSystem";
 import Index from "./pages/Index";
 import Directory from "./pages/Directory";
@@ -32,6 +33,25 @@ function AnalyticsTracker() {
   useEffect(() => {
     trackPageVisit(location.pathname);
   }, [location]);
+
+  // Initialize database connection on app start
+  useEffect(() => {
+    const checkDatabase = async () => {
+      try {
+        const result = await initializeDatabase();
+        if (result.success) {
+          console.log('✅ Supabase connection established');
+        } else {
+          console.error('❌ Supabase connection failed:', result.error);
+          console.error('Please check your .env.local file and database setup');
+        }
+      } catch (error) {
+        console.error('❌ Database initialization error:', error);
+      }
+    };
+
+    checkDatabase();
+  }, []);
 
   return null;
 }
