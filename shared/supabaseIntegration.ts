@@ -158,9 +158,23 @@ export async function signOut() {
 
 export async function getCurrentUser() {
   try {
+    // First check if we have a session
+    const { data: { session } } = await supabase.auth.getSession();
+
+    if (!session) {
+      // No session, return null user gracefully
+      return { success: true, user: null, profile: null };
+    }
+
     const { data: { user }, error } = await supabase.auth.getUser();
-    
-    if (error) throw error;
+
+    if (error) {
+      // Handle auth errors gracefully
+      if (error.message.includes('Auth session missing')) {
+        return { success: true, user: null, profile: null };
+      }
+      throw error;
+    }
 
     if (user) {
       // Get user profile
@@ -170,17 +184,22 @@ export async function getCurrentUser() {
         .eq('id', user.id)
         .single();
 
-      return { 
-        success: true, 
-        user, 
-        profile: profile || null 
+      if (profileError && !profileError.message.includes('No rows')) {
+        console.warn('Profile fetch error:', profileError);
+      }
+
+      return {
+        success: true,
+        user,
+        profile: profile || null
       };
     }
 
     return { success: true, user: null, profile: null };
   } catch (error: any) {
     console.error('Get current user error:', error);
-    return { success: false, error: error.message };
+    // Always return success to prevent auth loops
+    return { success: true, user: null, profile: null };
   }
 }
 
@@ -351,6 +370,11 @@ export async function updateUser(userId: string, updates: Partial<DatabaseUser>)
 // Analytics Functions
 export async function trackEvent(eventType: string, metadata?: any, userId?: string) {
   try {
+    // Silently fail if we're in server environment or analytics table doesn't exist
+    if (typeof window === 'undefined') {
+      return { success: true }; // Server-side, skip tracking
+    }
+
     const { error } = await supabase
       .from('analytics')
       .insert([{
@@ -358,14 +382,36 @@ export async function trackEvent(eventType: string, metadata?: any, userId?: str
         user_id: userId || null,
         metadata: metadata || {},
         ip_address: null, // Will be set by database trigger if needed
-        user_agent: navigator.userAgent
+        user_agent: typeof navigator !== 'undefined' ? navigator.userAgent : 'Unknown'
       }]);
 
-    if (error) throw error;
+    if (error) {
+      // Handle common errors gracefully
+      if (error.message.includes('relation "analytics" does not exist')) {
+        console.warn('Analytics table not found - skipping event tracking. Run database schema to enable analytics.');
+        return { success: true }; // Don't fail the app for missing analytics
+      }
+
+      if (error.message.includes('permission denied')) {
+        console.warn('No permission to insert analytics - skipping event tracking.');
+        return { success: true }; // Don't fail the app for permission issues
+      }
+
+      throw error;
+    }
+
     return { success: true };
   } catch (error: any) {
-    console.error('Track event error:', error);
-    return { success: false, error: error.message };
+    // Improved error logging
+    console.warn('Track event failed:', {
+      eventType,
+      error: error.message || String(error),
+      code: error.code,
+      details: error.details
+    });
+
+    // Always return success to prevent tracking errors from breaking the app
+    return { success: true };
   }
 }
 

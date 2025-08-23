@@ -42,9 +42,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (result.success) {
           setUser(result.user);
           setProfile(result.profile);
+        } else {
+          console.warn('Auth initialization warning:', result.error);
         }
       } catch (error) {
-        console.error('Auth initialization failed:', error);
+        console.warn('Auth initialization failed:', error);
+        // Set to unauthenticated state
+        setUser(null);
+        setProfile(null);
       } finally {
         setIsLoading(false);
       }
@@ -55,24 +60,40 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, session) => {
-        if (event === 'SIGNED_IN' && session?.user) {
-          setUser(session.user);
+        try {
+          if (event === 'SIGNED_IN' && session?.user) {
+            setUser(session.user);
 
-          // Get user profile
-          const { data: profile } = await supabase
-            .from('users')
-            .select('*')
-            .eq('id', session.user.id)
-            .single();
+            // Get user profile with error handling
+            try {
+              const { data: profile, error } = await supabase
+                .from('users')
+                .select('*')
+                .eq('id', session.user.id)
+                .single();
 
-          setProfile(profile);
-          await trackEvent('user_signed_in', { userId: session.user.id });
-        } else if (event === 'SIGNED_OUT') {
-          setUser(null);
-          setProfile(null);
-          await trackEvent('user_signed_out');
+              if (error && !error.message.includes('No rows')) {
+                console.warn('Profile fetch error:', error);
+              }
+              setProfile(profile || null);
+            } catch (profileError) {
+              console.warn('Failed to fetch user profile:', profileError);
+              setProfile(null);
+            }
+
+            // Track sign in (with safe error handling)
+            trackEvent('user_signed_in', { userId: session.user.id }).catch(console.warn);
+          } else if (event === 'SIGNED_OUT') {
+            setUser(null);
+            setProfile(null);
+            // Track sign out (with safe error handling)
+            trackEvent('user_signed_out').catch(console.warn);
+          }
+        } catch (error) {
+          console.warn('Auth state change error:', error);
+        } finally {
+          setIsLoading(false);
         }
-        setIsLoading(false);
       }
     );
 
