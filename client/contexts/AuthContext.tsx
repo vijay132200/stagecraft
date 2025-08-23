@@ -1,19 +1,14 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import type { User as SupabaseUser } from '@supabase/supabase-js';
+import { supabase } from '../supabaseClient.js';
 import {
-  User,
-  AuthState,
-  LoginCredentials,
-  RegisterData,
-  saveTokenToStorage,
-  getTokenFromStorage,
-  removeTokenFromStorage,
-  verifyToken
-} from '@shared/auth';
-import {
-  createUser,
-  loginUser as dbLoginUser,
-  getUserById
-} from '@shared/completeDatabase';
+  signUpWithEmail,
+  signInWithEmail,
+  signOut,
+  getCurrentUser,
+  trackEvent,
+  DatabaseUser
+} from '@shared/supabaseIntegration';
 
 interface AuthContextValue extends AuthState {
   login: (credentials: LoginCredentials) => Promise<{ success: boolean; error?: string }>;
