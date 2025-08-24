@@ -39,6 +39,7 @@ import {
   DatabaseExpert
 } from "@shared/supabaseIntegration";
 import { useAuth } from "@/contexts/AuthContext";
+import { EmptyStateMessage } from "@/components/EmptyStateMessage";
 
 export default function Directory() {
   const { user } = useAuth();
