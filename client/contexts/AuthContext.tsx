@@ -16,6 +16,7 @@ interface AuthContextValue {
   profile: DatabaseUser | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  error: string | null;
   login: (
     email: string,
     password: string,
@@ -28,6 +29,7 @@ interface AuthContextValue {
     phone?: string;
   }) => Promise<{ success: boolean; error?: string }>;
   logout: () => void;
+  clearError: () => void;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -36,130 +38,212 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<SupabaseUser | null>(null);
   const [profile, setProfile] = useState<DatabaseUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const isAuthenticated = !!user;
+
+  // Use refs for cleanup tracking
+  const mountedRef = React.useRef(true);
+  const subscriptionRef = React.useRef<any>(null);
+  const timeoutRef = React.useRef<NodeJS.Timeout | null>(null);
+
+  // Safe state updater that checks if component is still mounted
+  const safeSetState = React.useCallback((updater: () => void) => {
+    if (mountedRef.current) {
+      try {
+        updater();
+      } catch (error) {
+        console.warn("State update failed:", error);
+      }
+    }
+  }, []);
 
   // Check for existing session on mount
   useEffect(() => {
-    let isMounted = true; // Track if component is still mounted
-
     const initializeAuth = async () => {
       try {
+        setError(null);
         const result = await getCurrentUser();
-        if (isMounted && result.success) {
-          setUser(result.user);
-          setProfile(result.profile);
-        }
-      } catch (error) {
-        if (isMounted) {
-          console.warn("Auth initialization failed:", error);
+
+        safeSetState(() => {
+          if (result.success) {
+            setUser(result.user);
+            setProfile(result.profile);
+          } else {
+            setUser(null);
+            setProfile(null);
+            if (result.error && !result.error.includes('session')) {
+              setError(result.error);
+            }
+          }
+        });
+      } catch (error: any) {
+        console.warn("Auth initialization failed:", error);
+        safeSetState(() => {
           setUser(null);
           setProfile(null);
-        }
+          setError(error.message || 'Authentication initialization failed');
+        });
       } finally {
-        if (isMounted) {
+        safeSetState(() => {
           setIsLoading(false);
-        }
+        });
       }
     };
 
     initializeAuth();
 
-    // Listen for auth changes
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (event, session) => {
-      if (!isMounted) return; // Prevent state updates after unmount
+    // Listen for auth changes with improved error handling
+    try {
+      const {
+        data: { subscription },
+      } = supabase.auth.onAuthStateChange(async (event, session) => {
+        if (!mountedRef.current) return; // Prevent operations after unmount
 
-      try {
-        if (event === "SIGNED_IN" && session?.user) {
-          setUser(session.user);
+        try {
+          setError(null); // Clear any previous errors
 
-          // Get user profile with error handling
-          try {
-            const { data: profile, error } = await supabase
-              .from("users")
-              .select("*")
-              .eq("id", session.user.id)
-              .single();
+          if (event === "SIGNED_IN" && session?.user) {
+            safeSetState(() => {
+              setUser(session.user);
+            });
 
-            if (isMounted) {
-              if (error && !error.message.includes("No rows")) {
-                console.warn("Profile fetch error:", error);
-              }
-              setProfile(profile || null);
-            }
-          } catch (profileError) {
-            if (isMounted) {
+            // Get user profile with improved error handling
+            try {
+              const { data: profile, error: profileError } = await supabase
+                .from("users")
+                .select("*")
+                .eq("id", session.user.id)
+                .single();
+
+              safeSetState(() => {
+                if (profileError) {
+                  if (!profileError.message.includes("No rows")) {
+                    console.warn("Profile fetch error:", profileError);
+                    setError(`Profile fetch failed: ${profileError.message}`);
+                  }
+                  setProfile(null);
+                } else {
+                  setProfile(profile || null);
+                }
+              });
+            } catch (profileError: any) {
               console.warn("Failed to fetch user profile:", profileError);
-              setProfile(null);
+              safeSetState(() => {
+                setProfile(null);
+                setError('Failed to load user profile');
+              });
             }
-          }
 
-          // Track sign in (with safe error handling) - non-blocking
-          if (isMounted) {
+            // Track sign in (with safe error handling) - non-blocking
             trackEvent("user_signed_in", { userId: session.user.id }).catch(
               () => {
                 // Silent fail for tracking
               },
             );
-          }
-        } else if (event === "SIGNED_OUT") {
-          if (isMounted) {
-            setUser(null);
-            setProfile(null);
+          } else if (event === "SIGNED_OUT") {
+            safeSetState(() => {
+              setUser(null);
+              setProfile(null);
+            });
+
             // Track sign out (with safe error handling) - non-blocking
             trackEvent("user_signed_out").catch(() => {
               // Silent fail for tracking
             });
+          } else if (event === "TOKEN_REFRESHED") {
+            // Handle token refresh
+            console.log("Auth token refreshed");
           }
-        }
-      } catch (error) {
-        if (isMounted) {
+        } catch (error: any) {
           console.warn("Auth state change error:", error);
+          safeSetState(() => {
+            setError(`Authentication error: ${error.message || 'Unknown error'}`);
+          });
+        } finally {
+          safeSetState(() => {
+            setIsLoading(false);
+          });
         }
-      } finally {
-        if (isMounted) {
-          setIsLoading(false);
-        }
-      }
-    });
+      });
+
+      subscriptionRef.current = subscription;
+    } catch (error: any) {
+      console.error("Failed to set up auth listener:", error);
+      safeSetState(() => {
+        setError('Failed to initialize authentication');
+        setIsLoading(false);
+      });
+    }
 
     return () => {
-      isMounted = false; // Mark as unmounted
-      subscription.unsubscribe();
+      mountedRef.current = false; // Mark as unmounted
+
+      // Clear any pending timeouts
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
+
+      // Safely unsubscribe
+      if (subscriptionRef.current) {
+        try {
+          subscriptionRef.current.unsubscribe();
+        } catch (error) {
+          console.warn("Failed to unsubscribe from auth changes:", error);
+        }
+        subscriptionRef.current = null;
+      }
     };
-  }, []);
+  }, [safeSetState]);
 
   const login = async (
     email: string,
     password: string,
   ): Promise<{ success: boolean; error?: string }> => {
-    let isCancelled = false;
+    if (!mountedRef.current) {
+      return { success: false, error: "Component unmounted" };
+    }
 
     try {
-      setIsLoading(true);
+      safeSetState(() => {
+        setIsLoading(true);
+        setError(null);
+      });
+
       const result = await signInWithEmail(email, password);
 
-      if (isCancelled) return { success: false, error: "Operation cancelled" };
+      if (!mountedRef.current) {
+        return { success: false, error: "Operation cancelled" };
+      }
 
       if (result.success && result.user) {
-        setUser(result.user);
-        setProfile(result.profile);
+        safeSetState(() => {
+          setUser(result.user);
+          setProfile(result.profile);
+        });
+
         // Track login - non-blocking
         trackEvent("user_login", { userId: result.user.id }).catch(() => {
           // Silent fail for tracking
         });
+
         return { success: true };
       } else {
+        safeSetState(() => {
+          setError(result.error || 'Login failed');
+        });
         return { success: false, error: result.error };
       }
     } catch (error: any) {
-      if (isCancelled) return { success: false, error: "Operation cancelled" };
-      return { success: false, error: error.message || "Login failed" };
+      const errorMessage = error.message || "Login failed";
+      safeSetState(() => {
+        setError(errorMessage);
+      });
+      return { success: false, error: errorMessage };
     } finally {
-      if (!isCancelled) {
+      safeSetState(() => {
         setIsLoading(false);
-      }
+      });
     }
   };
 
@@ -170,21 +254,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     role: "admin" | "expert" | "client";
     phone?: string;
   }): Promise<{ success: boolean; error?: string }> => {
-    let isCancelled = false;
+    if (!mountedRef.current) {
+      return { success: false, error: "Component unmounted" };
+    }
 
     try {
-      setIsLoading(true);
+      safeSetState(() => {
+        setIsLoading(true);
+        setError(null);
+      });
+
       const result = await signUpWithEmail(data.email, data.password, {
         name: data.name,
         role: data.role,
         phone: data.phone,
       });
 
-      if (isCancelled) return { success: false, error: "Operation cancelled" };
+      if (!mountedRef.current) {
+        return { success: false, error: "Operation cancelled" };
+      }
 
       if (result.success && result.user) {
-        setUser(result.user);
-        setProfile(result.profile);
+        safeSetState(() => {
+          setUser(result.user);
+          setProfile(result.profile);
+        });
 
         // Track registration - non-blocking
         trackEvent("user_register", {
@@ -204,52 +298,74 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         return { success: true };
       } else {
+        safeSetState(() => {
+          setError(result.error || 'Registration failed');
+        });
         return { success: false, error: result.error };
       }
     } catch (error: any) {
-      if (isCancelled) return { success: false, error: "Operation cancelled" };
-      return { success: false, error: error.message || "Registration failed" };
+      const errorMessage = error.message || "Registration failed";
+      safeSetState(() => {
+        setError(errorMessage);
+      });
+      return { success: false, error: errorMessage };
     } finally {
-      if (!isCancelled) {
+      safeSetState(() => {
         setIsLoading(false);
-      }
+      });
     }
   };
 
   const logout = async () => {
-    let isCancelled = false;
+    if (!mountedRef.current) {
+      return;
+    }
 
     try {
-      setIsLoading(true);
+      safeSetState(() => {
+        setIsLoading(true);
+        setError(null);
+      });
+
       await signOut();
 
-      if (!isCancelled) {
+      safeSetState(() => {
         setUser(null);
         setProfile(null);
-        // Track logout - non-blocking
-        trackEvent("user_logout").catch(() => {
-          // Silent fail for tracking
-        });
-      }
-    } catch (error) {
-      if (!isCancelled) {
-        console.error("Logout error:", error);
-      }
+      });
+
+      // Track logout - non-blocking
+      trackEvent("user_logout").catch(() => {
+        // Silent fail for tracking
+      });
+    } catch (error: any) {
+      console.error("Logout error:", error);
+      safeSetState(() => {
+        setError(error.message || 'Logout failed');
+      });
     } finally {
-      if (!isCancelled) {
+      safeSetState(() => {
         setIsLoading(false);
-      }
+      });
     }
   };
+
+  const clearError = React.useCallback(() => {
+    safeSetState(() => {
+      setError(null);
+    });
+  }, [safeSetState]);
 
   const value: AuthContextValue = {
     user,
     profile,
     isAuthenticated,
     isLoading,
+    error,
     login,
     register,
     logout,
+    clearError,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
