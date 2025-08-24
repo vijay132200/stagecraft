@@ -9,7 +9,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import React, { useEffect } from "react";
 import { trackPageVisit } from "@shared/analytics";
 import { AuthProvider } from "@/contexts/AuthContext";
-import { initializeDatabase } from "@shared/supabaseIntegration";
+import { initializeDatabase } from "@shared/mockIntegration";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import ChatSystem from "@/components/ChatSystem";
 import Index from "./pages/Index";
