@@ -16,17 +16,17 @@
 
 -- Create user accounts first
 INSERT INTO users (id, email, name, role, status, phone, created_at, updated_at) VALUES
-('user-sarah-chen', 'sarah.chen@airesearch.com', 'Dr. Sarah Chen', 'expert', 'active', '+1-415-555-0101', NOW(), NOW()),
-('user-maria-rodriguez', 'maria.rodriguez@dance.com', 'Maria Rodriguez', 'expert', 'active', '+1-212-555-0102', NOW(), NOW()),
-('user-james-wilson', 'james.wilson@harvard.edu', 'Prof. James Wilson', 'expert', 'active', '+1-617-555-0103', NOW(), NOW()),
-('user-priya-sharma', 'priya.sharma@startup.com', 'Priya Sharma', 'expert', 'active', '+1-512-555-0104', NOW(), NOW()),
-('user-michael-thompson', 'michael.thompson@hospital.com', 'Dr. Michael Thompson', 'expert', 'active', '+1-206-555-0105', NOW(), NOW()),
-('user-elena-kowalski', 'elena.kowalski@observatory.edu', 'Dr. Elena Kowalski', 'expert', 'active', '+1-312-555-0106', NOW(), NOW()),
-('user-david-kim', 'david.kim@university.edu', 'Prof. David Kim', 'expert', 'active', '+1-310-555-0107', NOW(), NOW()),
-('user-sophie-martin', 'sophie.martin@gallery.com', 'Sophie Martin', 'expert', 'active', '+33-1-555-0108', NOW(), NOW()),
-('user-admin', 'admin@stagecraft.com', 'Platform Admin', 'admin', 'active', '+1-555-000-0001', NOW(), NOW()),
-('user-client-1', 'john.doe@company.com', 'John Doe', 'client', 'active', '+1-555-123-4567', NOW(), NOW()),
-('user-client-2', 'jane.smith@corp.com', 'Jane Smith', 'client', 'active', '+1-555-987-6543', NOW(), NOW())
+('550e8400-e29b-41d4-a716-446655440001', 'sarah.chen@airesearch.com', 'Dr. Sarah Chen', 'expert', 'active', '+1-415-555-0101', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655440002', 'maria.rodriguez@dance.com', 'Maria Rodriguez', 'expert', 'active', '+1-212-555-0102', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655440003', 'james.wilson@harvard.edu', 'Prof. James Wilson', 'expert', 'active', '+1-617-555-0103', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655440004', 'priya.sharma@startup.com', 'Priya Sharma', 'expert', 'active', '+1-512-555-0104', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655440005', 'michael.thompson@hospital.com', 'Dr. Michael Thompson', 'expert', 'active', '+1-206-555-0105', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655440006', 'elena.kowalski@observatory.edu', 'Dr. Elena Kowalski', 'expert', 'active', '+1-312-555-0106', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655440007', 'david.kim@university.edu', 'Prof. David Kim', 'expert', 'active', '+1-310-555-0107', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655440008', 'sophie.martin@gallery.com', 'Sophie Martin', 'expert', 'active', '+33-1-555-0108', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655440009', 'admin@stagecraft.com', 'Platform Admin', 'admin', 'active', '+1-555-000-0001', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655440010', 'john.doe@company.com', 'John Doe', 'client', 'active', '+1-555-123-4567', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655440011', 'jane.smith@corp.com', 'Jane Smith', 'client', 'active', '+1-555-987-6543', NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 
 -- Create expert profiles with comprehensive data
@@ -34,7 +34,7 @@ ON CONFLICT (id) DO NOTHING;
 INSERT INTO experts (id, user_id, name, email, phone, bio, field_of_expertise, topics, experience_years, fees_min, fees_max, location, availability, availability_start, availability_end, status, social_links, languages, created_at, updated_at) VALUES
 (
   '1',
-  'user-sarah-chen',
+  '550e8400-e29b-41d4-a716-446655440001',
   'Dr. Sarah Chen',
   'sarah.chen@airesearch.com',
   '+1-415-555-0101',
@@ -56,7 +56,7 @@ INSERT INTO experts (id, user_id, name, email, phone, bio, field_of_expertise, t
 ),
 (
   '2',
-  'user-maria-rodriguez',
+  '550e8400-e29b-41d4-a716-446655440002',
   'Maria Rodriguez',
   'maria.rodriguez@dance.com',
   '+1-212-555-0102',
@@ -78,7 +78,7 @@ INSERT INTO experts (id, user_id, name, email, phone, bio, field_of_expertise, t
 ),
 (
   '3',
-  'user-james-wilson',
+  '550e8400-e29b-41d4-a716-446655440003',
   'Prof. James Wilson',
   'james.wilson@harvard.edu',
   '+1-617-555-0103',
@@ -100,7 +100,7 @@ INSERT INTO experts (id, user_id, name, email, phone, bio, field_of_expertise, t
 ),
 (
   '4',
-  'user-priya-sharma',
+  '550e8400-e29b-41d4-a716-446655440004',
   'Priya Sharma',
   'priya.sharma@startup.com',
   '+1-512-555-0104',
@@ -122,7 +122,7 @@ INSERT INTO experts (id, user_id, name, email, phone, bio, field_of_expertise, t
 ),
 (
   '5',
-  'user-michael-thompson',
+  '550e8400-e29b-41d4-a716-446655440005',
   'Dr. Michael Thompson',
   'michael.thompson@hospital.com',
   '+1-206-555-0105',
@@ -144,7 +144,7 @@ INSERT INTO experts (id, user_id, name, email, phone, bio, field_of_expertise, t
 ),
 (
   '6',
-  'user-elena-kowalski',
+  '550e8400-e29b-41d4-a716-446655440006',
   'Dr. Elena Kowalski',
   'elena.kowalski@observatory.edu',
   '+1-312-555-0106',
@@ -166,7 +166,7 @@ INSERT INTO experts (id, user_id, name, email, phone, bio, field_of_expertise, t
 ),
 (
   '7',
-  'user-david-kim',
+  '550e8400-e29b-41d4-a716-446655440007',
   'Prof. David Kim',
   'david.kim@university.edu',
   '+1-310-555-0107',
@@ -188,7 +188,7 @@ INSERT INTO experts (id, user_id, name, email, phone, bio, field_of_expertise, t
 ),
 (
   '8',
-  'user-sophie-martin',
+  '550e8400-e29b-41d4-a716-446655440008',
   'Sophie Martin',
   'sophie.martin@gallery.com',
   '+33-1-555-0108',
@@ -214,7 +214,7 @@ ON CONFLICT (id) DO NOTHING;
 INSERT INTO bookings (id, client_id, expert_id, client_name, client_email, client_phone, organization, event_type, event_date, duration_hours, audience_size, budget_range, message, status, created_at, updated_at) VALUES
 (
   '1',
-  'user-client-1',
+  '550e8400-e29b-41d4-a716-446655440010',
   '1',
   'John Doe',
   'john.doe@company.com',
@@ -232,7 +232,7 @@ INSERT INTO bookings (id, client_id, expert_id, client_name, client_email, clien
 ),
 (
   '2',
-  'user-client-2',
+  '550e8400-e29b-41d4-a716-446655440011',
   '3',
   'Jane Smith',
   'jane.smith@corp.com',
@@ -250,7 +250,7 @@ INSERT INTO bookings (id, client_id, expert_id, client_name, client_email, clien
 ),
 (
   '3',
-  'user-client-1',
+  '550e8400-e29b-41d4-a716-446655440010',
   '4',
   'John Doe',
   'john.doe@company.com',
