@@ -472,39 +472,28 @@ export default function Directory() {
                 </Button>
               </div>
             ) : filteredProfessionals.length === 0 ? (
-              <div className="text-center py-12">
-                <div className="w-16 h-16 mx-auto mb-4 bg-gray-700 rounded-full flex items-center justify-center">
-                  <Search className="w-8 h-8 text-gray-400" />
+              experts.length === 0 ? (
+                <EmptyStateMessage
+                  title="No Experts in Database"
+                  description="Your Supabase database needs mock data to display experts and enable search functionality."
+                  showSetupInstructions={true}
+                />
+              ) : (
+                <div className="text-center py-12">
+                  <div className="w-16 h-16 mx-auto mb-4 bg-gray-700 rounded-full flex items-center justify-center">
+                    <Search className="w-8 h-8 text-gray-400" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-gray-300 mb-2">
+                    No experts match your search
+                  </h3>
+                  <p className="text-gray-400 mb-4">
+                    Try adjusting your filters or search terms
+                  </p>
+                  <Button onClick={clearFilters} variant="outline">
+                    Clear all filters
+                  </Button>
                 </div>
-                <h3 className="text-lg font-semibold text-gray-300 mb-2">
-                  No experts found
-                </h3>
-                {experts.length === 0 ? (
-                  <div className="space-y-4">
-                    <p className="text-gray-400 mb-4">
-                      The database appears to be empty. Please add mock data to Supabase.
-                    </p>
-                    <div className="bg-gray-800 p-4 rounded-lg text-left max-w-md mx-auto">
-                      <h4 className="text-white font-semibold mb-2">Quick Setup:</h4>
-                      <ol className="text-sm text-gray-300 space-y-1">
-                        <li>1. Go to your Supabase Dashboard</li>
-                        <li>2. Open Table Editor → SQL Editor</li>
-                        <li>3. Run the SQL from mock-data.sql file</li>
-                        <li>4. Refresh this page</li>
-                      </ol>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    <p className="text-gray-400 mb-4">
-                      Try adjusting your filters or search terms
-                    </p>
-                    <Button onClick={clearFilters} variant="outline">
-                      Clear all filters
-                    </Button>
-                  </div>
-                )}
-              </div>
+              )
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {filteredProfessionals.map((professional) => (
