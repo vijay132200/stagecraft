@@ -76,16 +76,26 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
         onOpenChange(false);
         loginForm.reset();
       } else {
+        // Ensure error is properly stringified
+        const errorMessage = typeof result.error === 'string'
+          ? result.error
+          : result.error?.message || JSON.stringify(result.error) || "Invalid credentials";
+
         toast({
           title: "Login Failed",
-          description: result.error || "Invalid credentials",
+          description: errorMessage,
           variant: "destructive",
         });
       }
-    } catch (error) {
+    } catch (error: any) {
+      // Ensure error is properly stringified
+      const errorMessage = typeof error === 'string'
+        ? error
+        : error?.message || JSON.stringify(error) || "An unexpected error occurred";
+
       toast({
         title: "Login Failed",
-        description: "An unexpected error occurred",
+        description: errorMessage,
         variant: "destructive",
       });
     } finally {
