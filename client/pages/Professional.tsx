@@ -48,12 +48,7 @@ import {
   createBooking,
 } from "@shared/supabaseIntegration";
 import { useAuth } from "@/contexts/AuthContext";
-
-// UUID validation helper
-function isValidUUID(str: string): boolean {
-  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-  return uuidRegex.test(str);
-}
+import { isValidUUID, validateBookingData, safeParseInt } from "@shared/validation";
 
 export default function Professional() {
   const { id } = useParams();
@@ -649,15 +644,18 @@ export default function Professional() {
                           className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
                           onClick={async () => {
                             try {
-                              // Validate required fields
-                              if (
-                                !bookingData.clientName ||
-                                !bookingData.clientEmail ||
-                                !bookingData.eventType
-                              ) {
+                              // Validate booking data
+                              const validation = validateBookingData({
+                                clientName: bookingData.clientName,
+                                clientEmail: bookingData.clientEmail,
+                                eventType: bookingData.eventType,
+                                audienceSize: bookingData.audienceSize,
+                              });
+
+                              if (!validation.isValid) {
                                 toast({
-                                  title: "Missing Information",
-                                  description: "Please fill in all required fields (Name, Email, Event Type)",
+                                  title: "Invalid Information",
+                                  description: validation.errors.join(", "),
                                   variant: "destructive",
                                 });
                                 return;
@@ -674,20 +672,10 @@ export default function Professional() {
                                 return;
                               }
 
-                              // Validate audience size if provided
-                              let audienceSize: number | undefined;
-                              if (bookingData.audienceSize) {
-                                const parsed = parseInt(bookingData.audienceSize);
-                                if (isNaN(parsed) || parsed < 0) {
-                                  toast({
-                                    title: "Invalid Input",
-                                    description: "Please enter a valid audience size",
-                                    variant: "destructive",
-                                  });
-                                  return;
-                                }
-                                audienceSize = parsed;
-                              }
+                              // Parse audience size safely
+                              const audienceSize = bookingData.audienceSize
+                                ? safeParseInt(bookingData.audienceSize)
+                                : undefined;
 
                               // Create booking in Supabase
                               const result = await createBooking({
