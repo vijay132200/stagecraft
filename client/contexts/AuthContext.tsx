@@ -134,13 +134,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     email: string,
     password: string,
   ): Promise<{ success: boolean; error?: string }> => {
-    let isCancelled = false;
-
     try {
       setIsLoading(true);
       const result = await signInWithEmail(email, password);
-
-      if (isCancelled) return { success: false, error: "Operation cancelled" };
 
       if (result.success && result.user) {
         setUser(result.user);
@@ -154,12 +150,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return { success: false, error: result.error };
       }
     } catch (error: any) {
-      if (isCancelled) return { success: false, error: "Operation cancelled" };
       return { success: false, error: error.message || "Login failed" };
     } finally {
-      if (!isCancelled) {
-        setIsLoading(false);
-      }
+      setIsLoading(false);
     }
   };
 
