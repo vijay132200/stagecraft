@@ -122,16 +122,26 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
           registerForm.reset();
         }
       } else {
+        // Ensure error is properly stringified
+        const errorMessage = typeof result.error === 'string'
+          ? result.error
+          : result.error?.message || JSON.stringify(result.error) || "Failed to create account";
+
         toast({
           title: "Registration Failed",
-          description: result.error || "Failed to create account",
+          description: errorMessage,
           variant: "destructive",
         });
       }
-    } catch (error) {
+    } catch (error: any) {
+      // Ensure error is properly stringified
+      const errorMessage = typeof error === 'string'
+        ? error
+        : error?.message || JSON.stringify(error) || "An unexpected error occurred";
+
       toast({
         title: "Registration Failed",
-        description: "An unexpected error occurred",
+        description: errorMessage,
         variant: "destructive",
       });
     } finally {
