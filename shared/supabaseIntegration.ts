@@ -113,7 +113,10 @@ export async function signUpWithEmail(
 
         if (userError) {
           // If it's a duplicate email error, try to get the existing user
-          if (userError.code === '23505' && userError.message.includes('email')) {
+          if (
+            userError.code === "23505" &&
+            userError.message.includes("email")
+          ) {
             const { data: fallbackUser } = await supabase
               .from("users")
               .select("*")
@@ -122,7 +125,9 @@ export async function signUpWithEmail(
 
             if (fallbackUser) {
               userRecord = fallbackUser;
-              console.log(`Found existing user after conflict: ${authData.user.email}`);
+              console.log(
+                `Found existing user after conflict: ${authData.user.email}`,
+              );
             } else {
               throw userError;
             }
