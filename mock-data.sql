@@ -1,6 +1,18 @@
 -- =====================================================
--- STAGECRAFT Mock Data - Run this in Supabase Table Editor
+-- STAGECRAFT Mock Data - Run this in Supabase Dashboard
 -- =====================================================
+-- INSTRUCTIONS:
+-- 1. Copy this entire SQL content
+-- 2. Go to your Supabase dashboard
+-- 3. Navigate to SQL Editor (not Table Editor)
+-- 4. Paste this SQL and click "Run"
+-- 5. Refresh your app
+-- =====================================================
+
+-- Clear existing data (optional - remove if you want to keep existing data)
+-- DELETE FROM bookings;
+-- DELETE FROM experts;
+-- DELETE FROM users;
 
 -- Create user accounts first
 INSERT INTO users (id, email, name, role, status, phone, created_at, updated_at) VALUES
