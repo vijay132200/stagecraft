@@ -223,13 +223,18 @@ export default function Submit() {
         description: "Your expert application has been submitted successfully! You can track its status in the admin dashboard. We'll review your profile and get back to you within 2-3 business days.",
       });
 
-    } catch (error) {
+    } catch (error: any) {
       setIsSubmitting(false);
       console.error('Submission error:', error);
 
+      // Ensure error is properly stringified
+      const errorMessage = typeof error === 'string'
+        ? error
+        : error?.message || JSON.stringify(error) || "There was an error submitting your application. Please try again.";
+
       toast({
         title: "Submission Error",
-        description: "There was an error submitting your application. Please try again.",
+        description: errorMessage,
         variant: "destructive",
       });
     }
