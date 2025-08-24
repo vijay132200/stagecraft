@@ -227,7 +227,7 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
 
             <div className="text-center">
               <p className="text-sm text-gray-400">
-                Admin Credentials: grishab995@gmail.com / Vijaymallya735
+                New to STAGECRAFT? Register as an expert or client to get started.
               </p>
             </div>
           </TabsContent>

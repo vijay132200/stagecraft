@@ -761,7 +761,7 @@ export default function Professional() {
                   <Button
                     variant="outline"
                     className="w-full"
-                    onClick={() => {
+                    onClick={(event) => {
                       // Create a custom event to initiate chat
                       const chatEvent = new CustomEvent("initiate-chat", {
                         detail: {
