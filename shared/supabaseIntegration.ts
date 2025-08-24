@@ -1,5 +1,10 @@
 import { supabase } from "../client/supabaseClient.js";
 import type { User } from "@supabase/supabase-js";
+import {
+  isValidUUID,
+  sanitizeSearchString,
+  getDatabaseErrorMessage,
+} from "./validation";
 
 // Enhanced Supabase Types
 export interface DatabaseUser {
@@ -67,7 +72,7 @@ export async function signUpWithEmail(
   },
 ) {
   try {
-    // Create auth user
+    // Create auth user first
     const { data: authData, error: authError } = await supabase.auth.signUp({
       email,
       password,
@@ -79,26 +84,41 @@ export async function signUpWithEmail(
       },
     });
 
-    if (authError) throw authError;
+    if (authError) {
+      console.error("Auth signup error:", authError);
+      throw authError;
+    }
 
     if (authData.user) {
-      // Create user record in our users table
+      // Wait a brief moment for auth to complete
+      await new Promise((resolve) => setTimeout(resolve, 100));
+
+      // Create user record in our users table with proper error handling
       const { data: userRecord, error: userError } = await supabase
         .from("users")
         .insert([
           {
             id: authData.user.id,
-            email: authData.user.email,
+            email: authData.user.email || email,
             name: userData.name,
             role: userData.role,
-            phone: userData.phone,
+            phone: userData.phone || null,
             status: userData.role === "expert" ? "pending" : "active",
           },
         ])
         .select()
         .single();
 
-      if (userError) throw userError;
+      if (userError) {
+        console.error("User profile creation error:", userError);
+        // If it's a RLS error, provide more helpful message
+        if (userError.message.includes("row level security")) {
+          throw new Error(
+            "Database permission error. Please ensure RLS policies are correctly configured.",
+          );
+        }
+        throw userError;
+      }
 
       return {
         success: true,
@@ -111,7 +131,10 @@ export async function signUpWithEmail(
     return { success: false, error: "Failed to create user" };
   } catch (error: any) {
     console.error("Sign up error:", error);
-    return { success: false, error: error.message };
+    return {
+      success: false,
+      error: error.message || "Registration failed. Please try again.",
+    };
   }
 }
 
@@ -255,9 +278,13 @@ export async function getExperts(filters?: {
     }
 
     if (filters?.search) {
-      query = query.or(
-        `name.ilike.%${filters.search}%,bio.ilike.%${filters.search}%,topics.cs.{${filters.search}}`,
-      );
+      // Use safer search approach to avoid JSON parsing errors
+      const searchTerm = sanitizeSearchString(filters.search);
+      if (searchTerm) {
+        query = query.or(
+          `name.ilike.%${searchTerm}%,bio.ilike.%${searchTerm}%`,
+        );
+      }
     }
 
     const { data, error } = await query.order("created_at", {
@@ -268,23 +295,38 @@ export async function getExperts(filters?: {
     return { success: true, experts: data || [] };
   } catch (error: any) {
     console.error("Get experts error:", error);
-    return { success: false, error: error.message };
+    return {
+      success: false,
+      error: getDatabaseErrorMessage(error),
+    };
   }
 }
 
 export async function getExpertById(id: string) {
   try {
+    // Validate UUID format
+    if (!isValidUUID(id)) {
+      return { success: false, error: "Invalid expert ID format" };
+    }
+
     const { data, error } = await supabase
       .from("experts")
       .select("*")
       .eq("id", id)
       .single();
 
-    if (error) throw error;
+    if (error) {
+      console.error("Get expert error:", error);
+      throw error;
+    }
+
     return { success: true, expert: data };
   } catch (error: any) {
     console.error("Get expert error:", error);
-    return { success: false, error: error.message };
+    return {
+      success: false,
+      error: getDatabaseErrorMessage(error),
+    };
   }
 }
 
@@ -323,7 +365,10 @@ export async function createBooking(
     return { success: true, booking: data };
   } catch (error: any) {
     console.error("Create booking error:", error);
-    return { success: false, error: error.message };
+    return {
+      success: false,
+      error: getDatabaseErrorMessage(error),
+    };
   }
 }
 
