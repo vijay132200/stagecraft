@@ -131,7 +131,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           error:
             typeof result.error === "string"
               ? result.error
-              : result.error?.message || JSON.stringify(result.error) || "Login failed",
+              : result.error?.message ||
+                JSON.stringify(result.error) ||
+                "Login failed",
         };
       }
     } catch (error: any) {
@@ -186,7 +188,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           error:
             typeof result.error === "string"
               ? result.error
-              : result.error?.message || JSON.stringify(result.error) || "Registration failed",
+              : result.error?.message ||
+                JSON.stringify(result.error) ||
+                "Registration failed",
         };
       }
     } catch (error: any) {
