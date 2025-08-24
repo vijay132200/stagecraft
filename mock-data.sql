@@ -192,7 +192,7 @@ INSERT INTO experts (id, user_id, name, email, phone, location, bio, field_of_ex
   NOW(),
   NOW()
 )
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT (email) DO NOTHING;
 
 -- Create some sample bookings
 INSERT INTO bookings (id, client_id, expert_id, client_name, client_email, client_phone, organization, event_type, event_date, duration_hours, audience_size, budget_range, message, status, created_at, updated_at) VALUES
