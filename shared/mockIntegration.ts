@@ -84,6 +84,38 @@ export async function getBookings(userId?: string, userRole?: string) {
 }
 
 // User Management Functions
+export async function createUser(userData: {
+  email: string;
+  password: string;
+  name: string;
+  phone?: string;
+  role: "expert" | "client";
+}) {
+  // Use the mock auth system to create a user
+  const result = await mockAuth.signUp(userData.email, userData.password, {
+    name: userData.name,
+    role: userData.role,
+    phone: userData.phone,
+  });
+
+  if (result.success && result.user) {
+    return {
+      success: true,
+      user: {
+        id: result.user.id,
+        email: result.user.email,
+        name: userData.name,
+        role: userData.role,
+      },
+    };
+  }
+
+  return {
+    success: false,
+    error: result.error || "Failed to create user",
+  };
+}
+
 export async function getUsers() {
   return await mockData.getUsers();
 }
