@@ -30,6 +30,7 @@ INSERT INTO users (id, email, name, role, status, phone, created_at, updated_at)
 ON CONFLICT (id) DO NOTHING;
 
 -- Create expert profiles with comprehensive data
+-- Note: Make sure your experts table has the right column types (JSON for arrays)
 INSERT INTO experts (id, user_id, name, email, phone, bio, field_of_expertise, topics, experience_years, fees_min, fees_max, location, availability, availability_start, availability_end, status, social_links, languages, created_at, updated_at) VALUES
 (
   '1',
