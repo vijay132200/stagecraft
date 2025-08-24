@@ -1,16 +1,12 @@
-import "./global.css";
-
 import { Toaster } from "@/components/ui/toaster";
-import { createRoot } from "react-dom/client";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { trackPageVisit } from "@shared/analytics";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { initializeDatabase } from "@shared/supabaseIntegration";
-import { ErrorBoundary } from "./components/ErrorBoundary";
 import ChatSystem from "@/components/ChatSystem";
 import Index from "./pages/Index";
 import Directory from "./pages/Directory";
@@ -25,11 +21,27 @@ import ClientProfile from "./pages/ClientProfile";
 import { HelpPage, PrivacyPage } from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: (failureCount, error: any) => {
+        // Don't retry on authentication errors
+        if (error?.status === 401 || error?.status === 403) {
+          return false;
+        }
+        // Retry up to 2 times for other errors
+        return failureCount < 2;
+      },
+      staleTime: 5 * 60 * 1000, // 5 minutes
+      refetchOnWindowFocus: false,
+    },
+  },
+});
 
 // Analytics tracking component
 const AnalyticsTracker = React.memo(() => {
   const location = useLocation();
+  const [dbInitialized, setDbInitialized] = useState(false);
 
   useEffect(() => {
     try {
@@ -42,6 +54,7 @@ const AnalyticsTracker = React.memo(() => {
   // Initialize database connection on app start
   useEffect(() => {
     let isMounted = true;
+    let timeoutId: NodeJS.Timeout;
 
     const checkDatabase = async () => {
       try {
@@ -50,6 +63,7 @@ const AnalyticsTracker = React.memo(() => {
 
         if (result.success) {
           console.log("✅ Supabase connection established");
+          setDbInitialized(true);
         } else {
           console.warn("⚠️  Supabase setup incomplete:", result.error);
 
@@ -57,13 +71,14 @@ const AnalyticsTracker = React.memo(() => {
             console.log("📋 Next steps:");
             console.log("1. Go to your Supabase dashboard");
             console.log("2. Open the SQL Editor");
-            console.log("3. Run the schema.sql file to create tables");
+            console.log("3. Run the SUPABASE_MANUAL_SETUP.sql file");
             console.log("4. Refresh this page");
           } else {
             console.log(
               "🔧 Please check your .env.local file and Supabase configuration",
             );
           }
+          setDbInitialized(false);
         }
       } catch (error) {
         if (isMounted) {
@@ -71,6 +86,14 @@ const AnalyticsTracker = React.memo(() => {
           console.log(
             "🔧 The app will still work, but some features may be limited",
           );
+          setDbInitialized(false);
+
+          // Retry after 30 seconds on error
+          timeoutId = setTimeout(() => {
+            if (isMounted) {
+              checkDatabase();
+            }
+          }, 30000);
         }
       }
     };
@@ -79,6 +102,9 @@ const AnalyticsTracker = React.memo(() => {
 
     return () => {
       isMounted = false;
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+      }
     };
   }, []);
 
@@ -118,8 +144,4 @@ const App = () => {
   );
 };
 
-createRoot(document.getElementById("root")!).render(
-  <ErrorBoundary>
-    <App />
-  </ErrorBoundary>,
-);
+export default App;
