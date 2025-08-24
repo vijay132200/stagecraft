@@ -75,7 +75,7 @@ import {
   DatabaseUser,
   DatabaseExpert,
   DatabaseBooking,
-} from "@shared/supabaseIntegration";
+} from "@shared/mockIntegration";
 
 // Mock admin data
 const mockMessages = [
