@@ -135,7 +135,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         };
       }
     } catch (error: any) {
-      return { success: false, error: error.message || "Login failed" };
+      return {
+        success: false,
+        error: error?.message || JSON.stringify(error) || "Login failed",
+      };
     } finally {
       setIsLoading(false);
     }
@@ -187,7 +190,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         };
       }
     } catch (error: any) {
-      return { success: false, error: error.message || "Registration failed" };
+      return {
+        success: false,
+        error: error?.message || JSON.stringify(error) || "Registration failed",
+      };
     } finally {
       setIsLoading(false);
     }
