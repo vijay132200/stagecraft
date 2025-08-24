@@ -150,7 +150,10 @@ export default function Professional() {
 
         <div className="container mx-auto px-4 py-8">
           <div className="mb-6">
-            <Link to="/directory" className="text-blue-400 hover:text-blue-300 flex items-center">
+            <Link
+              to="/directory"
+              className="text-blue-400 hover:text-blue-300 flex items-center"
+            >
               <ArrowLeft className="w-4 h-4 mr-1" />
               Back to Directory
             </Link>
@@ -169,7 +172,9 @@ export default function Professional() {
               </h1>
               <p className="text-gray-300 mb-6">{error}</p>
               <div className="space-x-4">
-                <Button onClick={() => window.location.reload()}>Try Again</Button>
+                <Button onClick={() => window.location.reload()}>
+                  Try Again
+                </Button>
                 <Link to="/directory">
                   <Button variant="outline">Back to Directory</Button>
                 </Link>

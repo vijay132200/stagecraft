@@ -240,9 +240,12 @@ export default function Admin() {
         setRealStats(statsResult);
       } else {
         // Ensure error is properly stringified
-        const errorMessage = typeof result.error === 'string'
-          ? result.error
-          : result.error?.message || JSON.stringify(result.error) || "Failed to approve expert";
+        const errorMessage =
+          typeof result.error === "string"
+            ? result.error
+            : result.error?.message ||
+              JSON.stringify(result.error) ||
+              "Failed to approve expert";
 
         toast({
           title: "Error",
@@ -252,9 +255,12 @@ export default function Admin() {
       }
     } catch (error: any) {
       // Ensure error is properly stringified
-      const errorMessage = typeof error === 'string'
-        ? error
-        : error?.message || JSON.stringify(error) || "Failed to approve expert";
+      const errorMessage =
+        typeof error === "string"
+          ? error
+          : error?.message ||
+            JSON.stringify(error) ||
+            "Failed to approve expert";
 
       toast({
         title: "Error",
@@ -284,9 +290,12 @@ export default function Admin() {
         setRealStats(statsResult);
       } else {
         // Ensure error is properly stringified
-        const errorMessage = typeof result.error === 'string'
-          ? result.error
-          : result.error?.message || JSON.stringify(result.error) || "Failed to reject expert";
+        const errorMessage =
+          typeof result.error === "string"
+            ? result.error
+            : result.error?.message ||
+              JSON.stringify(result.error) ||
+              "Failed to reject expert";
 
         toast({
           title: "Error",
@@ -296,9 +305,12 @@ export default function Admin() {
       }
     } catch (error: any) {
       // Ensure error is properly stringified
-      const errorMessage = typeof error === 'string'
-        ? error
-        : error?.message || JSON.stringify(error) || "Failed to reject expert";
+      const errorMessage =
+        typeof error === "string"
+          ? error
+          : error?.message ||
+            JSON.stringify(error) ||
+            "Failed to reject expert";
 
       toast({
         title: "Error",

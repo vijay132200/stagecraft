@@ -30,13 +30,11 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import {
-  fieldsOfExpertise,
-} from "@shared/mockData";
+import { fieldsOfExpertise } from "@shared/mockData";
 import {
   getExperts,
   trackEvent,
-  DatabaseExpert
+  DatabaseExpert,
 } from "@shared/supabaseIntegration";
 import { useAuth } from "@/contexts/AuthContext";
 import { EmptyStateMessage } from "@/components/EmptyStateMessage";
@@ -65,29 +63,29 @@ export default function Directory() {
         setError(null);
 
         const result = await getExperts({
-          status: 'approved', // Only show approved experts
-          field: selectedField !== 'all' ? selectedField : undefined,
-          location: selectedLocation !== 'all' ? selectedLocation : undefined,
-          search: searchQuery || undefined
+          status: "approved", // Only show approved experts
+          field: selectedField !== "all" ? selectedField : undefined,
+          location: selectedLocation !== "all" ? selectedLocation : undefined,
+          search: searchQuery || undefined,
         });
 
         if (result.success) {
           setExperts(result.experts);
           // Track search if there's a query
           if (searchQuery) {
-            await trackEvent('expert_search', {
+            await trackEvent("expert_search", {
               query: searchQuery,
               field: selectedField,
               location: selectedLocation,
               resultsCount: result.experts.length,
-              userId: user?.id
+              userId: user?.id,
             });
           }
         } else {
-          setError(result.error || 'Failed to load experts');
+          setError(result.error || "Failed to load experts");
         }
       } catch (err: any) {
-        setError(err.message || 'Failed to load experts');
+        setError(err.message || "Failed to load experts");
       } finally {
         setLoading(false);
       }
@@ -98,46 +96,46 @@ export default function Directory() {
 
   // Enhanced filtering logic (client-side for fee range, availability, and sorting)
   const filteredProfessionals = useMemo(() => {
-    return experts.filter((expert) => {
-      // Fee range filter
-      const matchesFeeRange = expert.fees_min <= feeRange[1] &&
-        expert.fees_max >= feeRange[0];
+    return experts
+      .filter((expert) => {
+        // Fee range filter
+        const matchesFeeRange =
+          expert.fees_min <= feeRange[1] && expert.fees_max >= feeRange[0];
 
-      // Availability filter
-      const matchesAvailability =
-        availabilityFilter === "all" ||
-        (availabilityFilter === "available" && expert.availability === "available") ||
-        (availabilityFilter === "busy" && expert.availability !== "available");
+        // Availability filter
+        const matchesAvailability =
+          availabilityFilter === "all" ||
+          (availabilityFilter === "available" &&
+            expert.availability === "available") ||
+          (availabilityFilter === "busy" &&
+            expert.availability !== "available");
 
-      // Date filter (if needed)
-      const matchesDate = !dateFilter ||
-        expert.availability === "available" ||
-        (expert.availability_start && new Date(expert.availability_start) >= new Date(dateFilter));
+        // Date filter (if needed)
+        const matchesDate =
+          !dateFilter ||
+          expert.availability === "available" ||
+          (expert.availability_start &&
+            new Date(expert.availability_start) >= new Date(dateFilter));
 
-      return matchesFeeRange && matchesAvailability && matchesDate;
-    }).sort((a, b) => {
-      switch (sortBy) {
-        case "name":
-          return a.name.localeCompare(b.name);
-        case "experience":
-          return b.experience_years - a.experience_years;
-        case "price-low":
-          return a.fees_min - b.fees_min;
-        case "price-high":
-          return b.fees_max - a.fees_max;
-        case "location":
-          return a.location.localeCompare(b.location);
-        default:
-          return 0;
-      }
-    });
-  }, [
-    experts,
-    feeRange,
-    availabilityFilter,
-    dateFilter,
-    sortBy,
-  ]);
+        return matchesFeeRange && matchesAvailability && matchesDate;
+      })
+      .sort((a, b) => {
+        switch (sortBy) {
+          case "name":
+            return a.name.localeCompare(b.name);
+          case "experience":
+            return b.experience_years - a.experience_years;
+          case "price-low":
+            return a.fees_min - b.fees_min;
+          case "price-high":
+            return b.fees_max - a.fees_max;
+          case "location":
+            return a.location.localeCompare(b.location);
+          default:
+            return 0;
+        }
+      });
+  }, [experts, feeRange, availabilityFilter, dateFilter, sortBy]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -464,9 +462,7 @@ export default function Directory() {
                 <h3 className="text-xl font-semibold text-white mb-2">
                   Error loading experts
                 </h3>
-                <p className="text-gray-300 mb-4">
-                  {error}
-                </p>
+                <p className="text-gray-300 mb-4">{error}</p>
                 <Button onClick={() => window.location.reload()}>
                   Try Again
                 </Button>
@@ -506,7 +502,10 @@ export default function Directory() {
                       <CardContent className="p-0">
                         <div className="relative">
                           <img
-                            src={professional.avatar || "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIyNCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwLCA2MCkiPjxzdmcgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggZD0iTTIwIDIxdi0yYTQgNCAwIDAgMC00LTRIOGE0IDQgMCAwIDAtNCA0djIiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjciIHI9IjQiLz48L3N2Zz48L2c+PC9zdmc+"}
+                            src={
+                              professional.avatar ||
+                              "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkMWQ1ZGIiIHJ4PSIyNCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwLCA2MCkiPjxzdmcgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggZD0iTTIwIDIxdi0yYTQgNCAwIDAgMC00LTRIOGE0IDQgMCAwIDAtNCA0djIiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjciIHI9IjQiLz48L3N2Zz48L2c+PC9zdmc+"
+                            }
                             alt={professional.name}
                             className="w-full h-48 object-cover"
                           />

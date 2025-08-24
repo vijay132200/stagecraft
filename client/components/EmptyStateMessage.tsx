@@ -1,7 +1,13 @@
 import { AlertCircle, Database, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 interface EmptyStateMessageProps {
   title?: string;
@@ -9,30 +15,29 @@ interface EmptyStateMessageProps {
   showSetupInstructions?: boolean;
 }
 
-export function EmptyStateMessage({ 
+export function EmptyStateMessage({
   title = "No Data Found",
   description = "The database appears to be empty.",
-  showSetupInstructions = true 
+  showSetupInstructions = true,
 }: EmptyStateMessageProps) {
   return (
     <div className="text-center py-12 max-w-2xl mx-auto">
       <div className="w-16 h-16 mx-auto mb-4 bg-gray-700 rounded-full flex items-center justify-center">
         <Database className="w-8 h-8 text-gray-400" />
       </div>
-      
-      <h3 className="text-xl font-semibold text-gray-300 mb-2">
-        {title}
-      </h3>
-      <p className="text-gray-400 mb-6">
-        {description}
-      </p>
+
+      <h3 className="text-xl font-semibold text-gray-300 mb-2">{title}</h3>
+      <p className="text-gray-400 mb-6">{description}</p>
 
       {showSetupInstructions && (
         <Alert className="border-orange-500 bg-orange-950/50 text-left mb-6">
           <AlertCircle className="h-4 w-4" />
-          <AlertTitle className="text-orange-300">Database Setup Required</AlertTitle>
+          <AlertTitle className="text-orange-300">
+            Database Setup Required
+          </AlertTitle>
           <AlertDescription className="text-orange-200 mt-2">
-            Your Supabase database needs mock data to display experts and enable functionality.
+            Your Supabase database needs mock data to display experts and enable
+            functionality.
           </AlertDescription>
         </Alert>
       )}
@@ -56,11 +61,11 @@ export function EmptyStateMessage({
               <li>4. Add experts to 'experts' table</li>
               <li>5. Refresh this page</li>
             </ol>
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               size="sm"
               className="w-full"
-              onClick={() => window.open('https://app.supabase.com', '_blank')}
+              onClick={() => window.open("https://app.supabase.com", "_blank")}
             >
               <ExternalLink className="w-4 h-4 mr-2" />
               Open Supabase
@@ -86,11 +91,11 @@ export function EmptyStateMessage({
               <li>4. Paste and run the SQL</li>
               <li>5. Refresh this page</li>
             </ol>
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               size="sm"
               className="w-full"
-              onClick={() => window.open('https://app.supabase.com', '_blank')}
+              onClick={() => window.open("https://app.supabase.com", "_blank")}
             >
               <ExternalLink className="w-4 h-4 mr-2" />
               Open SQL Editor
@@ -113,15 +118,12 @@ export function EmptyStateMessage({
       </div>
 
       <div className="mt-6">
-        <Button 
-          onClick={() => window.location.reload()} 
-          className="mr-4"
-        >
+        <Button onClick={() => window.location.reload()} className="mr-4">
           Refresh Page
         </Button>
-        <Button 
+        <Button
           variant="outline"
-          onClick={() => window.open('/QUICK_SETUP.md', '_blank')}
+          onClick={() => window.open("/QUICK_SETUP.md", "_blank")}
         >
           View Setup Guide
         </Button>
