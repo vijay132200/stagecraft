@@ -17,7 +17,6 @@ import Directory from "./pages/Directory";
 import Professional from "./pages/Professional";
 import Submit from "./pages/Submit";
 import Admin from "./pages/Admin";
-import InitializeData from "./pages/InitializeData";
 import DownloadManual from "./pages/DownloadManual";
 import HowItWorks from "./pages/HowItWorks";
 import Contact from "./pages/Contact";
