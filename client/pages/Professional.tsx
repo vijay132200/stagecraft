@@ -47,6 +47,7 @@ import {
   createBooking,
 } from "@shared/supabaseIntegration";
 import { useAuth } from "@/contexts/AuthContext";
+import { EmptyStateMessage } from "@/components/EmptyStateMessage";
 
 export default function Professional() {
   const { id } = useParams();
