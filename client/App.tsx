@@ -101,7 +101,6 @@ const App = () => {
               <Route path="/professional/:id" element={<Professional />} />
               <Route path="/submit" element={<Submit />} />
               <Route path="/admin" element={<Admin />} />
-              <Route path="/initialize-data" element={<InitializeData />} />
               <Route path="/download-manual" element={<DownloadManual />} />
               <Route path="/how-it-works" element={<HowItWorks />} />
               <Route path="/contact" element={<Contact />} />
