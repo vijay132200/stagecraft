@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import {
   Star,
   MapPin,
@@ -39,6 +39,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { toast } from "@/hooks/use-toast";
 import { fieldsOfExpertise } from "@shared/mockData";
 import {
   getExpertById,
@@ -48,9 +49,16 @@ import {
 } from "@shared/supabaseIntegration";
 import { useAuth } from "@/contexts/AuthContext";
 
+// UUID validation helper
+function isValidUUID(str: string): boolean {
+  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  return uuidRegex.test(str);
+}
+
 export default function Professional() {
   const { id } = useParams();
-  const { user } = useAuth();
+  const { user, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
   const [isBookmarkFavorite, setIsBookmarkFavorite] = useState(false);
   const [selectedDate, setSelectedDate] = useState("");
   const [bookingMessage, setBookingMessage] = useState("");
@@ -71,7 +79,18 @@ export default function Professional() {
   // Fetch expert data from Supabase
   useEffect(() => {
     const fetchExpert = async () => {
-      if (!id) return;
+      if (!id) {
+        setError("No expert ID provided");
+        setLoading(false);
+        return;
+      }
+
+      // Validate UUID format
+      if (!isValidUUID(id)) {
+        setError("Invalid expert ID format");
+        setLoading(false);
+        return;
+      }
 
       try {
         setLoading(true);
@@ -79,7 +98,7 @@ export default function Professional() {
 
         const result = await getExpertById(id);
 
-        if (result.success) {
+        if (result.success && result.expert) {
           setProfessional(result.expert);
           // Track profile view
           await trackEvent("expert_profile_view", {
@@ -103,7 +122,8 @@ export default function Professional() {
         } else {
           setError(result.error || "Expert not found");
         }
-      } catch (err) {
+      } catch (err: any) {
+        console.error("Failed to load expert:", err);
         setError(err.message || "Failed to load expert profile");
       } finally {
         setLoading(false);
@@ -635,27 +655,53 @@ export default function Professional() {
                                 !bookingData.clientEmail ||
                                 !bookingData.eventType
                               ) {
-                                alert(
-                                  "Please fill in all required fields (Name, Email, Event Type)",
-                                );
+                                toast({
+                                  title: "Missing Information",
+                                  description: "Please fill in all required fields (Name, Email, Event Type)",
+                                  variant: "destructive",
+                                });
                                 return;
+                              }
+
+                              // Check if user is authenticated for database bookings
+                              if (!user?.id || !isAuthenticated) {
+                                toast({
+                                  title: "Authentication Required",
+                                  description: "Please sign in to send booking requests",
+                                  variant: "destructive",
+                                });
+                                // Navigate to login or show auth dialog
+                                return;
+                              }
+
+                              // Validate audience size if provided
+                              let audienceSize: number | undefined;
+                              if (bookingData.audienceSize) {
+                                const parsed = parseInt(bookingData.audienceSize);
+                                if (isNaN(parsed) || parsed < 0) {
+                                  toast({
+                                    title: "Invalid Input",
+                                    description: "Please enter a valid audience size",
+                                    variant: "destructive",
+                                  });
+                                  return;
+                                }
+                                audienceSize = parsed;
                               }
 
                               // Create booking in Supabase
                               const result = await createBooking({
-                                client_id: user?.id || "anonymous",
+                                client_id: user.id, // Now guaranteed to be a valid UUID
                                 expert_id: professional.id,
                                 client_name: bookingData.clientName,
                                 client_email: bookingData.clientEmail,
-                                client_phone: bookingData.clientPhone,
-                                organization: bookingData.organization,
+                                client_phone: bookingData.clientPhone || undefined,
+                                organization: bookingData.organization || undefined,
                                 event_type: bookingData.eventType,
                                 event_date: selectedDate || undefined,
-                                audience_size: bookingData.audienceSize
-                                  ? parseInt(bookingData.audienceSize)
-                                  : undefined,
-                                budget_range: bookingData.budgetRange,
-                                message: bookingMessage,
+                                audience_size: audienceSize,
+                                budget_range: bookingData.budgetRange || undefined,
+                                message: bookingMessage || undefined,
                                 status: "pending",
                               });
 
@@ -665,12 +711,13 @@ export default function Professional() {
                                   expertId: professional.id,
                                   expertName: professional.name,
                                   eventType: bookingData.eventType,
-                                  userId: user?.id,
+                                  userId: user.id,
                                 });
 
-                                alert(
-                                  "Booking request sent successfully! The expert will contact you soon.",
-                                );
+                                toast({
+                                  title: "Booking Request Sent!",
+                                  description: "The expert will contact you soon to confirm details.",
+                                });
 
                                 // Reset form
                                 setBookingData({
@@ -685,15 +732,20 @@ export default function Professional() {
                                 setSelectedDate("");
                                 setBookingMessage("");
                               } else {
-                                alert(
-                                  `Failed to send booking request: ${result.error}`,
-                                );
+                                console.error("Booking creation failed:", result.error);
+                                toast({
+                                  title: "Booking Failed",
+                                  description: result.error || "Failed to send booking request. Please try again.",
+                                  variant: "destructive",
+                                });
                               }
-                            } catch (error) {
+                            } catch (error: any) {
                               console.error("Booking error:", error);
-                              alert(
-                                "Failed to send booking request. Please try again.",
-                              );
+                              toast({
+                                title: "Error",
+                                description: "Failed to send booking request. Please try again.",
+                                variant: "destructive",
+                              });
                             }
                           }}
                         >
