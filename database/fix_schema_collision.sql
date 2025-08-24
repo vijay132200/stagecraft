@@ -39,27 +39,25 @@ CREATE TABLE users (
 
 -- Experts table
 CREATE TABLE experts (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    user_id UUID REFERENCES users(id) ON DELETE CASCADE,
-    name VARCHAR(255) NOT NULL,
-    email VARCHAR(255) NOT NULL,
-    phone VARCHAR(20),
-    bio TEXT,
-    field_of_expertise VARCHAR(100) NOT NULL,
-    topics TEXT[] DEFAULT '{}',
-    experience_years INTEGER NOT NULL DEFAULT 0,
-    fees_min INTEGER NOT NULL DEFAULT 0,
-    fees_max INTEGER NOT NULL DEFAULT 0,
-    location VARCHAR(255) NOT NULL,
-    availability VARCHAR(20) NOT NULL DEFAULT 'available' CHECK (availability IN ('available', 'busy', 'unavailable')),
-    availability_start DATE,
-    availability_end DATE,
-    status VARCHAR(20) NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
-    avatar TEXT,
-    social_links JSONB DEFAULT '[]',
-    languages TEXT[] DEFAULT '{"English"}',
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  location VARCHAR(255) NOT NULL,
+  bio TEXT NOT NULL,
+  field_of_expertise VARCHAR(100) NOT NULL,
+  experience_years INTEGER NOT NULL,
+  fees_min INTEGER NOT NULL,
+  fees_max INTEGER NOT NULL,
+  topics TEXT[],
+  languages TEXT[],
+  avatar TEXT,
+  status VARCHAR(20) DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
+  rating DECIMAL(2,1) DEFAULT 0,
+  availability VARCHAR(20) DEFAULT 'available',
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
 -- Bookings table
