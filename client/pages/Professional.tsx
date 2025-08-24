@@ -130,11 +130,22 @@ export default function Professional() {
   if (error) {
     return (
       <div className="min-h-screen bg-black text-white flex items-center justify-center">
-        <div className="text-center">
+        <div className="text-center max-w-md">
           <h1 className="text-2xl font-bold text-white mb-4">
             Error loading profile
           </h1>
           <p className="text-gray-300 mb-4">{error}</p>
+          {error.includes("not found") && (
+            <div className="bg-gray-800 p-4 rounded-lg text-left mb-4">
+              <h4 className="text-white font-semibold mb-2">Database Setup Required:</h4>
+              <ol className="text-sm text-gray-300 space-y-1">
+                <li>1. Go to your Supabase Dashboard</li>
+                <li>2. Open Table Editor → SQL Editor</li>
+                <li>3. Run the SQL from mock-data.sql file</li>
+                <li>4. Refresh this page</li>
+              </ol>
+            </div>
+          )}
           <div className="space-x-4">
             <Button onClick={() => window.location.reload()}>Try Again</Button>
             <Link to="/directory">
