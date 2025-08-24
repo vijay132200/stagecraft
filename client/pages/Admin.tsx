@@ -239,16 +239,26 @@ export default function Admin() {
         }
         setRealStats(statsResult);
       } else {
+        // Ensure error is properly stringified
+        const errorMessage = typeof result.error === 'string'
+          ? result.error
+          : result.error?.message || JSON.stringify(result.error) || "Failed to approve expert";
+
         toast({
           title: "Error",
-          description: result.error || "Failed to approve expert",
+          description: errorMessage,
           variant: "destructive",
         });
       }
-    } catch (error) {
+    } catch (error: any) {
+      // Ensure error is properly stringified
+      const errorMessage = typeof error === 'string'
+        ? error
+        : error?.message || JSON.stringify(error) || "Failed to approve expert";
+
       toast({
         title: "Error",
-        description: "Failed to approve expert",
+        description: errorMessage,
         variant: "destructive",
       });
     }
