@@ -115,9 +115,21 @@ async function isDatabasePopulated(): Promise<boolean> {
 // Function to create sample users
 async function createSampleUsers() {
   console.log('Creating sample users...');
-  
+
   for (const userData of sampleUsers) {
     try {
+      // First check if user already exists in database
+      const { data: existingUser } = await supabase
+        .from('users')
+        .select('*')
+        .eq('email', userData.email)
+        .single();
+
+      if (existingUser) {
+        console.log(`✅ User already exists: ${userData.name} (${userData.email})`);
+        continue;
+      }
+
       const result = await signUpWithEmail(
         userData.email,
         userData.password,
@@ -160,7 +172,7 @@ async function createSampleExperts() {
         if (result.success) {
           console.log(`✅ Created expert profile: ${expertData.name}`);
         } else {
-          console.log(`⚠️  Expert profile may already exist: ${expertData.name} - ${result.error}`);
+          console.log(`���️  Expert profile may already exist: ${expertData.name} - ${result.error}`);
         }
       } else {
         console.log(`⚠️  User not found for expert: ${expertData.email}`);
