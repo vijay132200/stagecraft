@@ -84,18 +84,26 @@ export default function Professional() {
         return;
       }
 
-      // Validate UUID format
-      if (!isValidUUID(id)) {
+      // Validate ID format - allow both UUIDs and simple IDs for flexibility
+      if (!id || id.trim().length === 0) {
         setError("Invalid expert ID format");
         setLoading(false);
         return;
+      }
+
+      // Convert simple numeric/string IDs to UUID format if needed
+      let expertId = id;
+      if (!isValidUUID(id) && /^\d+$/.test(id)) {
+        // Convert simple numeric ID to UUID format (pad with zeros)
+        const padded = id.padStart(8, '0');
+        expertId = `${padded.slice(0,8)}-0000-0000-0000-${padded.padStart(12, '0')}`;
       }
 
       try {
         setLoading(true);
         setError(null);
 
-        const result = await getExpertById(id);
+        const result = await getExpertById(expertId);
 
         if (result.success && result.expert) {
           setProfessional(result.expert);
