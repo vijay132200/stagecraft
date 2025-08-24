@@ -63,7 +63,7 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [activeTab, setActiveTab] = useState("login");
-  const { login, register } = useAuth();
+  const { login, register, error: authError, clearError } = useAuth();
   const navigate = useNavigate();
 
   const loginForm = useForm<LoginForm>({
