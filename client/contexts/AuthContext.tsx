@@ -163,8 +163,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     role: "admin" | "expert" | "client";
     phone?: string;
   }): Promise<{ success: boolean; error?: string }> => {
-    let isCancelled = false;
-
     try {
       setIsLoading(true);
       const result = await signUpWithEmail(data.email, data.password, {
@@ -172,8 +170,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         role: data.role,
         phone: data.phone,
       });
-
-      if (isCancelled) return { success: false, error: "Operation cancelled" };
 
       if (result.success && result.user) {
         setUser(result.user);
@@ -200,38 +196,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return { success: false, error: result.error };
       }
     } catch (error: any) {
-      if (isCancelled) return { success: false, error: "Operation cancelled" };
       return { success: false, error: error.message || "Registration failed" };
     } finally {
-      if (!isCancelled) {
-        setIsLoading(false);
-      }
+      setIsLoading(false);
     }
   };
 
   const logout = async () => {
-    let isCancelled = false;
-
     try {
       setIsLoading(true);
       await signOut();
-
-      if (!isCancelled) {
-        setUser(null);
-        setProfile(null);
-        // Track logout - non-blocking
-        trackEvent("user_logout").catch(() => {
-          // Silent fail for tracking
-        });
-      }
+      setUser(null);
+      setProfile(null);
+      // Track logout - non-blocking
+      trackEvent("user_logout").catch(() => {
+        // Silent fail for tracking
+      });
     } catch (error) {
-      if (!isCancelled) {
-        console.error("Logout error:", error);
-      }
+      console.error("Logout error:", error);
     } finally {
-      if (!isCancelled) {
-        setIsLoading(false);
-      }
+      setIsLoading(false);
     }
   };
 
