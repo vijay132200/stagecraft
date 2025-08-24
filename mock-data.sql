@@ -27,7 +27,7 @@ INSERT INTO users (id, email, name, role, status, phone, created_at, updated_at)
 ('550e8400-e29b-41d4-a716-446655440009', 'admin@stagecraft.com', 'Platform Admin', 'admin', 'active', '+1-555-000-0001', NOW(), NOW()),
 ('550e8400-e29b-41d4-a716-446655440010', 'john.doe@company.com', 'John Doe', 'client', 'active', '+1-555-123-4567', NOW(), NOW()),
 ('550e8400-e29b-41d4-a716-446655440011', 'jane.smith@corp.com', 'Jane Smith', 'client', 'active', '+1-555-987-6543', NOW(), NOW())
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT (email) DO NOTHING;
 
 -- Create expert profiles with comprehensive data
 -- Note: Make sure your experts table has the right column types (JSON for arrays)

@@ -82,23 +82,62 @@ export async function signUpWithEmail(
     if (authError) throw authError;
 
     if (authData.user) {
-      // Create user record in our users table
-      const { data: userRecord, error: userError } = await supabase
+      // Check if user record already exists
+      const { data: existingUser } = await supabase
         .from("users")
-        .insert([
-          {
-            id: authData.user.id,
-            email: authData.user.email,
-            name: userData.name,
-            role: userData.role,
-            phone: userData.phone,
-            status: userData.role === "expert" ? "pending" : "active",
-          },
-        ])
-        .select()
+        .select("*")
+        .eq("email", authData.user.email)
         .single();
 
-      if (userError) throw userError;
+      let userRecord;
+      if (existingUser) {
+        // User already exists, use existing record
+        userRecord = existingUser;
+        console.log(`User already exists: ${authData.user.email}`);
+      } else {
+        // Create new user record in our users table
+        const { data: newUserRecord, error: userError } = await supabase
+          .from("users")
+          .insert([
+            {
+              id: authData.user.id,
+              email: authData.user.email,
+              name: userData.name,
+              role: userData.role,
+              phone: userData.phone,
+              status: userData.role === "expert" ? "pending" : "active",
+            },
+          ])
+          .select()
+          .single();
+
+        if (userError) {
+          // If it's a duplicate email error, try to get the existing user
+          if (
+            userError.code === "23505" &&
+            userError.message.includes("email")
+          ) {
+            const { data: fallbackUser } = await supabase
+              .from("users")
+              .select("*")
+              .eq("email", authData.user.email)
+              .single();
+
+            if (fallbackUser) {
+              userRecord = fallbackUser;
+              console.log(
+                `Found existing user after conflict: ${authData.user.email}`,
+              );
+            } else {
+              throw userError;
+            }
+          } else {
+            throw userError;
+          }
+        } else {
+          userRecord = newUserRecord;
+        }
+      }
 
       return {
         success: true,
