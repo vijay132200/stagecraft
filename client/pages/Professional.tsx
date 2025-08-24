@@ -48,7 +48,11 @@ import {
   createBooking,
 } from "@shared/supabaseIntegration";
 import { useAuth } from "@/contexts/AuthContext";
-import { isValidUUID, validateBookingData, safeParseInt } from "@shared/validation";
+import {
+  isValidUUID,
+  validateBookingData,
+  safeParseInt,
+} from "@shared/validation";
 
 export default function Professional() {
   const { id } = useParams();
@@ -665,7 +669,8 @@ export default function Professional() {
                               if (!user?.id || !isAuthenticated) {
                                 toast({
                                   title: "Authentication Required",
-                                  description: "Please sign in to send booking requests",
+                                  description:
+                                    "Please sign in to send booking requests",
                                   variant: "destructive",
                                 });
                                 // Navigate to login or show auth dialog
@@ -683,12 +688,15 @@ export default function Professional() {
                                 expert_id: professional.id,
                                 client_name: bookingData.clientName,
                                 client_email: bookingData.clientEmail,
-                                client_phone: bookingData.clientPhone || undefined,
-                                organization: bookingData.organization || undefined,
+                                client_phone:
+                                  bookingData.clientPhone || undefined,
+                                organization:
+                                  bookingData.organization || undefined,
                                 event_type: bookingData.eventType,
                                 event_date: selectedDate || undefined,
                                 audience_size: audienceSize,
-                                budget_range: bookingData.budgetRange || undefined,
+                                budget_range:
+                                  bookingData.budgetRange || undefined,
                                 message: bookingMessage || undefined,
                                 status: "pending",
                               });
@@ -704,7 +712,8 @@ export default function Professional() {
 
                                 toast({
                                   title: "Booking Request Sent!",
-                                  description: "The expert will contact you soon to confirm details.",
+                                  description:
+                                    "The expert will contact you soon to confirm details.",
                                 });
 
                                 // Reset form
@@ -720,10 +729,15 @@ export default function Professional() {
                                 setSelectedDate("");
                                 setBookingMessage("");
                               } else {
-                                console.error("Booking creation failed:", result.error);
+                                console.error(
+                                  "Booking creation failed:",
+                                  result.error,
+                                );
                                 toast({
                                   title: "Booking Failed",
-                                  description: result.error || "Failed to send booking request. Please try again.",
+                                  description:
+                                    result.error ||
+                                    "Failed to send booking request. Please try again.",
                                   variant: "destructive",
                                 });
                               }
@@ -731,7 +745,8 @@ export default function Professional() {
                               console.error("Booking error:", error);
                               toast({
                                 title: "Error",
-                                description: "Failed to send booking request. Please try again.",
+                                description:
+                                  "Failed to send booking request. Please try again.",
                                 variant: "destructive",
                               });
                             }

@@ -17,8 +17,8 @@ export default defineConfig(({ mode }) => ({
     outDir: "dist/spa",
     emptyOutDir: true,
     sourcemap: false,
-    target: 'esnext',
-    minify: 'esbuild',
+    target: "esnext",
+    minify: "esbuild",
     rollupOptions: {
       output: {
         manualChunks: {
@@ -30,8 +30,10 @@ export default defineConfig(({ mode }) => ({
     },
   },
   define: {
-    global: 'globalThis',
-    'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'development'),
+    global: "globalThis",
+    "process.env.NODE_ENV": JSON.stringify(
+      process.env.NODE_ENV || "development",
+    ),
   },
   plugins: [react(), expressPlugin()],
   resolve: {

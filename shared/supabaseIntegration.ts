@@ -1,6 +1,10 @@
 import { supabase } from "../client/supabaseClient.js";
 import type { User } from "@supabase/supabase-js";
-import { isValidUUID, sanitizeSearchString, getDatabaseErrorMessage } from "./validation";
+import {
+  isValidUUID,
+  sanitizeSearchString,
+  getDatabaseErrorMessage,
+} from "./validation";
 
 // Enhanced Supabase Types
 export interface DatabaseUser {
@@ -87,7 +91,7 @@ export async function signUpWithEmail(
 
     if (authData.user) {
       // Wait a brief moment for auth to complete
-      await new Promise(resolve => setTimeout(resolve, 100));
+      await new Promise((resolve) => setTimeout(resolve, 100));
 
       // Create user record in our users table with proper error handling
       const { data: userRecord, error: userError } = await supabase
@@ -108,8 +112,10 @@ export async function signUpWithEmail(
       if (userError) {
         console.error("User profile creation error:", userError);
         // If it's a RLS error, provide more helpful message
-        if (userError.message.includes('row level security')) {
-          throw new Error('Database permission error. Please ensure RLS policies are correctly configured.');
+        if (userError.message.includes("row level security")) {
+          throw new Error(
+            "Database permission error. Please ensure RLS policies are correctly configured.",
+          );
         }
         throw userError;
       }
@@ -127,7 +133,7 @@ export async function signUpWithEmail(
     console.error("Sign up error:", error);
     return {
       success: false,
-      error: error.message || "Registration failed. Please try again."
+      error: error.message || "Registration failed. Please try again.",
     };
   }
 }
@@ -291,7 +297,7 @@ export async function getExperts(filters?: {
     console.error("Get experts error:", error);
     return {
       success: false,
-      error: getDatabaseErrorMessage(error)
+      error: getDatabaseErrorMessage(error),
     };
   }
 }
@@ -319,7 +325,7 @@ export async function getExpertById(id: string) {
     console.error("Get expert error:", error);
     return {
       success: false,
-      error: getDatabaseErrorMessage(error)
+      error: getDatabaseErrorMessage(error),
     };
   }
 }
@@ -361,7 +367,7 @@ export async function createBooking(
     console.error("Create booking error:", error);
     return {
       success: false,
-      error: getDatabaseErrorMessage(error)
+      error: getDatabaseErrorMessage(error),
     };
   }
 }
