@@ -696,7 +696,7 @@ export default function Admin() {
                             {user.email}
                           </TableCell>
                           <TableCell className="text-gray-300 font-mono text-xs hidden md:table-cell">
-                            Supabase Auth
+                            Mock Auth
                           </TableCell>
                           <TableCell className="hidden sm:table-cell">
                             <Badge
