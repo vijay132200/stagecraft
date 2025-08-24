@@ -478,12 +478,31 @@ export default function Directory() {
                 <h3 className="text-lg font-semibold text-gray-300 mb-2">
                   No experts found
                 </h3>
-                <p className="text-gray-400 mb-4">
-                  Try adjusting your filters or search terms
-                </p>
-                <Button onClick={clearFilters} variant="outline">
-                  Clear all filters
-                </Button>
+                {experts.length === 0 ? (
+                  <div className="space-y-4">
+                    <p className="text-gray-400 mb-4">
+                      The database appears to be empty. Please add mock data to Supabase.
+                    </p>
+                    <div className="bg-gray-800 p-4 rounded-lg text-left max-w-md mx-auto">
+                      <h4 className="text-white font-semibold mb-2">Quick Setup:</h4>
+                      <ol className="text-sm text-gray-300 space-y-1">
+                        <li>1. Go to your Supabase Dashboard</li>
+                        <li>2. Open Table Editor → SQL Editor</li>
+                        <li>3. Run the SQL from mock-data.sql file</li>
+                        <li>4. Refresh this page</li>
+                      </ol>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    <p className="text-gray-400 mb-4">
+                      Try adjusting your filters or search terms
+                    </p>
+                    <Button onClick={clearFilters} variant="outline">
+                      Clear all filters
+                    </Button>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
