@@ -17,11 +17,10 @@ export const DatabaseErrorFallback: React.FC<DatabaseErrorFallbackProps> = ({
       <div className="max-w-md w-full space-y-6">
         <Alert className="border-orange-600 bg-orange-900/20">
           <Database className="h-4 w-4 text-orange-400" />
-          <AlertTitle className="text-orange-400">
-            App Loading Issue
-          </AlertTitle>
+          <AlertTitle className="text-orange-400">App Loading Issue</AlertTitle>
           <AlertDescription className="text-gray-300 mt-2">
-            {error || "There was an issue loading the app. This might be a temporary problem."}
+            {error ||
+              "There was an issue loading the app. This might be a temporary problem."}
           </AlertDescription>
         </Alert>
 
@@ -46,10 +45,7 @@ export const DatabaseErrorFallback: React.FC<DatabaseErrorFallbackProps> = ({
               </Button>
             )}
 
-            <Button
-              onClick={() => window.location.reload()}
-              className="flex-1"
-            >
+            <Button onClick={() => window.location.reload()} className="flex-1">
               <RefreshCw className="w-4 h-4 mr-2" />
               Refresh Page
             </Button>
@@ -57,8 +53,8 @@ export const DatabaseErrorFallback: React.FC<DatabaseErrorFallbackProps> = ({
 
           <div className="bg-gray-800 p-3 rounded text-center">
             <p className="text-sm text-gray-400">
-              This app uses mock data and should work offline. If problems persist, 
-              there might be a browser compatibility issue.
+              This app uses mock data and should work offline. If problems
+              persist, there might be a browser compatibility issue.
             </p>
           </div>
         </div>

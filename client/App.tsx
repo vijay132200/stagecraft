@@ -51,7 +51,10 @@ const AnalyticsTracker = React.memo(() => {
         if (result.success) {
           console.log("✅ Mock data system initialized successfully");
         } else {
-          console.warn("⚠️  Mock data initialization incomplete:", result.error);
+          console.warn(
+            "⚠️  Mock data initialization incomplete:",
+            result.error,
+          );
           console.log(
             "🔧 The app uses mock data and should work without external dependencies",
           );

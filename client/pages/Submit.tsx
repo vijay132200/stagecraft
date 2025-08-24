@@ -349,9 +349,7 @@ export default function Submit() {
         {/* Progress Header */}
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
-            <h1 className="text-3xl font-bold text-white">
-              Join as an Expert
-            </h1>
+            <h1 className="text-3xl font-bold text-white">Join as an Expert</h1>
             <Badge variant="outline">Step {currentStep} of 4</Badge>
           </div>
           <Progress value={progress} className="h-2" />

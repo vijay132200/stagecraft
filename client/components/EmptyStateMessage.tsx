@@ -36,7 +36,9 @@ export function EmptyStateMessage({
             Mock Data System Active
           </AlertTitle>
           <AlertDescription className="text-blue-200 mt-2">
-            This app is running with built-in mock data. If you're not seeing content, try refreshing the page or checking your browser console for errors.
+            This app is running with built-in mock data. If you're not seeing
+            content, try refreshing the page or checking your browser console
+            for errors.
           </AlertDescription>
         </Alert>
       )}
@@ -129,7 +131,7 @@ export function EmptyStateMessage({
         </Button>
         <Button
           variant="outline"
-          onClick={() => window.location.href = "/directory"}
+          onClick={() => (window.location.href = "/directory")}
         >
           Browse Experts
         </Button>

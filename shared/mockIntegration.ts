@@ -1,12 +1,12 @@
 // Mock integration that replaces supabaseIntegration.ts with static data
-import { 
-  mockAuth, 
-  mockData, 
-  mockInitializeDatabase, 
+import {
+  mockAuth,
+  mockData,
+  mockInitializeDatabase,
   mockSubscriptions,
   type MockUser,
   type MockExpert,
-  type MockBooking
+  type MockBooking,
 } from "./mockAuth";
 
 // Re-export types for compatibility
