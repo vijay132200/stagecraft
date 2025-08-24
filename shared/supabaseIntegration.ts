@@ -111,7 +111,10 @@ export async function signUpWithEmail(
     return { success: false, error: "Failed to create user" };
   } catch (error: any) {
     console.error("Sign up error:", error);
-    return { success: false, error: error.message };
+    return {
+      success: false,
+      error: error?.message || JSON.stringify(error) || "Sign up failed",
+    };
   }
 }
 
@@ -147,7 +150,10 @@ export async function signInWithEmail(email: string, password: string) {
     return { success: false, error: "Login failed" };
   } catch (error: any) {
     console.error("Sign in error:", error);
-    return { success: false, error: error.message };
+    return {
+      success: false,
+      error: error?.message || JSON.stringify(error) || "Sign in failed",
+    };
   }
 }
 
@@ -158,7 +164,10 @@ export async function signOut() {
     return { success: true };
   } catch (error: any) {
     console.error("Sign out error:", error);
-    return { success: false, error: error.message };
+    return {
+      success: false,
+      error: error?.message || JSON.stringify(error) || "Sign out failed",
+    };
   }
 }
 
