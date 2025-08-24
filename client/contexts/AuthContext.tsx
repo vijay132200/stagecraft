@@ -172,7 +172,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         return { success: true };
       } else {
-        return { success: false, error: result.error };
+        return {
+          success: false,
+          error:
+            typeof result.error === "string"
+              ? result.error
+              : result.error?.message || JSON.stringify(result.error) || "Registration failed",
+        };
       }
     } catch (error: any) {
       return { success: false, error: error.message || "Registration failed" };
