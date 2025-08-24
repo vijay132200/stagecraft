@@ -67,7 +67,7 @@ export async function signUpWithEmail(
   },
 ) {
   try {
-    // Create auth user
+    // Create auth user first
     const { data: authData, error: authError } = await supabase.auth.signUp({
       email,
       password,
@@ -79,26 +79,39 @@ export async function signUpWithEmail(
       },
     });
 
-    if (authError) throw authError;
+    if (authError) {
+      console.error("Auth signup error:", authError);
+      throw authError;
+    }
 
     if (authData.user) {
-      // Create user record in our users table
+      // Wait a brief moment for auth to complete
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      // Create user record in our users table with proper error handling
       const { data: userRecord, error: userError } = await supabase
         .from("users")
         .insert([
           {
             id: authData.user.id,
-            email: authData.user.email,
+            email: authData.user.email || email,
             name: userData.name,
             role: userData.role,
-            phone: userData.phone,
+            phone: userData.phone || null,
             status: userData.role === "expert" ? "pending" : "active",
           },
         ])
         .select()
         .single();
 
-      if (userError) throw userError;
+      if (userError) {
+        console.error("User profile creation error:", userError);
+        // If it's a RLS error, provide more helpful message
+        if (userError.message.includes('row level security')) {
+          throw new Error('Database permission error. Please ensure RLS policies are correctly configured.');
+        }
+        throw userError;
+      }
 
       return {
         success: true,
@@ -111,7 +124,10 @@ export async function signUpWithEmail(
     return { success: false, error: "Failed to create user" };
   } catch (error: any) {
     console.error("Sign up error:", error);
-    return { success: false, error: error.message };
+    return {
+      success: false,
+      error: error.message || "Registration failed. Please try again."
+    };
   }
 }
 
@@ -255,8 +271,10 @@ export async function getExperts(filters?: {
     }
 
     if (filters?.search) {
+      // Use safer search approach to avoid JSON parsing errors
+      const searchTerm = filters.search.replace(/[{}\[\]"']/g, ''); // Remove problematic characters
       query = query.or(
-        `name.ilike.%${filters.search}%,bio.ilike.%${filters.search}%,topics.cs.{${filters.search}}`,
+        `name.ilike.%${searchTerm}%,bio.ilike.%${searchTerm}%,topics.cs.{"${searchTerm}"}`,
       );
     }
 
