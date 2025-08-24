@@ -71,7 +71,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           } else {
             setUser(null);
             setProfile(null);
-            if (result.error && !result.error.includes('session')) {
+            if (result.error && !result.error.includes("session")) {
               setError(result.error);
             }
           }
@@ -81,7 +81,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         safeSetState(() => {
           setUser(null);
           setProfile(null);
-          setError(error.message || 'Authentication initialization failed');
+          setError(error.message || "Authentication initialization failed");
         });
       } finally {
         safeSetState(() => {
@@ -130,7 +130,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
               console.warn("Failed to fetch user profile:", profileError);
               safeSetState(() => {
                 setProfile(null);
-                setError('Failed to load user profile');
+                setError("Failed to load user profile");
               });
             }
 
@@ -157,7 +157,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         } catch (error: any) {
           console.warn("Auth state change error:", error);
           safeSetState(() => {
-            setError(`Authentication error: ${error.message || 'Unknown error'}`);
+            setError(
+              `Authentication error: ${error.message || "Unknown error"}`,
+            );
           });
         } finally {
           safeSetState(() => {
@@ -170,7 +172,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch (error: any) {
       console.error("Failed to set up auth listener:", error);
       safeSetState(() => {
-        setError('Failed to initialize authentication');
+        setError("Failed to initialize authentication");
         setIsLoading(false);
       });
     }
@@ -230,7 +232,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return { success: true };
       } else {
         safeSetState(() => {
-          setError(result.error || 'Login failed');
+          setError(result.error || "Login failed");
         });
         return { success: false, error: result.error };
       }
@@ -299,7 +301,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return { success: true };
       } else {
         safeSetState(() => {
-          setError(result.error || 'Registration failed');
+          setError(result.error || "Registration failed");
         });
         return { success: false, error: result.error };
       }
@@ -341,7 +343,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch (error: any) {
       console.error("Logout error:", error);
       safeSetState(() => {
-        setError(error.message || 'Logout failed');
+        setError(error.message || "Logout failed");
       });
     } finally {
       safeSetState(() => {

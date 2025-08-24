@@ -26,7 +26,7 @@ export class ErrorBoundary extends React.Component<
     super(props);
     this.state = {
       hasError: false,
-      errorId: this.generateErrorId()
+      errorId: this.generateErrorId(),
     };
   }
 
@@ -38,7 +38,7 @@ export class ErrorBoundary extends React.Component<
     return {
       hasError: true,
       error,
-      errorId: `error_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+      errorId: `error_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
     };
   }
 
@@ -46,7 +46,7 @@ export class ErrorBoundary extends React.Component<
     console.error("ErrorBoundary caught an error:", error, errorInfo);
 
     this.setState({
-      errorInfo
+      errorInfo,
     });
 
     // Call custom error handler if provided
@@ -76,9 +76,9 @@ export class ErrorBoundary extends React.Component<
   shouldAutoRetry = (error: Error): boolean => {
     // Auto-retry for network errors, chunk load errors, etc.
     return (
-      error.message.includes('Loading chunk') ||
-      error.message.includes('Network') ||
-      error.message.includes('fetch')
+      error.message.includes("Loading chunk") ||
+      error.message.includes("Network") ||
+      error.message.includes("fetch")
     );
   };
 
@@ -87,30 +87,33 @@ export class ErrorBoundary extends React.Component<
       hasError: false,
       error: undefined,
       errorInfo: undefined,
-      errorId: this.generateErrorId()
+      errorId: this.generateErrorId(),
     });
   };
 
   getErrorType = (error?: Error): string => {
-    if (!error) return 'Unknown';
+    if (!error) return "Unknown";
 
-    if (error.message.includes('ChunkLoadError') || error.message.includes('Loading chunk')) {
-      return 'Chunk Load Error';
+    if (
+      error.message.includes("ChunkLoadError") ||
+      error.message.includes("Loading chunk")
+    ) {
+      return "Chunk Load Error";
     }
-    if (error.message.includes('Network') || error.message.includes('fetch')) {
-      return 'Network Error';
+    if (error.message.includes("Network") || error.message.includes("fetch")) {
+      return "Network Error";
     }
-    if (error.message.includes('removeChild')) {
-      return 'DOM Error';
+    if (error.message.includes("removeChild")) {
+      return "DOM Error";
     }
-    if (error.name === 'TypeError') {
-      return 'Type Error';
+    if (error.name === "TypeError") {
+      return "Type Error";
     }
-    if (error.name === 'ReferenceError') {
-      return 'Reference Error';
+    if (error.name === "ReferenceError") {
+      return "Reference Error";
     }
 
-    return error.name || 'Runtime Error';
+    return error.name || "Runtime Error";
   };
 
   render() {
@@ -120,24 +123,33 @@ export class ErrorBoundary extends React.Component<
       }
 
       const errorType = this.getErrorType(this.state.error);
-      const isNetworkError = errorType.includes('Network') || errorType.includes('Chunk');
+      const isNetworkError =
+        errorType.includes("Network") || errorType.includes("Chunk");
 
       return (
         <div className="min-h-screen bg-black text-white flex items-center justify-center p-4">
           <div className="max-w-md w-full">
-            <Alert className={`border-red-600 bg-red-900/20 ${isNetworkError ? 'border-orange-600 bg-orange-900/20' : ''}`}>
-              <AlertTriangle className={`h-4 w-4 ${isNetworkError ? 'text-orange-400' : 'text-red-400'}`} />
-              <AlertTitle className={`${isNetworkError ? 'text-orange-400' : 'text-red-400'}`}>
-                {isNetworkError ? 'Connection Issue' : 'Something went wrong'}
+            <Alert
+              className={`border-red-600 bg-red-900/20 ${isNetworkError ? "border-orange-600 bg-orange-900/20" : ""}`}
+            >
+              <AlertTriangle
+                className={`h-4 w-4 ${isNetworkError ? "text-orange-400" : "text-red-400"}`}
+              />
+              <AlertTitle
+                className={`${isNetworkError ? "text-orange-400" : "text-red-400"}`}
+              >
+                {isNetworkError ? "Connection Issue" : "Something went wrong"}
               </AlertTitle>
               <AlertDescription className="text-gray-300 mt-2">
                 <div className="space-y-1">
-                  <p className="font-medium text-sm text-gray-200">{errorType}</p>
+                  <p className="font-medium text-sm text-gray-200">
+                    {errorType}
+                  </p>
                   <p className="text-sm">
                     {isNetworkError
-                      ? 'Unable to load application resources. Please check your internet connection.'
-                      : (this.state.error?.message || "An unexpected error occurred")
-                    }
+                      ? "Unable to load application resources. Please check your internet connection."
+                      : this.state.error?.message ||
+                        "An unexpected error occurred"}
                   </p>
                   {this.state.errorId && (
                     <p className="text-xs text-gray-500 mt-2">
@@ -155,7 +167,7 @@ export class ErrorBoundary extends React.Component<
                 variant="outline"
               >
                 <RefreshCw className="w-4 h-4 mr-2" />
-                {isNetworkError ? 'Reload Application' : 'Reload Page'}
+                {isNetworkError ? "Reload Application" : "Reload Page"}
               </Button>
 
               <Button
@@ -168,7 +180,7 @@ export class ErrorBoundary extends React.Component<
 
               {isNetworkError && (
                 <Button
-                  onClick={() => window.location.href = '/'}
+                  onClick={() => (window.location.href = "/")}
                   className="w-full"
                   variant="secondary"
                   size="sm"
