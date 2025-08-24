@@ -45,7 +45,7 @@ import {
   getExperts,
   trackEvent,
   createBooking,
-} from "@shared/supabaseIntegration";
+} from "@shared/mockIntegration";
 import { useAuth } from "@/contexts/AuthContext";
 import { EmptyStateMessage } from "@/components/EmptyStateMessage";
 
