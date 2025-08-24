@@ -47,6 +47,7 @@ import {
   createBooking,
 } from "@shared/supabaseIntegration";
 import { useAuth } from "@/contexts/AuthContext";
+import { EmptyStateMessage } from "@/components/EmptyStateMessage";
 
 export default function Professional() {
   const { id } = useParams();
@@ -129,18 +130,57 @@ export default function Professional() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-white mb-4">
-            Error loading profile
-          </h1>
-          <p className="text-gray-300 mb-4">{error}</p>
-          <div className="space-x-4">
-            <Button onClick={() => window.location.reload()}>Try Again</Button>
-            <Link to="/directory">
-              <Button variant="outline">Back to Directory</Button>
+      <div className="min-h-screen bg-black text-white">
+        {/* Header */}
+        <header className="border-b border-gray-800 bg-black/80 backdrop-blur-sm">
+          <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+            <Link to="/" className="flex items-center">
+              <span className="stagecraft-brand text-xl">STAGECRAFT</span>
+            </Link>
+            <nav className="flex items-center space-x-4">
+              <Link to="/directory" className="text-gray-300 hover:text-white">
+                Find Experts
+              </Link>
+              <Button variant="outline" size="sm">
+                Sign In
+              </Button>
+            </nav>
+          </div>
+        </header>
+
+        <div className="container mx-auto px-4 py-8">
+          <div className="mb-6">
+            <Link
+              to="/directory"
+              className="text-blue-400 hover:text-blue-300 flex items-center"
+            >
+              <ArrowLeft className="w-4 h-4 mr-1" />
+              Back to Directory
             </Link>
           </div>
+
+          {error.includes("not found") || error.includes("Expert not found") ? (
+            <EmptyStateMessage
+              title="Expert Not Found"
+              description={`Expert with ID "${id}" was not found. This usually means the database needs to be populated with mock data.`}
+              showSetupInstructions={true}
+            />
+          ) : (
+            <div className="text-center py-12">
+              <h1 className="text-2xl font-bold text-white mb-4">
+                Error loading profile
+              </h1>
+              <p className="text-gray-300 mb-6">{error}</p>
+              <div className="space-x-4">
+                <Button onClick={() => window.location.reload()}>
+                  Try Again
+                </Button>
+                <Link to="/directory">
+                  <Button variant="outline">Back to Directory</Button>
+                </Link>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     );

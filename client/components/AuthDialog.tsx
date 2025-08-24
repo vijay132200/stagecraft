@@ -1,34 +1,55 @@
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { useNavigate } from 'react-router-dom';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { toast } from '@/hooks/use-toast';
-import { useAuth } from '@/contexts/AuthContext';
-import { Eye, EyeOff, User, Mail, Lock, UserPlus } from 'lucide-react';
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { useNavigate } from "react-router-dom";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { toast } from "@/hooks/use-toast";
+import { useAuth } from "@/contexts/AuthContext";
+import { Eye, EyeOff, User, Mail, Lock, UserPlus } from "lucide-react";
 
 const loginSchema = z.object({
-  email: z.string().email('Please enter a valid email address'),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
+  email: z.string().email("Please enter a valid email address"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
-const registerSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email address'),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
-  confirmPassword: z.string(),
-  role: z.enum(['expert', 'client']),
-}).refine((data) => data.password === data.confirmPassword, {
-  message: "Passwords don't match",
-  path: ["confirmPassword"],
-});
+const registerSchema = z
+  .object({
+    name: z.string().min(2, "Name must be at least 2 characters"),
+    email: z.string().email("Please enter a valid email address"),
+    password: z.string().min(6, "Password must be at least 6 characters"),
+    confirmPassword: z.string(),
+    role: z.enum(["expert", "client"]),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords don't match",
+    path: ["confirmPassword"],
+  });
 
 type LoginForm = z.infer<typeof loginSchema>;
 type RegisterForm = z.infer<typeof registerSchema>;
@@ -41,26 +62,26 @@ interface AuthDialogProps {
 export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [activeTab, setActiveTab] = useState('login');
+  const [activeTab, setActiveTab] = useState("login");
   const { login, register } = useAuth();
   const navigate = useNavigate();
 
   const loginForm = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: '',
-      password: '',
+      email: "",
+      password: "",
     },
   });
 
   const registerForm = useForm<RegisterForm>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
-      name: '',
-      email: '',
-      password: '',
-      confirmPassword: '',
-      role: 'client',
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+      role: "client",
     },
   });
 
@@ -76,16 +97,32 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
         onOpenChange(false);
         loginForm.reset();
       } else {
+        // Ensure error is properly stringified
+        const errorMessage =
+          typeof result.error === "string"
+            ? result.error
+            : result.error?.message ||
+              JSON.stringify(result.error) ||
+              "Invalid credentials";
+
         toast({
           title: "Login Failed",
-          description: result.error || "Invalid credentials",
+          description: errorMessage,
           variant: "destructive",
         });
       }
-    } catch (error) {
+    } catch (error: any) {
+      // Ensure error is properly stringified
+      const errorMessage =
+        typeof error === "string"
+          ? error
+          : error?.message ||
+            JSON.stringify(error) ||
+            "An unexpected error occurred";
+
       toast({
         title: "Login Failed",
-        description: "An unexpected error occurred",
+        description: errorMessage,
         variant: "destructive",
       });
     } finally {
@@ -102,9 +139,9 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
         password: data.password,
         role: data.role,
       });
-      
+
       if (result.success) {
-        if (data.role === 'expert') {
+        if (data.role === "expert") {
           toast({
             title: "Account Created!",
             description: "Now complete your expert profile to get started.",
@@ -112,7 +149,7 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
           onOpenChange(false);
           registerForm.reset();
           // Redirect to the 4-step expert registration form
-          navigate('/submit');
+          navigate("/submit");
         } else {
           toast({
             title: "Welcome to STAGECRAFT!",
@@ -122,16 +159,32 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
           registerForm.reset();
         }
       } else {
+        // Ensure error is properly stringified
+        const errorMessage =
+          typeof result.error === "string"
+            ? result.error
+            : result.error?.message ||
+              JSON.stringify(result.error) ||
+              "Failed to create account";
+
         toast({
           title: "Registration Failed",
-          description: result.error || "Failed to create account",
+          description: errorMessage,
           variant: "destructive",
         });
       }
-    } catch (error) {
+    } catch (error: any) {
+      // Ensure error is properly stringified
+      const errorMessage =
+        typeof error === "string"
+          ? error
+          : error?.message ||
+            JSON.stringify(error) ||
+            "An unexpected error occurred";
+
       toast({
         title: "Registration Failed",
-        description: "An unexpected error occurred",
+        description: errorMessage,
         variant: "destructive",
       });
     } finally {
@@ -153,17 +206,26 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-2 bg-gray-800">
-            <TabsTrigger value="login" className="data-[state=active]:bg-gray-700">
+            <TabsTrigger
+              value="login"
+              className="data-[state=active]:bg-gray-700"
+            >
               Sign In
             </TabsTrigger>
-            <TabsTrigger value="register" className="data-[state=active]:bg-gray-700">
+            <TabsTrigger
+              value="register"
+              className="data-[state=active]:bg-gray-700"
+            >
               Sign Up
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="login" className="space-y-4">
             <Form {...loginForm}>
-              <form onSubmit={loginForm.handleSubmit(onLogin)} className="space-y-4">
+              <form
+                onSubmit={loginForm.handleSubmit(onLogin)}
+                className="space-y-4"
+              >
                 <FormField
                   control={loginForm.control}
                   name="email"
@@ -206,7 +268,11 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
                             onClick={() => setShowPassword(!showPassword)}
                             className="absolute right-3 top-3 text-gray-400 hover:text-white"
                           >
-                            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                            {showPassword ? (
+                              <EyeOff className="h-4 w-4" />
+                            ) : (
+                              <Eye className="h-4 w-4" />
+                            )}
                           </button>
                         </div>
                       </FormControl>
@@ -220,7 +286,7 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
                   className="w-full bg-blue-600 hover:bg-blue-700"
                   disabled={isLoading}
                 >
-                  {isLoading ? 'Signing In...' : 'Sign In'}
+                  {isLoading ? "Signing In..." : "Sign In"}
                 </Button>
               </form>
             </Form>
@@ -234,7 +300,10 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
 
           <TabsContent value="register" className="space-y-4">
             <Form {...registerForm}>
-              <form onSubmit={registerForm.handleSubmit(onRegister)} className="space-y-4">
+              <form
+                onSubmit={registerForm.handleSubmit(onRegister)}
+                className="space-y-4"
+              >
                 <FormField
                   control={registerForm.control}
                   name="name"
@@ -284,15 +353,22 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Account Type</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <Select
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                      >
                         <FormControl>
                           <SelectTrigger className="bg-gray-800 border-gray-600 text-white">
                             <SelectValue placeholder="Select account type" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent className="bg-gray-800 border-gray-600">
-                          <SelectItem value="client">Client - Book Experts</SelectItem>
-                          <SelectItem value="expert">Expert - Get Booked</SelectItem>
+                          <SelectItem value="client">
+                            Client - Book Experts
+                          </SelectItem>
+                          <SelectItem value="expert">
+                            Expert - Get Booked
+                          </SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -320,7 +396,11 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
                             onClick={() => setShowPassword(!showPassword)}
                             className="absolute right-3 top-3 text-gray-400 hover:text-white"
                           >
-                            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                            {showPassword ? (
+                              <EyeOff className="h-4 w-4" />
+                            ) : (
+                              <Eye className="h-4 w-4" />
+                            )}
                           </button>
                         </div>
                       </FormControl>
@@ -356,7 +436,7 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
                   className="w-full bg-blue-600 hover:bg-blue-700"
                   disabled={isLoading}
                 >
-                  {isLoading ? 'Creating Account...' : 'Create Account'}
+                  {isLoading ? "Creating Account..." : "Create Account"}
                 </Button>
               </form>
             </Form>
