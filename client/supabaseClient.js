@@ -43,5 +43,3 @@ if (!supabaseUrl || !supabaseAnonKey) {
 }
 
 export { supabase };
-
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
