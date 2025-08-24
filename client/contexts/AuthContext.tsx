@@ -11,7 +11,7 @@ import {
 } from "@shared/mockIntegration";
 
 interface AuthContextValue {
-  user: SupabaseUser | null;
+  user: User | null;
   profile: DatabaseUser | null;
   isAuthenticated: boolean;
   isLoading: boolean;
