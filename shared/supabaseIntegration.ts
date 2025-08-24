@@ -1,4 +1,4 @@
-import { supabase } from "../client/supabaseClient.js";
+import { supabase } from "@/supabaseClient.js";
 import type { User } from "@supabase/supabase-js";
 
 // Enhanced Supabase Types
