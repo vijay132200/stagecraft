@@ -75,7 +75,7 @@ import {
   DatabaseUser,
   DatabaseExpert,
   DatabaseBooking,
-} from "@shared/supabaseIntegration";
+} from "@shared/mockIntegration";
 
 // Mock admin data
 const mockMessages = [
@@ -696,7 +696,7 @@ export default function Admin() {
                             {user.email}
                           </TableCell>
                           <TableCell className="text-gray-300 font-mono text-xs hidden md:table-cell">
-                            Supabase Auth
+                            Mock Auth
                           </TableCell>
                           <TableCell className="hidden sm:table-cell">
                             <Badge

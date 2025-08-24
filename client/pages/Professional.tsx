@@ -45,7 +45,7 @@ import {
   getExperts,
   trackEvent,
   createBooking,
-} from "@shared/supabaseIntegration";
+} from "@shared/mockIntegration";
 import { useAuth } from "@/contexts/AuthContext";
 import { EmptyStateMessage } from "@/components/EmptyStateMessage";
 
@@ -69,7 +69,7 @@ export default function Professional() {
   });
   const [similarExperts, setSimilarExperts] = useState([]);
 
-  // Fetch expert data from Supabase
+  // Fetch expert data from mock data
   useEffect(() => {
     const fetchExpert = async () => {
       if (!id) return;
@@ -681,7 +681,7 @@ export default function Professional() {
                                 return;
                               }
 
-                              // Create booking in Supabase
+                              // Create booking with mock data
                               const result = await createBooking({
                                 client_id: user?.id || "anonymous",
                                 expert_id: professional.id,
