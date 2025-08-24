@@ -1,5 +1,6 @@
 import { supabase } from "../client/supabaseClient.js";
 import type { User } from "@supabase/supabase-js";
+import { isValidUUID, sanitizeSearchString, getDatabaseErrorMessage } from "./validation";
 
 // Enhanced Supabase Types
 export interface DatabaseUser {
@@ -272,10 +273,12 @@ export async function getExperts(filters?: {
 
     if (filters?.search) {
       // Use safer search approach to avoid JSON parsing errors
-      const searchTerm = filters.search.replace(/[{}\[\]"']/g, ''); // Remove problematic characters
-      query = query.or(
-        `name.ilike.%${searchTerm}%,bio.ilike.%${searchTerm}%,topics.cs.{"${searchTerm}"}`,
-      );
+      const searchTerm = sanitizeSearchString(filters.search);
+      if (searchTerm) {
+        query = query.or(
+          `name.ilike.%${searchTerm}%,bio.ilike.%${searchTerm}%`,
+        );
+      }
     }
 
     const { data, error } = await query.order("created_at", {
@@ -286,23 +289,38 @@ export async function getExperts(filters?: {
     return { success: true, experts: data || [] };
   } catch (error: any) {
     console.error("Get experts error:", error);
-    return { success: false, error: error.message };
+    return {
+      success: false,
+      error: getDatabaseErrorMessage(error)
+    };
   }
 }
 
 export async function getExpertById(id: string) {
   try {
+    // Validate UUID format
+    if (!isValidUUID(id)) {
+      return { success: false, error: "Invalid expert ID format" };
+    }
+
     const { data, error } = await supabase
       .from("experts")
       .select("*")
       .eq("id", id)
       .single();
 
-    if (error) throw error;
+    if (error) {
+      console.error("Get expert error:", error);
+      throw error;
+    }
+
     return { success: true, expert: data };
   } catch (error: any) {
     console.error("Get expert error:", error);
-    return { success: false, error: error.message };
+    return {
+      success: false,
+      error: getDatabaseErrorMessage(error)
+    };
   }
 }
 
@@ -341,7 +359,10 @@ export async function createBooking(
     return { success: true, booking: data };
   } catch (error: any) {
     console.error("Create booking error:", error);
-    return { success: false, error: error.message };
+    return {
+      success: false,
+      error: getDatabaseErrorMessage(error)
+    };
   }
 }
 
