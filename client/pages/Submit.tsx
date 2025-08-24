@@ -54,8 +54,7 @@ import { fieldsOfExpertise } from "@shared/mockData";
 import { trackRegistration } from "@shared/analytics";
 import { AuthHeader } from "@/components/AuthHeader";
 import { useAuth } from "@/contexts/AuthContext";
-import { createExpertProfile } from "@shared/mockIntegration";
-import { createUser } from "@shared/completeDatabase";
+import { createExpertProfile, createUser } from "@shared/mockIntegration";
 
 const registrationSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
