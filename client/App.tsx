@@ -16,6 +16,7 @@ import HowItWorks from './pages/HowItWorks';
 import DownloadManual from './pages/DownloadManual';
 import Admin from './pages/Admin';
 import BuilderExample from './pages/BuilderExample';
+import IntegrationDemo from './pages/IntegrationDemo';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -45,6 +46,7 @@ export default function App() {
                   <Route path="/download-manual" element={<DownloadManual />} />
                   <Route path="/admin" element={<Admin />} />
                   <Route path="/builder-example" element={<BuilderExample />} />
+                  <Route path="/integration-demo" element={<IntegrationDemo />} />
                 </Routes>
                 <Toaster position="top-right" />
               </div>
