@@ -1,5 +1,7 @@
 import * as React from "react";
 import { createContext, useContext, useEffect, useState } from "react";
+import type { User as SupabaseUser } from "@supabase/supabase-js";
+import { supabase } from "../supabaseClient.js";
 import {
   signUpWithEmail,
   signInWithEmail,
@@ -7,11 +9,10 @@ import {
   getCurrentUser,
   trackEvent,
   DatabaseUser,
-  User,
-} from "@shared/mockIntegration";
+} from "@shared/supabaseIntegration";
 
 interface AuthContextValue {
-  user: User | null;
+  user: SupabaseUser | null;
   profile: DatabaseUser | null;
   isAuthenticated: boolean;
   isLoading: boolean;
@@ -32,7 +33,7 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<SupabaseUser | null>(null);
   const [profile, setProfile] = useState<DatabaseUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const isAuthenticated = !!user;
@@ -56,6 +57,56 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
 
     initializeAuth();
+
+    // Listen for auth changes
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(async (event, session) => {
+      try {
+        if (event === "SIGNED_IN" && session?.user) {
+          setUser(session.user);
+
+          // Get user profile with error handling
+          try {
+            const { data: profile, error } = await supabase
+              .from("users")
+              .select("*")
+              .eq("id", session.user.id)
+              .single();
+
+            if (error && !error.message.includes("No rows")) {
+              console.warn("Profile fetch error:", error);
+            }
+            setProfile(profile || null);
+          } catch (profileError) {
+            console.warn("Failed to fetch user profile:", profileError);
+            setProfile(null);
+          }
+
+          // Track sign in (with safe error handling) - non-blocking
+          trackEvent("user_signed_in", { userId: session.user.id }).catch(
+            () => {
+              // Silent fail for tracking
+            },
+          );
+        } else if (event === "SIGNED_OUT") {
+          setUser(null);
+          setProfile(null);
+          // Track sign out (with safe error handling) - non-blocking
+          trackEvent("user_signed_out").catch(() => {
+            // Silent fail for tracking
+          });
+        }
+      } catch (error) {
+        console.warn("Auth state change error:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
   }, []);
 
   const login = async (

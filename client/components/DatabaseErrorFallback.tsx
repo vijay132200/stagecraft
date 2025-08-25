@@ -17,23 +17,24 @@ export const DatabaseErrorFallback: React.FC<DatabaseErrorFallbackProps> = ({
       <div className="max-w-md w-full space-y-6">
         <Alert className="border-orange-600 bg-orange-900/20">
           <Database className="h-4 w-4 text-orange-400" />
-          <AlertTitle className="text-orange-400">App Loading Issue</AlertTitle>
+          <AlertTitle className="text-orange-400">
+            Database Setup Required
+          </AlertTitle>
           <AlertDescription className="text-gray-300 mt-2">
-            {error ||
-              "There was an issue loading the app. This might be a temporary problem."}
+            {error || "The database tables haven't been set up yet."}
           </AlertDescription>
         </Alert>
 
         <div className="space-y-4">
           <div className="bg-gray-900 p-4 rounded-lg border border-gray-700">
             <h3 className="text-white font-semibold mb-2">
-              Troubleshooting Steps:
+              Quick Setup Steps:
             </h3>
             <ol className="text-sm text-gray-300 space-y-1 list-decimal list-inside">
-              <li>Try refreshing the page</li>
-              <li>Check your internet connection</li>
-              <li>Clear browser cache and cookies</li>
-              <li>Try in a different browser or incognito mode</li>
+              <li>Go to your Supabase dashboard</li>
+              <li>Open the SQL Editor</li>
+              <li>Run the database/schema.sql file</li>
+              <li>Refresh this page</li>
             </ol>
           </div>
 
@@ -45,17 +46,23 @@ export const DatabaseErrorFallback: React.FC<DatabaseErrorFallbackProps> = ({
               </Button>
             )}
 
-            <Button onClick={() => window.location.reload()} className="flex-1">
-              <RefreshCw className="w-4 h-4 mr-2" />
-              Refresh Page
+            <Button
+              onClick={() => window.open("https://supabase.com", "_blank")}
+              className="flex-1"
+            >
+              <ExternalLink className="w-4 h-4 mr-2" />
+              Open Supabase
             </Button>
           </div>
 
-          <div className="bg-gray-800 p-3 rounded text-center">
-            <p className="text-sm text-gray-400">
-              This app uses mock data and should work offline. If problems
-              persist, there might be a browser compatibility issue.
-            </p>
+          <div className="text-center">
+            <Button
+              onClick={() => window.location.reload()}
+              variant="ghost"
+              size="sm"
+            >
+              Continue without database (limited features)
+            </Button>
           </div>
         </div>
       </div>

@@ -54,7 +54,7 @@ import { fieldsOfExpertise } from "@shared/mockData";
 import { trackRegistration } from "@shared/analytics";
 import { AuthHeader } from "@/components/AuthHeader";
 import { useAuth } from "@/contexts/AuthContext";
-import { createExpertProfile, createUser } from "@shared/mockIntegration";
+import { createExpertProfile, createUser } from "@shared/completeDatabase";
 
 const registrationSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -349,7 +349,9 @@ export default function Submit() {
         {/* Progress Header */}
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
-            <h1 className="text-3xl font-bold text-white">Join as an Expert</h1>
+            <h1 className="text-3xl font-bold text-gray-900">
+              Join as an Expert
+            </h1>
             <Badge variant="outline">Step {currentStep} of 4</Badge>
           </div>
           <Progress value={progress} className="h-2" />

@@ -35,7 +35,7 @@ import {
   getExperts,
   trackEvent,
   DatabaseExpert,
-} from "@shared/mockIntegration";
+} from "@shared/supabaseIntegration";
 import { useAuth } from "@/contexts/AuthContext";
 import { EmptyStateMessage } from "@/components/EmptyStateMessage";
 
@@ -55,7 +55,7 @@ export default function Directory() {
   const [error, setError] = useState<string | null>(null);
   const [dateFilter, setDateFilter] = useState("");
 
-  // Fetch experts from mock data
+  // Fetch experts from Supabase
   useEffect(() => {
     const fetchExperts = async () => {
       try {
@@ -470,8 +470,8 @@ export default function Directory() {
             ) : filteredProfessionals.length === 0 ? (
               experts.length === 0 ? (
                 <EmptyStateMessage
-                  title="No Experts Found"
-                  description="No experts match your current search criteria. Try adjusting your filters or search terms."
+                  title="No Experts in Database"
+                  description="Your Supabase database needs mock data to display experts and enable search functionality."
                   showSetupInstructions={true}
                 />
               ) : (
