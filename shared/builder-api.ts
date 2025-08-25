@@ -1,5 +1,4 @@
 // Builder.io API integration for Supabase CRUD operations
-import { supabase } from '../client/supabaseClient.js';
 import { builderDataModels } from './builder-models.js';
 
 // Type definitions for Builder.io operations
@@ -19,30 +18,56 @@ export interface BuilderMutation {
   where?: Record<string, any>;
 }
 
+// Lazy load supabase client to avoid environment variable issues
+let supabase: any = null;
+
+async function getSupabaseClient() {
+  if (!supabase) {
+    // Check if we're on the server or client
+    if (typeof window === 'undefined') {
+      // Server side - use server client
+      const { supabase: serverSupabase } = await import('../server/supabaseClient.js');
+      supabase = serverSupabase;
+    } else {
+      // Client side - use client client
+      const { supabase: clientSupabase } = await import('../client/supabaseClient.js');
+      supabase = clientSupabase;
+    }
+  }
+  return supabase;
+}
+
 // Authentication context for Builder.io
 export async function getBuilderContext() {
-  const { data: { user }, error } = await supabase.auth.getUser();
-  
-  if (error) {
-    console.error('Error getting user:', error);
+  try {
+    const supabaseClient = await getSupabaseClient();
+    const { data: { user }, error } = await supabaseClient.auth.getUser();
+    
+    if (error) {
+      console.error('Error getting user:', error);
+      return { user: null, isAuthenticated: false };
+    }
+
+    return {
+      user,
+      isAuthenticated: !!user,
+      userId: user?.id || null,
+      userRole: user?.user_metadata?.role || 'client'
+    };
+  } catch (error) {
+    console.error('Error getting builder context:', error);
     return { user: null, isAuthenticated: false };
   }
-
-  return {
-    user,
-    isAuthenticated: !!user,
-    userId: user?.id || null,
-    userRole: user?.user_metadata?.role || 'client'
-  };
 }
 
 // Generic query function for Builder.io data binding
 export async function executeBuilderQuery(query: BuilderQuery) {
   try {
+    const supabaseClient = await getSupabaseClient();
     const { model, where = {}, orderBy, limit, offset, select, include } = query;
     
     // Start building the query
-    let supabaseQuery = supabase.from(model);
+    let supabaseQuery = supabaseClient.from(model);
     
     // Apply select fields
     if (select && select.length > 0) {
@@ -125,6 +150,7 @@ export async function executeBuilderQuery(query: BuilderQuery) {
 // Create record function for Builder.io forms
 export async function createBuilderRecord(mutation: BuilderMutation) {
   try {
+    const supabaseClient = await getSupabaseClient();
     const { model, data } = mutation;
     const context = await getBuilderContext();
     
@@ -152,7 +178,7 @@ export async function createBuilderRecord(mutation: BuilderMutation) {
     data.created_at = now;
     data.updated_at = now;
     
-    const { data: result, error } = await supabase
+    const { data: result, error } = await supabaseClient
       .from(model)
       .insert(data)
       .select()
@@ -180,13 +206,14 @@ export async function createBuilderRecord(mutation: BuilderMutation) {
 // Update record function for Builder.io forms
 export async function updateBuilderRecord(mutation: BuilderMutation) {
   try {
+    const supabaseClient = await getSupabaseClient();
     const { model, data, where = {} } = mutation;
     const context = await getBuilderContext();
     
     // Add update timestamp
     data.updated_at = new Date().toISOString();
     
-    let query = supabase.from(model).update(data);
+    let query = supabaseClient.from(model).update(data);
     
     // Apply where conditions
     Object.entries(where).forEach(([key, value]) => {
@@ -217,9 +244,10 @@ export async function updateBuilderRecord(mutation: BuilderMutation) {
 // Delete record function for Builder.io
 export async function deleteBuilderRecord(mutation: BuilderMutation) {
   try {
+    const supabaseClient = await getSupabaseClient();
     const { model, where = {} } = mutation;
     
-    let query = supabase.from(model).delete();
+    let query = supabaseClient.from(model).delete();
     
     // Apply where conditions
     Object.entries(where).forEach(([key, value]) => {
