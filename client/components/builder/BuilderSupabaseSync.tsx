@@ -33,8 +33,7 @@ export function BuilderContentSync({
   onSyncComplete 
 }: ContentSyncProps) {
   const { user, isAuthenticated } = useAuth();
-  const [isSync
-ing, setIsSyncing] = useState(false);
+  const [isSyncing, setIsSyncing] = useState(false);
   const [lastSync, setLastSync] = useState<Date | null>(null);
   const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'success' | 'error'>('idle');
 
