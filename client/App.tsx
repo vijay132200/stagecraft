@@ -9,7 +9,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import React, { useEffect } from "react";
 import { trackPageVisit } from "@shared/analytics";
 import { AuthProvider } from "@/contexts/AuthContext";
-import { initializeDatabase } from "@shared/mockIntegration";
+import { initializeDatabase } from "@shared/supabaseIntegration";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import ChatSystem from "@/components/ChatSystem";
 import Index from "./pages/Index";
@@ -49,21 +49,27 @@ const AnalyticsTracker = React.memo(() => {
         if (!isMounted) return;
 
         if (result.success) {
-          console.log("✅ Mock data system initialized successfully");
+          console.log("✅ Supabase connection established");
         } else {
-          console.warn(
-            "⚠️  Mock data initialization incomplete:",
-            result.error,
-          );
-          console.log(
-            "🔧 The app uses mock data and should work without external dependencies",
-          );
+          console.warn("⚠️  Supabase setup incomplete:", result.error);
+
+          if (result.details === "Tables need to be created") {
+            console.log("📋 Next steps:");
+            console.log("1. Go to your Supabase dashboard");
+            console.log("2. Open the SQL Editor");
+            console.log("3. Run the schema.sql file to create tables");
+            console.log("4. Refresh this page");
+          } else {
+            console.log(
+              "🔧 Please check your .env.local file and Supabase configuration",
+            );
+          }
         }
       } catch (error) {
         if (isMounted) {
-          console.warn("⚠️  Mock data initialization error:", error);
+          console.warn("⚠️  Database initialization error:", error);
           console.log(
-            "🔧 The app uses mock data and should work normally. This error can be ignored.",
+            "🔧 The app will still work, but some features may be limited",
           );
         }
       }
