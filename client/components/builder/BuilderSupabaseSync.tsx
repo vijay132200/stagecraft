@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
 import { toast } from 'sonner';
-import { Loader2, Sync, AlertCircle, CheckCircle } from 'lucide-react';
+import { Loader2, RefreshCw, AlertCircle, CheckCircle } from 'lucide-react';
 
 // Builder.io Content Types
 export const CONTENT_TYPES = {
@@ -99,7 +99,7 @@ export function BuilderContentSync({
       case 'error':
         return <AlertCircle className="h-4 w-4 text-red-500" />;
       default:
-        return <Sync className="h-4 w-4" />;
+        return <RefreshCw className="h-4 w-4" />;
     }
   };
 

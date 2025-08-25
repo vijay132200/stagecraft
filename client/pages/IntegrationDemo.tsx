@@ -7,13 +7,13 @@ import { Button } from '../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { Badge } from '../components/ui/badge';
-import { 
-  Database, 
-  Zap, 
-  Users, 
-  Shield, 
-  BarChart3, 
-  Sync, 
+import {
+  Database,
+  Zap,
+  Users,
+  Shield,
+  BarChart3,
+  RefreshCw,
   Cloud,
   Smartphone,
   Globe,
