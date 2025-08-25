@@ -1,13 +1,15 @@
-import { createClient } from '@supabase/supabase-js';
-import 'dotenv/config';
+const { createClient } = require('@supabase/supabase-js');
+require('dotenv/config');
 
 const supabaseUrl = process.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY;
 
+let supabase;
+
 if (!supabaseUrl || !supabaseAnonKey) {
   console.warn('Missing Supabase environment variables. Some features may not work.');
   // Create a mock client that doesn't fail during startup
-  export const supabase = {
+  supabase = {
     from: () => ({
       select: () => ({ data: [], error: null }),
       insert: () => ({ data: null, error: new Error('Supabase not configured') }),
@@ -19,5 +21,7 @@ if (!supabaseUrl || !supabaseAnonKey) {
     }
   };
 } else {
-  export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+  supabase = createClient(supabaseUrl, supabaseAnonKey);
 }
+
+module.exports = { supabase };
