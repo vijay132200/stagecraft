@@ -9,12 +9,9 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 // Pages
 import Index from './pages/Index';
 import Directory from './pages/Directory';
-import ExpertProfile from './pages/ExpertProfile';
-import ClientProfile from './pages/ClientProfile';
 import Contact from './pages/Contact';
 import HowItWorks from './pages/HowItWorks';
 import DownloadManual from './pages/DownloadManual';
-import Admin from './pages/Admin';
 import BuilderExample from './pages/BuilderExample';
 import IntegrationDemo from './pages/IntegrationDemo';
 import TestAuth from './pages/TestAuth';
@@ -46,12 +43,9 @@ export default function App() {
                 <Routes>
                   <Route path="/" element={<Index />} />
                   <Route path="/directory" element={<Directory />} />
-                  <Route path="/expert/:id" element={<ExpertProfile />} />
-                  <Route path="/profile" element={<ClientProfile />} />
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/how-it-works" element={<HowItWorks />} />
                   <Route path="/download-manual" element={<DownloadManual />} />
-                  <Route path="/admin" element={<Admin />} />
                   <Route path="/builder-example" element={<BuilderExample />} />
                   <Route path="/integration-demo" element={<IntegrationDemo />} />
                   <Route path="/test-auth" element={<TestAuth />} />
