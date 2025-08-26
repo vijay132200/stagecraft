@@ -18,6 +18,12 @@ import Admin from './pages/Admin';
 import BuilderExample from './pages/BuilderExample';
 import IntegrationDemo from './pages/IntegrationDemo';
 import TestAuth from './pages/TestAuth';
+import Profile from './pages/Profile';
+import Experts from './pages/Experts';
+import ExpertDetail from './pages/ExpertDetail';
+import MyBookings from './pages/MyBookings';
+import Messages from './pages/Messages';
+import AdminDashboard from './pages/AdminDashboard';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -49,6 +55,12 @@ export default function App() {
                   <Route path="/builder-example" element={<BuilderExample />} />
                   <Route path="/integration-demo" element={<IntegrationDemo />} />
                   <Route path="/test-auth" element={<TestAuth />} />
+                  <Route path="/profile" element={<Profile />} />
+                  <Route path="/experts" element={<Experts />} />
+                  <Route path="/expert/:id" element={<ExpertDetail />} />
+                  <Route path="/my-bookings" element={<MyBookings />} />
+                  <Route path="/messages" element={<Messages />} />
+                  <Route path="/admin" element={<AdminDashboard />} />
                 </Routes>
                 <Toaster position="top-right" />
               </div>
