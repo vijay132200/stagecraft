@@ -17,6 +17,7 @@ import DownloadManual from './pages/DownloadManual';
 import Admin from './pages/Admin';
 import BuilderExample from './pages/BuilderExample';
 import IntegrationDemo from './pages/IntegrationDemo';
+import TestAuth from './pages/TestAuth';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -47,6 +48,7 @@ export default function App() {
                   <Route path="/admin" element={<Admin />} />
                   <Route path="/builder-example" element={<BuilderExample />} />
                   <Route path="/integration-demo" element={<IntegrationDemo />} />
+                  <Route path="/test-auth" element={<TestAuth />} />
                 </Routes>
                 <Toaster position="top-right" />
               </div>
