@@ -1,7 +1,8 @@
 // Real Supabase Authentication Context
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { User, Session } from '@supabase/supabase-js';
-import { supabase, Profile } from '../supabaseClient.js';
+import { supabase } from '../supabaseClient.js';
+import { Profile, AuthResponse } from '../../shared/types';
 
 interface AuthContextType {
   // Authentication state
@@ -11,22 +12,22 @@ interface AuthContextType {
   isLoading: boolean;
   
   // Authentication methods (matching the names used in AuthHeader and AuthDialog)
-  login: (email: string, password: string) => Promise<{ success: boolean; error?: any }>;
-  register: (userData: { name: string; email: string; password: string; role: string }) => Promise<{ success: boolean; error?: any }>;
-  logout: () => Promise<{ success: boolean; error?: any }>;
-  signInWithOAuth: (provider: string) => Promise<{ success: boolean; error?: any }>;
-  
+  login: (email: string, password: string) => Promise<AuthResponse>;
+  register: (userData: { name: string; email: string; password: string; role: string }) => Promise<AuthResponse>;
+  logout: () => Promise<AuthResponse>;
+  signInWithOAuth: (provider: string) => Promise<AuthResponse>;
+
   // Also provide the new names for consistency
-  signIn: (email: string, password: string) => Promise<{ success: boolean; error?: any }>;
-  signUp: (email: string, password: string, metadata?: any) => Promise<{ success: boolean; error?: any }>;
-  signOut: () => Promise<{ success: boolean; error?: any }>;
-  
+  signIn: (email: string, password: string) => Promise<AuthResponse>;
+  signUp: (email: string, password: string, metadata?: any) => Promise<AuthResponse>;
+  signOut: () => Promise<AuthResponse>;
+
   // Profile management
-  updateProfile: (updates: Partial<Profile>) => Promise<{ success: boolean; error?: any }>;
-  
+  updateProfile: (updates: Partial<Profile>) => Promise<AuthResponse>;
+
   // Password management
-  resetPassword: (email: string) => Promise<{ success: boolean; error?: any }>;
-  updatePassword: (newPassword: string) => Promise<{ success: boolean; error?: any }>;
+  resetPassword: (email: string) => Promise<AuthResponse>;
+  updatePassword: (newPassword: string) => Promise<AuthResponse>;
   
   // Role-based access
   hasRole: (role: string) => boolean;

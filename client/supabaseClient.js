@@ -21,15 +21,3 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
     }
   }
 });
-
-// Database types
-export interface Profile {
-  id: string;
-  email: string;
-  full_name?: string;
-  avatar_url?: string;
-  role: 'user' | 'expert' | 'admin';
-  created_at: string;
-  last_login?: string;
-  updated_at: string;
-}
