@@ -1,76 +1,41 @@
-/**
- * Data models for the professional booking platform
- */
+// Shared TypeScript types for the application
 
-export interface SocialLink {
-  platform: string;
-  url: string;
-}
-
-export interface Professional {
+export interface Profile {
   id: string;
-  name: string;
-  photo: string;
-  bio: string;
-  topics: string[];
-  fees_min: number;
-  fees_max: number;
-  availability_start: string;
-  availability_end: string;
-  location: string;
-  field_of_expertise: string;
-  social_links: SocialLink[];
-  profile_status: "approved" | "pending" | "rejected";
-  languages?: string[];
-  experience_years?: number;
-  currently_available?: boolean;
-  next_available_date?: string;
-  available_until?: string;
-}
-
-export interface SearchFilters {
-  query?: string;
-  field_of_expertise?: string;
-  location?: string;
-  fees_min?: number;
-  fees_max?: number;
-  availability_date?: string;
-}
-
-export interface FieldOfExpertise {
-  id: string;
-  name: string;
-  icon: string;
-  description: string;
-  color: string;
-}
-
-export interface BookingRequest {
-  professional_id: string;
-  organizer_name: string;
-  organizer_email: string;
-  event_date: string;
-  event_duration: number;
-  event_description: string;
-  expected_audience: number;
-  budget: number;
-  additional_requirements?: string;
-}
-
-export interface ProfessionalRegistration {
-  name: string;
   email: string;
-  phone: string;
-  photo?: string;
-  bio: string;
-  topics: string[];
-  fees_min: number;
-  fees_max: number;
-  availability_start: string;
-  availability_end: string;
-  location: string;
-  field_of_expertise: string;
-  social_links: SocialLink[];
-  experience_years: number;
-  languages: string[];
+  full_name?: string;
+  avatar_url?: string;
+  role: 'user' | 'expert' | 'admin' | 'client';
+  created_at: string;
+  last_login?: string;
+  updated_at: string;
+}
+
+export interface Content {
+  id: string;
+  title: string;
+  description?: string;
+  type: string;
+  user_id: string;
+  published_at: string;
+  is_public: boolean;
+  metadata: Record<string, any>;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ActivityLog {
+  id: string;
+  user_id: string;
+  action: string;
+  resource_type?: string;
+  resource_id?: string;
+  metadata: Record<string, any>;
+  created_at: string;
+}
+
+export interface AuthResponse {
+  success: boolean;
+  error?: any;
+  data?: any;
 }
