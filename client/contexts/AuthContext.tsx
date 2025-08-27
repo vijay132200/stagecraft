@@ -40,72 +40,109 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   // Check for existing session on mount
   useEffect(() => {
+    let isMounted = true;
+    let subscription: any = null;
+
     const initializeAuth = async () => {
       try {
+        if (!isMounted) return;
+
         const result = await getCurrentUser();
-        if (result.success) {
+        if (result.success && isMounted) {
           setUser(result.user);
           setProfile(result.profile);
         }
       } catch (error) {
-        console.warn("Auth initialization failed:", error);
-        setUser(null);
-        setProfile(null);
+        if (isMounted) {
+          console.warn("Auth initialization failed:", error);
+          setUser(null);
+          setProfile(null);
+        }
       } finally {
-        setIsLoading(false);
+        if (isMounted) {
+          setIsLoading(false);
+        }
       }
     };
 
     initializeAuth();
 
-    // Listen for auth changes
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (event, session) => {
-      try {
-        if (event === "SIGNED_IN" && session?.user) {
-          setUser(session.user);
+    // Listen for auth changes with proper cleanup
+    try {
+      const {
+        data: { subscription: authSubscription },
+      } = supabase.auth.onAuthStateChange(async (event, session) => {
+        try {
+          if (!isMounted) return;
 
-          // Get user profile with error handling
-          try {
-            const { data: profile, error } = await supabase
-              .from("users")
-              .select("*")
-              .eq("id", session.user.id)
-              .single();
+          if (event === "SIGNED_IN" && session?.user) {
+            if (isMounted) {
+              setUser(session.user);
 
-            if (error && !error.message.includes("No rows")) {
-              console.warn("Profile fetch error:", error);
+              // Get user profile with error handling
+              try {
+                const { data: profile, error } = await supabase
+                  .from("users")
+                  .select("*")
+                  .eq("id", session.user.id)
+                  .single();
+
+                if (error && !error.message.includes("No rows")) {
+                  console.warn("Profile fetch error:", error);
+                }
+
+                if (isMounted) {
+                  setProfile(profile || null);
+                }
+              } catch (profileError) {
+                console.warn("Failed to fetch user profile:", profileError);
+                if (isMounted) {
+                  setProfile(null);
+                }
+              }
+
+              // Track sign in (with safe error handling) - non-blocking
+              trackEvent("user_signed_in", { userId: session.user.id }).catch(
+                () => {
+                  // Silent fail for tracking
+                },
+              );
             }
-            setProfile(profile || null);
-          } catch (profileError) {
-            console.warn("Failed to fetch user profile:", profileError);
-            setProfile(null);
-          }
-
-          // Track sign in (with safe error handling) - non-blocking
-          trackEvent("user_signed_in", { userId: session.user.id }).catch(
-            () => {
+          } else if (event === "SIGNED_OUT") {
+            if (isMounted) {
+              setUser(null);
+              setProfile(null);
+            }
+            // Track sign out (with safe error handling) - non-blocking
+            trackEvent("user_signed_out").catch(() => {
               // Silent fail for tracking
-            },
-          );
-        } else if (event === "SIGNED_OUT") {
-          setUser(null);
-          setProfile(null);
-          // Track sign out (with safe error handling) - non-blocking
-          trackEvent("user_signed_out").catch(() => {
-            // Silent fail for tracking
-          });
+            });
+          }
+        } catch (error) {
+          if (isMounted) {
+            console.warn("Auth state change error:", error);
+          }
+        } finally {
+          if (isMounted) {
+            setIsLoading(false);
+          }
         }
-      } catch (error) {
-        console.warn("Auth state change error:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    });
+      });
+
+      subscription = authSubscription;
+    } catch (error) {
+      console.warn("Failed to set up auth subscription:", error);
+    }
 
     return () => {
-      subscription.unsubscribe();
+      isMounted = false;
+      if (subscription) {
+        try {
+          subscription.unsubscribe();
+        } catch (error) {
+          console.warn("Failed to unsubscribe from auth:", error);
+        }
+      }
     };
   }, []);
 
