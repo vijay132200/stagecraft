@@ -1,4 +1,4 @@
-import { supabase } from "../client/supabaseClient.js";
+import { supabase } from "../client/supabaseClientNew.js";
 import {
   initializeDatabase,
   createExpertProfile,
