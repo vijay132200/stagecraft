@@ -9,7 +9,6 @@ import {
   ArrowRight,
   Users,
   Shield,
-  Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,11 +32,9 @@ import {
   getAllBookings,
 } from "@shared/completeDatabase";
 import { AuthHeader } from "@/components/AuthHeader";
-import { useAuth } from "@/contexts/AuthContext";
 
 export default function Index() {
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const [stats, setStats] = useState({
     totalExperts: 0,
@@ -344,16 +341,6 @@ export default function Index() {
               >
                 Browse Experts
                 <Search className="ml-2 w-5 h-5" />
-              </Button>
-            </Link>
-            <Link to="/integration-demo">
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-black"
-              >
-                Integration Demo
-                <Zap className="ml-2 w-5 h-5" />
               </Button>
             </Link>
             <Link to="/submit">

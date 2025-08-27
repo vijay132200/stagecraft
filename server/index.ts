@@ -3,7 +3,6 @@ import express from "express";
 import cors from "cors";
 import { handleDemo } from "./routes/demo";
 import apiRoutes from "./routes/api";
-import builderApiRoutes from "./routes/builder-api.js";
 
 export function createServer() {
   const app = express();
@@ -15,7 +14,6 @@ export function createServer() {
 
   // API routes
   app.use("/api", apiRoutes);
-  app.use("/api/builder", builderApiRoutes);
 
   // Example API routes
   app.get("/api/ping", (_req, res) => {

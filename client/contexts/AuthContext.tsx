@@ -1,328 +1,242 @@
-// Frictionless Authentication Context - No OTP/Email Verification Required
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { User, Session } from '@supabase/supabase-js';
-import { supabase } from '../supabaseClient.js';
+import * as React from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+import type { User as SupabaseUser } from "@supabase/supabase-js";
+import { supabase } from "../supabaseClient.js";
+import {
+  signUpWithEmail,
+  signInWithEmail,
+  signOut,
+  getCurrentUser,
+  trackEvent,
+  DatabaseUser,
+} from "@shared/supabaseIntegration";
 
-// Types
-interface Profile {
-  id: string;
-  email: string;
-  phone?: string;
-  full_name: string;
-  avatar_url?: string;
-  role: 'client' | 'expert' | 'admin';
-  bio?: string;
-  location?: string;
-  is_active: boolean;
-  created_at: string;
-  updated_at: string;
-}
-
-interface AuthContextType {
-  // State
-  user: User | null;
-  profile: Profile | null;
+interface AuthContextValue {
+  user: SupabaseUser | null;
+  profile: DatabaseUser | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  
-  // Authentication methods
-  signUp: (userData: SignUpData) => Promise<AuthResult>;
-  signIn: (email: string, password: string) => Promise<AuthResult>;
-  signOut: () => Promise<AuthResult>;
-  
-  // Profile methods
-  updateProfile: (updates: Partial<Profile>) => Promise<AuthResult>;
-  refreshProfile: () => Promise<void>;
-  
-  // Role helpers
-  isClient: () => boolean;
-  isExpert: () => boolean;
-  isAdmin: () => boolean;
+  login: (
+    email: string,
+    password: string,
+  ) => Promise<{ success: boolean; error?: string }>;
+  register: (data: {
+    email: string;
+    password: string;
+    name: string;
+    role: "admin" | "expert" | "client";
+    phone?: string;
+  }) => Promise<{ success: boolean; error?: string }>;
+  logout: () => void;
 }
 
-interface SignUpData {
-  email: string;
-  password: string;
-  full_name: string;
-  role: 'client' | 'expert';
-  phone?: string;
-  location?: string;
-}
+const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-interface AuthResult {
-  success: boolean;
-  error?: string;
-  data?: any;
-}
-
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
-export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [profile, setProfile] = useState<Profile | null>(null);
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [user, setUser] = useState<SupabaseUser | null>(null);
+  const [profile, setProfile] = useState<DatabaseUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const isAuthenticated = !!user;
 
-  // Initialize auth state
+  // Check for existing session on mount
   useEffect(() => {
-    initializeAuth();
-    
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
-        console.log('[AUTH] Event:', event, session?.user?.email);
-        
-        if (event === 'SIGNED_IN' && session?.user) {
-          setUser(session.user);
-          await loadProfile(session.user.id);
-        } else if (event === 'SIGNED_OUT') {
-          setUser(null);
-          setProfile(null);
+    const initializeAuth = async () => {
+      try {
+        const result = await getCurrentUser();
+        if (result.success) {
+          setUser(result.user);
+          setProfile(result.profile);
         }
-        
+      } catch (error) {
+        console.warn("Auth initialization failed:", error);
+        setUser(null);
+        setProfile(null);
+      } finally {
         setIsLoading(false);
       }
-    );
+    };
 
-    return () => subscription.unsubscribe();
+    initializeAuth();
+
+    // Listen for auth changes
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(async (event, session) => {
+      try {
+        if (event === "SIGNED_IN" && session?.user) {
+          setUser(session.user);
+
+          // Get user profile with error handling
+          try {
+            const { data: profile, error } = await supabase
+              .from("users")
+              .select("*")
+              .eq("id", session.user.id)
+              .single();
+
+            if (error && !error.message.includes("No rows")) {
+              console.warn("Profile fetch error:", error);
+            }
+            setProfile(profile || null);
+          } catch (profileError) {
+            console.warn("Failed to fetch user profile:", profileError);
+            setProfile(null);
+          }
+
+          // Track sign in (with safe error handling) - non-blocking
+          trackEvent("user_signed_in", { userId: session.user.id }).catch(
+            () => {
+              // Silent fail for tracking
+            },
+          );
+        } else if (event === "SIGNED_OUT") {
+          setUser(null);
+          setProfile(null);
+          // Track sign out (with safe error handling) - non-blocking
+          trackEvent("user_signed_out").catch(() => {
+            // Silent fail for tracking
+          });
+        }
+      } catch (error) {
+        console.warn("Auth state change error:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
   }, []);
 
-  const initializeAuth = async () => {
+  const login = async (
+    email: string,
+    password: string,
+  ): Promise<{ success: boolean; error?: string }> => {
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      
-      if (session?.user) {
-        setUser(session.user);
-        await loadProfile(session.user.id);
+      setIsLoading(true);
+      const result = await signInWithEmail(email, password);
+
+      if (result.success && result.user) {
+        setUser(result.user);
+        setProfile(result.profile);
+        // Track login - non-blocking
+        trackEvent("user_login", { userId: result.user.id }).catch(() => {
+          // Silent fail for tracking
+        });
+        return { success: true };
+      } else {
+        return {
+          success: false,
+          error:
+            typeof result.error === "string"
+              ? result.error
+              : result.error?.message ||
+                JSON.stringify(result.error) ||
+                "Login failed",
+        };
       }
-    } catch (error) {
-      console.error('[AUTH] Error initializing:', error);
+    } catch (error: any) {
+      return {
+        success: false,
+        error: error?.message || JSON.stringify(error) || "Login failed",
+      };
     } finally {
       setIsLoading(false);
     }
   };
 
-  const loadProfile = async (userId: string) => {
+  const register = async (data: {
+    email: string;
+    password: string;
+    name: string;
+    role: "admin" | "expert" | "client";
+    phone?: string;
+  }): Promise<{ success: boolean; error?: string }> => {
     try {
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', userId)
-        .single();
-
-      if (error) {
-        console.error('[AUTH] Error loading profile:', error);
-        return;
-      }
-
-      setProfile(data);
-      console.log('[AUTH] Profile loaded:', data);
-    } catch (error) {
-      console.error('[AUTH] Exception loading profile:', error);
-    }
-  };
-
-  // Sign up with no email verification required
-  const signUp = async (userData: SignUpData): Promise<AuthResult> => {
-    try {
-      console.log('[AUTH] Starting sign up for:', userData.email);
-      
-      // Validate email format
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(userData.email)) {
-        return { success: false, error: 'Please enter a valid email address' };
-      }
-
-      // Validate phone format if provided
-      if (userData.phone) {
-        const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
-        if (!phoneRegex.test(userData.phone.replace(/\s|-|\(|\)/g, ''))) {
-          return { success: false, error: 'Please enter a valid phone number' };
-        }
-      }
-
-      const { data, error } = await supabase.auth.signUp({
-        email: userData.email,
-        password: userData.password,
-        options: {
-          data: {
-            full_name: userData.full_name,
-            role: userData.role,
-            phone: userData.phone,
-            location: userData.location
-          },
-          emailRedirectTo: undefined // Disable email confirmation
-        }
+      setIsLoading(true);
+      const result = await signUpWithEmail(data.email, data.password, {
+        name: data.name,
+        role: data.role,
+        phone: data.phone,
       });
 
-      if (error) {
-        console.error('[AUTH] Sign up error:', error);
-        return { success: false, error: error.message };
-      }
+      if (result.success && result.user) {
+        setUser(result.user);
+        setProfile(result.profile);
 
-      // Check if user was created and logged in immediately
-      if (data.user && data.session) {
-        console.log('[AUTH] User signed up and logged in immediately');
-        setUser(data.user);
-        await loadProfile(data.user.id);
-        return { success: true, data };
-      } else if (data.user && !data.session) {
-        // If user was created but not logged in, try to sign in immediately
-        console.log('[AUTH] User created, attempting automatic sign in');
-        return await signIn(userData.email, userData.password);
-      }
+        // Track registration - non-blocking
+        trackEvent("user_register", {
+          userId: result.user.id,
+          role: data.role,
+        }).catch(() => {
+          // Silent fail for tracking
+        });
 
-      return { success: true, data };
+        if (result.needsEmailVerification) {
+          return {
+            success: true,
+            error:
+              "Please check your email to verify your account before signing in.",
+          };
+        }
+
+        return { success: true };
+      } else {
+        return {
+          success: false,
+          error:
+            typeof result.error === "string"
+              ? result.error
+              : result.error?.message ||
+                JSON.stringify(result.error) ||
+                "Registration failed",
+        };
+      }
     } catch (error: any) {
-      console.error('[AUTH] Sign up exception:', error);
-      return { success: false, error: error.message || 'Sign up failed' };
+      return {
+        success: false,
+        error: error?.message || JSON.stringify(error) || "Registration failed",
+      };
+    } finally {
+      setIsLoading(false);
     }
   };
 
-  // Sign in
-  const signIn = async (email: string, password: string): Promise<AuthResult> => {
+  const logout = async () => {
     try {
-      console.log('[AUTH] Starting sign in for:', email);
-      
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password
-      });
-
-      if (error) {
-        console.error('[AUTH] Sign in error:', error);
-        return { success: false, error: error.message };
-      }
-
-      console.log('[AUTH] Sign in successful');
-      return { success: true, data };
-    } catch (error: any) {
-      console.error('[AUTH] Sign in exception:', error);
-      return { success: false, error: error.message || 'Sign in failed' };
-    }
-  };
-
-  // Sign out
-  const signOut = async (): Promise<AuthResult> => {
-    try {
-      const { error } = await supabase.auth.signOut();
-      
-      if (error) {
-        return { success: false, error: error.message };
-      }
-
+      setIsLoading(true);
+      await signOut();
       setUser(null);
       setProfile(null);
-      return { success: true };
-    } catch (error: any) {
-      return { success: false, error: error.message || 'Sign out failed' };
+      // Track logout - non-blocking
+      trackEvent("user_logout").catch(() => {
+        // Silent fail for tracking
+      });
+    } catch (error) {
+      console.error("Logout error:", error);
+    } finally {
+      setIsLoading(false);
     }
   };
 
-  // Update profile
-  const updateProfile = async (updates: Partial<Profile>): Promise<AuthResult> => {
-    if (!user) {
-      return { success: false, error: 'No authenticated user' };
-    }
-
-    try {
-      const { data, error } = await supabase
-        .from('profiles')
-        .update(updates)
-        .eq('id', user.id)
-        .select()
-        .single();
-
-      if (error) {
-        return { success: false, error: error.message };
-      }
-
-      setProfile(data);
-      return { success: true, data };
-    } catch (error: any) {
-      return { success: false, error: error.message || 'Profile update failed' };
-    }
-  };
-
-  // Refresh profile
-  const refreshProfile = async () => {
-    if (user) {
-      await loadProfile(user.id);
-    }
-  };
-
-  // Role helpers
-  const isClient = () => profile?.role === 'client';
-  const isExpert = () => profile?.role === 'expert';
-  const isAdmin = () => profile?.role === 'admin';
-
-  const value: AuthContextType = {
+  const value: AuthContextValue = {
     user,
     profile,
-    isAuthenticated: !!user,
+    isAuthenticated,
     isLoading,
-    signUp,
-    signIn,
-    signOut,
-    updateProfile,
-    refreshProfile,
-    isClient,
-    isExpert,
-    isAdmin
+    login,
+    register,
+    logout,
   };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-export function useAuth() {
+export const useAuth = () => {
   const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
+  if (context === undefined) {
+    throw new Error("useAuth must be used within an AuthProvider");
   }
   return context;
-}
-
-// Higher-order component for protected routes
-export function withAuth<P extends object>(
-  Component: React.ComponentType<P>,
-  requiredRoles?: ('client' | 'expert' | 'admin')[]
-) {
-  return function ProtectedComponent(props: P) {
-    const { isAuthenticated, isLoading, profile } = useAuth();
-
-    if (isLoading) {
-      return (
-        <div className="flex items-center justify-center min-h-screen bg-black">
-          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-white"></div>
-        </div>
-      );
-    }
-
-    if (!isAuthenticated) {
-      return (
-        <div className="flex items-center justify-center min-h-screen bg-black text-white">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold mb-4">Authentication Required</h2>
-            <p className="text-gray-400">Please sign in to access this page.</p>
-          </div>
-        </div>
-      );
-    }
-
-    if (requiredRoles && profile && !requiredRoles.includes(profile.role)) {
-      return (
-        <div className="flex items-center justify-center min-h-screen bg-black text-white">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold mb-4">Access Denied</h2>
-            <p className="text-gray-400">You don't have permission to access this page.</p>
-          </div>
-        </div>
-      );
-    }
-
-    return <Component {...props} />;
-  };
-}
+};
