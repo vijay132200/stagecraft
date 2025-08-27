@@ -30,7 +30,7 @@ interface AuthContextValue {
   logout: () => void;
 }
 
-const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+export const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<SupabaseUser | null>(null);
@@ -285,15 +285,4 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  if (context === undefined) {
-    // Check if we're in a development environment and provide a helpful error
-    if (import.meta.env.DEV) {
-      console.error("useAuth called outside AuthProvider. Component hierarchy:");
-      console.error("Make sure AuthProvider wraps your component tree.");
-    }
-    throw new Error("useAuth must be used within an AuthProvider");
-  }
-  return context;
-};
+// useAuth hook moved to separate file for better Fast Refresh compatibility
