@@ -118,7 +118,17 @@ const App = () => {
   );
 };
 
-createRoot(document.getElementById("root")!).render(
+// Fix for React 18 createRoot multiple calls warning
+const rootElement = document.getElementById("root")!;
+
+// Check if root already exists to prevent HMR issues
+let root = (globalThis as any).__REACT_ROOT__;
+if (!root) {
+  root = createRoot(rootElement);
+  (globalThis as any).__REACT_ROOT__ = root;
+}
+
+root.render(
   <ErrorBoundary>
     <App />
   </ErrorBoundary>,
