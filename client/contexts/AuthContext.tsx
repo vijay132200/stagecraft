@@ -38,8 +38,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   const isAuthenticated = !!user;
 
-  // Debug logging
-  console.log("🔐 AuthProvider mounted", { user: !!user, profile: !!profile, isLoading });
+  // AuthProvider mounted successfully
 
   // Check for existing session on mount
   useEffect(() => {
