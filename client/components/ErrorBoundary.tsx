@@ -28,7 +28,22 @@ export class ErrorBoundary extends React.Component<
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     console.error("ErrorBoundary caught an error:", error, errorInfo);
+
+    // Handle specific DOM errors that are common in development
+    if (error.message.includes("removeChild") || error.message.includes("NotFoundError")) {
+      console.warn("DOM manipulation error detected - this is usually harmless in development");
+
+      // Auto-recover from DOM errors after a short delay
+      setTimeout(() => {
+        this.setState({ hasError: false, error: undefined });
+      }, 1000);
+    }
   }
+
+  handleReset = () => {
+    this.setState({ hasError: false, error: undefined });
+    window.location.reload();
+  };
 
   render() {
     if (this.state.hasError) {
