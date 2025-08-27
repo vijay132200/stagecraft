@@ -53,7 +53,7 @@ import { toast } from "@/hooks/use-toast";
 import { fieldsOfExpertise } from "@shared/mockData";
 import { trackRegistration } from "@shared/analytics";
 import { AuthHeader } from "@/components/AuthHeader";
-import { useAuth } from "@/contexts/AuthContext";
+import { useAuth } from "@/hooks/useAuth";
 import { createExpertProfile, createUser } from "@shared/completeDatabase";
 
 const registrationSchema = z.object({

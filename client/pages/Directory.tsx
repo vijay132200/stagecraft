@@ -36,7 +36,7 @@ import {
   trackEvent,
   DatabaseExpert,
 } from "@shared/supabaseIntegration";
-import { useAuth } from "@/contexts/AuthContext";
+import { useAuth } from "@/hooks/useAuth";
 import { EmptyStateMessage } from "@/components/EmptyStateMessage";
 
 export default function Directory() {
