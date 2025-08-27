@@ -1,7 +1,7 @@
 import * as React from "react";
 import { createContext, useContext, useEffect, useState } from "react";
 import type { User as SupabaseUser } from "@supabase/supabase-js";
-import { supabase } from "../supabaseClient.js";
+import { supabase } from "../supabaseClientNew.js";
 import {
   signUpWithEmail,
   signInWithEmail,
