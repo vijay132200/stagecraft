@@ -128,17 +128,9 @@ if (!root) {
   (globalThis as any).__REACT_ROOT__ = root;
 }
 
-// Render with StrictMode in development for better error detection
-const isDevelopment = import.meta.env.DEV;
-
+// Temporarily disable StrictMode to fix useAuth context issue
 root.render(
   <ErrorBoundary>
-    {isDevelopment ? (
-      <React.StrictMode>
-        <App />
-      </React.StrictMode>
-    ) : (
-      <App />
-    )}
+    <App />
   </ErrorBoundary>,
 );
