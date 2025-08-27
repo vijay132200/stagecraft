@@ -243,15 +243,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = async () => {
     try {
       setIsLoading(true);
-      await signOut();
+
+      // Perform logout
+      const result = await signOut();
+
+      // Always clear local state regardless of signOut result
       setUser(null);
       setProfile(null);
+
       // Track logout - non-blocking
       trackEvent("user_logout").catch(() => {
         // Silent fail for tracking
       });
+
+      if (!result.success) {
+        console.warn("Logout warning:", result.error);
+      }
     } catch (error) {
-      console.error("Logout error:", error);
+      console.warn("Logout error:", error);
+      // Still clear local state even if logout fails
+      setUser(null);
+      setProfile(null);
     } finally {
       setIsLoading(false);
     }
