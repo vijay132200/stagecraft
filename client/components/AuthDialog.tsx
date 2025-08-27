@@ -30,7 +30,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
-import { useAuth } from "@/contexts/AuthContext";
+import { useAuth } from "@/hooks/useAuth";
 import { Eye, EyeOff, User, Mail, Lock, UserPlus } from "lucide-react";
 
 const loginSchema = z.object({
