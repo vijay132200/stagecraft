@@ -128,8 +128,17 @@ if (!root) {
   (globalThis as any).__REACT_ROOT__ = root;
 }
 
+// Render with StrictMode in development for better error detection
+const isDevelopment = import.meta.env.DEV;
+
 root.render(
   <ErrorBoundary>
-    <App />
+    {isDevelopment ? (
+      <React.StrictMode>
+        <App />
+      </React.StrictMode>
+    ) : (
+      <App />
+    )}
   </ErrorBoundary>,
 );
