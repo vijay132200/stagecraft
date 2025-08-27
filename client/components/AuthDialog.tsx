@@ -1,4 +1,3 @@
-// Frictionless Authentication Dialog - No OTP/Email Verification
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -13,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Form,
   FormControl,
@@ -29,9 +29,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { toast } from "sonner";
+import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
-import { Eye, EyeOff, User, Mail, Lock, Phone, MapPin } from "lucide-react";
+import { Eye, EyeOff, User, Mail, Lock, UserPlus } from "lucide-react";
 
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
@@ -40,13 +40,11 @@ const loginSchema = z.object({
 
 const registerSchema = z
   .object({
-    full_name: z.string().min(2, "Name must be at least 2 characters"),
+    name: z.string().min(2, "Name must be at least 2 characters"),
     email: z.string().email("Please enter a valid email address"),
-    phone: z.string().optional(),
-    location: z.string().optional(),
     password: z.string().min(6, "Password must be at least 6 characters"),
     confirmPassword: z.string(),
-    role: z.enum(["client", "expert"]),
+    role: z.enum(["expert", "client"]),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords don't match",
@@ -65,7 +63,7 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [activeTab, setActiveTab] = useState("login");
-  const { signIn, signUp } = useAuth();
+  const { login, register } = useAuth();
   const navigate = useNavigate();
 
   const loginForm = useForm<LoginForm>({
@@ -79,10 +77,8 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
   const registerForm = useForm<RegisterForm>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
-      full_name: "",
+      name: "",
       email: "",
-      phone: "",
-      location: "",
       password: "",
       confirmPassword: "",
       role: "client",
@@ -92,17 +88,43 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
   const onLogin = async (data: LoginForm) => {
     setIsLoading(true);
     try {
-      const result = await signIn(data.email, data.password);
-      
+      const result = await login(data.email, data.password);
       if (result.success) {
-        toast.success("Welcome back!");
+        toast({
+          title: "Welcome back!",
+          description: "You have been successfully logged in.",
+        });
         onOpenChange(false);
         loginForm.reset();
       } else {
-        toast.error(result.error || "Login failed");
+        // Ensure error is properly stringified
+        const errorMessage =
+          typeof result.error === "string"
+            ? result.error
+            : result.error?.message ||
+              JSON.stringify(result.error) ||
+              "Invalid credentials";
+
+        toast({
+          title: "Login Failed",
+          description: errorMessage,
+          variant: "destructive",
+        });
       }
     } catch (error: any) {
-      toast.error(error.message || "Login failed");
+      // Ensure error is properly stringified
+      const errorMessage =
+        typeof error === "string"
+          ? error
+          : error?.message ||
+            JSON.stringify(error) ||
+            "An unexpected error occurred";
+
+      toast({
+        title: "Login Failed",
+        description: errorMessage,
+        variant: "destructive",
+      });
     } finally {
       setIsLoading(false);
     }
@@ -111,31 +133,60 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
   const onRegister = async (data: RegisterForm) => {
     setIsLoading(true);
     try {
-      const result = await signUp({
+      const result = await register({
+        name: data.name,
         email: data.email,
         password: data.password,
-        full_name: data.full_name,
         role: data.role,
-        phone: data.phone,
-        location: data.location,
       });
 
       if (result.success) {
-        toast.success(`Welcome to STAGECRAFT! You're now logged in as a ${data.role}.`);
-        onOpenChange(false);
-        registerForm.reset();
-        
-        // Redirect based on role
         if (data.role === "expert") {
-          navigate("/profile");
+          toast({
+            title: "Account Created!",
+            description: "Now complete your expert profile to get started.",
+          });
+          onOpenChange(false);
+          registerForm.reset();
+          // Redirect to the 4-step expert registration form
+          navigate("/submit");
         } else {
-          navigate("/");
+          toast({
+            title: "Welcome to STAGECRAFT!",
+            description: "Your account has been created successfully.",
+          });
+          onOpenChange(false);
+          registerForm.reset();
         }
       } else {
-        toast.error(result.error || "Registration failed");
+        // Ensure error is properly stringified
+        const errorMessage =
+          typeof result.error === "string"
+            ? result.error
+            : result.error?.message ||
+              JSON.stringify(result.error) ||
+              "Failed to create account";
+
+        toast({
+          title: "Registration Failed",
+          description: errorMessage,
+          variant: "destructive",
+        });
       }
     } catch (error: any) {
-      toast.error(error.message || "Registration failed");
+      // Ensure error is properly stringified
+      const errorMessage =
+        typeof error === "string"
+          ? error
+          : error?.message ||
+            JSON.stringify(error) ||
+            "An unexpected error occurred";
+
+      toast({
+        title: "Registration Failed",
+        description: errorMessage,
+        variant: "destructive",
+      });
     } finally {
       setIsLoading(false);
     }
@@ -149,7 +200,7 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
             STAGECRAFT
           </DialogTitle>
           <DialogDescription className="text-center text-gray-300">
-            Join our community of experts and clients
+            Sign in to your account or create a new one
           </DialogDescription>
         </DialogHeader>
 
@@ -239,6 +290,12 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
                 </Button>
               </form>
             </Form>
+
+            <div className="text-center">
+              <p className="text-sm text-gray-400">
+                Admin Credentials: grishab995@gmail.com / Vijaymallya735
+              </p>
+            </div>
           </TabsContent>
 
           <TabsContent value="register" className="space-y-4">
@@ -249,7 +306,7 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
               >
                 <FormField
                   control={registerForm.control}
-                  name="full_name"
+                  name="name"
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Full Name</FormLabel>
@@ -292,68 +349,25 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
 
                 <FormField
                   control={registerForm.control}
-                  name="phone"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Phone Number (Optional)</FormLabel>
-                      <FormControl>
-                        <div className="relative">
-                          <Phone className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-                          <Input
-                            type="tel"
-                            placeholder="Enter your phone number"
-                            className="pl-10 bg-gray-800 border-gray-600 text-white"
-                            {...field}
-                          />
-                        </div>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={registerForm.control}
-                  name="location"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Location (Optional)</FormLabel>
-                      <FormControl>
-                        <div className="relative">
-                          <MapPin className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-                          <Input
-                            placeholder="Enter your location"
-                            className="pl-10 bg-gray-800 border-gray-600 text-white"
-                            {...field}
-                          />
-                        </div>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={registerForm.control}
                   name="role"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>I want to...</FormLabel>
+                      <FormLabel>Account Type</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
                       >
                         <FormControl>
                           <SelectTrigger className="bg-gray-800 border-gray-600 text-white">
-                            <SelectValue placeholder="Select your role" />
+                            <SelectValue placeholder="Select account type" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent className="bg-gray-800 border-gray-600">
                           <SelectItem value="client">
-                            🔍 Hire Experts - I need expert services
+                            Client - Book Experts
                           </SelectItem>
                           <SelectItem value="expert">
-                            💼 Offer Expertise - I want to provide services
+                            Expert - Get Booked
                           </SelectItem>
                         </SelectContent>
                       </Select>
@@ -373,7 +387,7 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
                           <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                           <Input
                             type={showPassword ? "text" : "password"}
-                            placeholder="Create a password (min. 6 characters)"
+                            placeholder="Create a password"
                             className="pl-10 pr-10 bg-gray-800 border-gray-600 text-white"
                             {...field}
                           />
@@ -417,16 +431,12 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
                   )}
                 />
 
-                <div className="text-xs text-gray-400 text-center">
-                  No email verification required - you'll be logged in immediately!
-                </div>
-
                 <Button
                   type="submit"
                   className="w-full bg-blue-600 hover:bg-blue-700"
                   disabled={isLoading}
                 >
-                  {isLoading ? "Creating Account..." : "Create Account & Sign In"}
+                  {isLoading ? "Creating Account..." : "Create Account"}
                 </Button>
               </form>
             </Form>
