@@ -66,7 +66,7 @@ export class ErrorBoundary extends React.Component<
 
             <div className="mt-4 space-y-2">
               <Button
-                onClick={() => window.location.reload()}
+                onClick={this.handleReset}
                 className="w-full"
                 variant="outline"
               >
@@ -75,7 +75,7 @@ export class ErrorBoundary extends React.Component<
               </Button>
 
               <Button
-                onClick={() => this.setState({ hasError: false })}
+                onClick={() => this.setState({ hasError: false, error: undefined })}
                 className="w-full"
                 variant="ghost"
               >
@@ -83,12 +83,17 @@ export class ErrorBoundary extends React.Component<
               </Button>
             </div>
 
-            {process.env.NODE_ENV === "development" && (
+            {import.meta.env.DEV && (
               <details className="mt-4 text-xs text-gray-400">
-                <summary className="cursor-pointer">Error Details</summary>
+                <summary className="cursor-pointer">Error Details (Development)</summary>
                 <pre className="mt-2 whitespace-pre-wrap break-all">
                   {this.state.error?.stack}
                 </pre>
+                <div className="mt-2 text-yellow-400 text-xs">
+                  {this.state.error?.message?.includes("removeChild") && (
+                    <p>💡 DOM removal errors are common during hot reloading and usually harmless.</p>
+                  )}
+                </div>
               </details>
             )}
           </div>
