@@ -19,7 +19,26 @@ interface AuthHeaderProps {
 
 export function AuthHeader({ currentPage }: AuthHeaderProps) {
   const [showAuthDialog, setShowAuthDialog] = useState(false);
-  const { user, profile, isAuthenticated, logout } = useAuth();
+
+  // Defensive useAuth call with fallback
+  let authData;
+  try {
+    authData = useAuth();
+  } catch (error) {
+    console.warn("AuthHeader: useAuth failed, using fallback:", error);
+    // Provide fallback values
+    authData = {
+      user: null,
+      profile: null,
+      isAuthenticated: false,
+      isLoading: false,
+      login: async () => ({ success: false, error: "Auth not available" }),
+      register: async () => ({ success: false, error: "Auth not available" }),
+      logout: () => {},
+    };
+  }
+
+  const { user, profile, isAuthenticated, logout } = authData;
 
   const handleSignInClick = () => {
     setShowAuthDialog(true);
