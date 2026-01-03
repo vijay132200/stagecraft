@@ -12,6 +12,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { initializeDatabase } from "@shared/supabaseIntegration";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import ChatSystem from "@/components/ChatSystem";
+import { inject } from "@vercel/analytics";
 import Index from "./pages/Index";
 import Directory from "./pages/Directory";
 import Professional from "./pages/Professional";
@@ -38,6 +39,15 @@ const AnalyticsTracker = React.memo(() => {
       console.warn("Analytics tracking failed:", error);
     }
   }, [location]);
+
+  // Initialize Vercel Analytics on app start
+  useEffect(() => {
+    try {
+      inject();
+    } catch (error) {
+      console.warn("Vercel Analytics initialization failed:", error);
+    }
+  }, []);
 
   // Initialize database connection on app start
   useEffect(() => {
