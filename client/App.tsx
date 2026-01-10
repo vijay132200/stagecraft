@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import React, { useEffect } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { trackPageVisit } from "@shared/analytics";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { initializeDatabase } from "@shared/supabaseIntegration";
@@ -92,6 +93,7 @@ const App = () => {
         <AuthProvider>
           <Toaster />
           <Sonner />
+          <Analytics />
           <BrowserRouter>
             <AnalyticsTracker />
             <ChatSystem currentUserId="user-1" currentUserType="client" />
